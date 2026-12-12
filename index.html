@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>翻斗家血染钟楼 · 赛季排行榜</title>
+<style>
+  :root {
+    --bg: #0b0710;
+    --card: rgba(24, 16, 33, 0.84);
+    --card-deep: rgba(12, 8, 18, 0.72);
+    --border: rgba(226, 184, 102, 0.28);
+    --border-soft: rgba(255, 255, 255, 0.08);
+    --gold: #f3ce80;
+    --gold-bright: #ffe6a8;
+    --red: #ff7a89;
+    --blue: #7cc4ff;
+    --purp: #d8b4fe;
+    --text: #efe8df;
+    --muted: #a698b6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(ellipse 75% 420px at 50% 0%, rgba(196, 28, 56, 0.34), transparent 72%),
+      radial-gradient(ellipse 65% 480px at 95% 32%, rgba(114, 52, 178, 0.2), transparent 70%),
+      radial-gradient(ellipse 70% 500px at 6% 75%, rgba(212, 148, 48, 0.14), transparent 70%),
+      linear-gradient(180deg, #140a18 0%, #0b0710 55%, #120916 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: "Microsoft YaHei UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 16px 56px;
+  }
+  .frame {
+    border: 1.5px solid rgba(226, 184, 102, 0.34);
+    border-radius: 22px;
+    padding: 28px 24px 32px;
+    background: rgba(15, 9, 21, 0.74);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid rgba(226, 184, 102, 0.22);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    background: rgba(230, 186, 103, 0.12);
+    border: 1px solid rgba(230, 186, 103, 0.36);
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-size: clamp(24px, 4.2vw, 36px);
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    background: linear-gradient(180deg, #fff8ea 0%, #ecc06d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .header-sub { font-size: 13.5px; color: #bcaad0; margin-bottom: 14px; }
+  .meta-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .meta-pill {
+    font-size: 12px;
+    color: #d7ccb8;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .meta-pill strong { color: var(--gold); }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 13px;
+    text-align: center;
+  }
+  .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #fff6e6; line-height: 1.2; }
+  .kpi-sub { font-size: 11.4px; color: #cbbcd8; margin-top: 5px; }
+
+  .hl-gold { color: var(--gold); font-weight: 700; }
+  .hl-red { color: var(--red); font-weight: 700; }
+  .hl-blue { color: var(--blue); font-weight: 700; }
+  .hl-purp { color: var(--purp); font-weight: 700; }
+
+  /* Section Titles */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 26px 0 12px;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.7px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: "";
+    width: 4px;
+    height: 16px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #f7d282, #c9384a);
+    display: inline-block;
+  }
+  .section-note { font-size: 11.8px; color: var(--muted); }
+
+  /* Podium */
+  .podium-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .podium-card {
+    border-radius: 16px;
+    padding: 16px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .podium-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(0,0,0,0.45); }
+  .podium-1 {
+    background: linear-gradient(160deg, rgba(240, 190, 74, 0.24) 0%, rgba(44, 27, 16, 0.86) 100%);
+    border: 1.5px solid rgba(246, 205, 118, 0.68);
+  }
+  .podium-2 {
+    background: linear-gradient(160deg, rgba(168, 192, 232, 0.18) 0%, rgba(28, 22, 42, 0.86) 100%);
+    border: 1.2px solid rgba(168, 198, 240, 0.48);
+  }
+  .podium-3 {
+    background: linear-gradient(160deg, rgba(214, 134, 88, 0.18) 0%, rgba(36, 20, 28, 0.86) 100%);
+    border: 1.2px solid rgba(218, 142, 96, 0.45);
+  }
+  .podium-top { display: flex; justify-content: space-between; align-items: center; }
+  .podium-rank { font-size: 12.2px; font-weight: 800; }
+  .podium-1 .podium-rank { color: #ffd97d; }
+  .podium-2 .podium-rank { color: #c7dcff; }
+  .podium-3 .podium-rank { color: #f2b48c; }
+  .podium-name { font-size: 22px; font-weight: 900; color: #fff; }
+  .podium-alias { font-size: 12.5px; color: #ccb8d8; font-weight: 500; margin-left: 4px; }
+  .podium-sub { font-size: 11.8px; color: #f5d89e; font-weight: 700; }
+  .podium-pills { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11.4px; }
+  .p-pill {
+    background: rgba(0, 0, 0, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 2px 7px;
+  }
+  .podium-desc { font-size: 12px; color: #e4dbd0; line-height: 1.5; }
+
+  /* Controls */
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .ctrl-btn {
+    background: rgba(255, 255, 255, 0.06);
+    color: #d8cee2;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .ctrl-btn:hover { background: rgba(230, 186, 103, 0.16); color: #fff; }
+  .ctrl-btn.active {
+    background: linear-gradient(135deg, rgba(240, 190, 74, 0.3), rgba(185, 28, 59, 0.25));
+    border-color: rgba(243, 206, 128, 0.65);
+    color: var(--gold-bright);
+  }
+  .search-box {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-input {
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    padding: 5px 10px;
+    color: #fff;
+    font-size: 12.2px;
+    width: 150px;
+    outline: none;
+    font-family: inherit;
+  }
+  .search-input:focus { border-color: var(--gold); }
+
+  /* Tier Badges */
+  .tier {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 1.5px 7px;
+    border-radius: 6px;
+    min-width: 30px;
+    text-align: center;
+  }
+  .t-sp { color: #1a1004; background: linear-gradient(135deg, #ffe28a, #d89628); }
+  .t-s  { color: #fff; background: linear-gradient(135deg, #c084fc, #7e22ce); }
+  .t-ap { color: #fff; background: linear-gradient(135deg, #fb7185, #be123c); }
+  .t-a  { color: #ffe7b8; background: rgba(235, 178, 72, 0.24); border: 1px solid rgba(235, 178, 72, 0.55); }
+  .t-bp { color: #93c5fd; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(96, 165, 250, 0.45); }
+  .t-b  { color: #a7f3d0; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.42); }
+  .t-c  { color: #d6c8e0; background: rgba(148, 130, 168, 0.18); border: 1px solid rgba(168, 150, 188, 0.36); }
+  .t-d  { color: #ff99a4; background: rgba(225, 29, 72, 0.22); border: 1px solid rgba(255, 92, 110, 0.45); }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background: var(--card-deep);
+  }
+  table.rank-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 720px;
+  }
+  table.rank-table th {
+    text-align: left;
+    padding: 9px 10px;
+    background: rgba(230, 186, 103, 0.12);
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(230, 186, 103, 0.24);
+    white-space: nowrap;
+  }
+  table.rank-table td {
+    padding: 8.5px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+    vertical-align: middle;
+  }
+  table.rank-table tbody tr {
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  table.rank-table tbody tr:hover { background: rgba(230, 186, 103, 0.11) !important; }
+  table.rank-table tbody tr:last-child td { border-bottom: none; }
+  tr.r-top { background: rgba(235, 184, 72, 0.08); }
+  .rank-cell { white-space: nowrap; font-weight: 900; color: var(--gold); }
+  .rank-num { display: inline-block; width: 26px; text-align: center; margin-right: 4px; }
+  .pname { font-weight: 800; color: #fff; font-size: 13px; }
+  .palias { display: block; font-size: 10.6px; color: var(--muted); }
+  .score-pill {
+    display: inline-block;
+    font-weight: 900;
+    font-size: 13px;
+    color: var(--gold-bright);
+    background: rgba(230, 186, 103, 0.12);
+    border: 1px solid rgba(230, 186, 103, 0.3);
+    border-radius: 7px;
+    padding: 2px 8px;
+  }
+  .wr-wrap { min-width: 100px; }
+  .wr-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 3px; }
+  .wr-bar { width: 100%; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden; }
+  .wr-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e6a83c, #ffe08a); }
+  .wr-fill.blue { background: linear-gradient(90deg, #3b82f6, #93c5fd); }
+  .wr-fill.red { background: linear-gradient(90deg, #dc2626, #fb7185); }
+  .wr-fill.purp { background: linear-gradient(90deg, #9333ea, #d8b4fe); }
+  .split-cell { white-space: nowrap; font-size: 11.6px; line-height: 1.45; }
+  .honor-cell { white-space: nowrap; font-size: 11.5px; line-height: 1.48; }
+  .comment-cell { font-size: 12px; color: #dfd6ca; line-height: 1.48; }
+
+  .formula-note {
+    margin-top: 8px;
+    font-size: 11.4px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Duel Grid */
+  .duel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .duel-card { border-radius: 14px; padding: 15px 16px; display: flex; flex-direction: column; gap: 9px; }
+  .duel-liar {
+    background: linear-gradient(155deg, rgba(220, 38, 68, 0.18) 0%, rgba(34, 14, 28, 0.84) 100%);
+    border: 1.2px solid rgba(255, 92, 110, 0.45);
+  }
+  .duel-victim {
+    background: linear-gradient(155deg, rgba(59, 130, 246, 0.16) 0%, rgba(18, 22, 38, 0.84) 100%);
+    border: 1.2px solid rgba(96, 165, 250, 0.44);
+  }
+  .duel-head { font-size: 14.5px; font-weight: 900; padding-bottom: 7px; border-bottom: 1px dashed rgba(255, 255, 255, 0.14); }
+  .duel-liar .duel-head { color: #ff8594; }
+  .duel-victim .duel-head { color: #8ac6ff; }
+  .duel-item {
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-size: 12px;
+    color: #e4dbd0;
+  }
+  .duel-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+  .duel-who { font-size: 13.5px; font-weight: 900; color: #fff; }
+  .duel-badge { font-size: 10.8px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .duel-liar .duel-badge { color: #ffd4d9; background: rgba(225, 29, 72, 0.35); }
+  .duel-victim .duel-badge { color: #dbeafe; background: rgba(59, 130, 246, 0.3); }
+
+  /* Fun Awards */
+  .fun-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+  .fun-card {
+    background: var(--card);
+    border: 1px dashed rgba(226, 184, 102, 0.32);
+    border-radius: 12px;
+    padding: 12px 13px;
+  }
+  .fun-title { font-size: 12.2px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+  .fun-who { font-size: 14.5px; font-weight: 900; color: #fff; margin-bottom: 4px; }
+  .fun-desc { font-size: 11.8px; color: #d8cdd4; }
+
+  /* Games Archive Accordion */
+  .games-list { display: flex; flex-direction: column; gap: 9px; }
+  .game-item {
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 13px;
+    overflow: hidden;
+  }
+  .game-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    user-select: none;
+  }
+  .game-item summary::-webkit-details-marker { display: none; }
+  .game-item summary:hover { background: rgba(255, 255, 255, 0.03); }
+  .g-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .g-date {
+    font-size: 11.5px; font-weight: 800; color: var(--gold);
+    background: rgba(230, 186, 103, 0.13);
+    border: 1px solid rgba(230, 186, 103, 0.28);
+    padding: 2px 8px; border-radius: 6px;
+  }
+  .g-title { font-size: 14px; font-weight: 800; color: #fff6ea; }
+  .g-right { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .tag {
+    display: inline-block; font-size: 11.2px; font-weight: 700;
+    padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .tag-good { color: #7cc4ff; background: rgba(59, 158, 255, 0.15); border: 1px solid rgba(86, 176, 255, 0.35); }
+  .tag-evil { color: #ff7a88; background: rgba(239, 68, 88, 0.18); border: 1px solid rgba(255, 92, 110, 0.42); }
+  .tag-shift { color: #d8b4fe; background: rgba(168, 85, 247, 0.22); border: 1px solid rgba(192, 132, 252, 0.5); }
+  .g-detail {
+    padding: 0 15px 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 12.4px;
+    color: #e2d8cc;
+  }
+  .g-meta { display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0 8px; font-size: 11.8px; color: var(--muted); }
+  .g-summary {
+    background: rgba(0, 0, 0, 0.26);
+    border-left: 3px solid var(--gold);
+    padding: 8px 11px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .g-roster {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 7px;
+  }
+  .g-seat {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 11.8px;
+  }
+  .g-seat.evil { background: rgba(220, 38, 68, 0.09); border-color: rgba(255, 92, 110, 0.22); }
+  .g-seat-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #fff; }
+  .g-seat-role { font-size: 11.2px; color: #e2cfa4; margin-top: 2px; }
+
+  /* Storyteller Box */
+  .st-box {
+    margin-top: 20px;
+    background: linear-gradient(135deg, rgba(44, 24, 58, 0.85), rgba(20, 13, 28, 0.92));
+    border: 1px solid rgba(226, 184, 102, 0.34);
+    border-radius: 14px;
+    padding: 15px 18px;
+    font-size: 12.6px;
+    color: #e4dbd0;
+  }
+  .st-head { font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+
+  .footer {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 11.8px;
+    color: #8f809d;
+    letter-spacing: 0.8px;
+  }
+
+  /* Modal */
+  .modal-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 3, 10, 0.78);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 999;
+  }
+  .modal-mask.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 620px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: #170f21;
+    border: 1.5px solid rgba(243, 206, 128, 0.48);
+    border-radius: 18px;
+    padding: 22px 20px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    margin-bottom: 14px;
+  }
+  .modal-close {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .modal-close:hover { background: rgba(255, 92, 110, 0.35); }
+  .modal-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .ms-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+  }
+  .ms-l { font-size: 10.8px; color: var(--muted); }
+  .ms-v { font-size: 16px; font-weight: 900; color: #fff; margin-top: 2px; }
+  .modal-history { display: flex; flex-direction: column; gap: 7px; }
+  .mh-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  /* Responsive */
+  @media (max-width: 820px) {
+    .frame { padding: 18px 14px 24px; border-radius: 16px; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .podium-grid { grid-template-columns: 1fr; }
+    .duel-grid { grid-template-columns: 1fr; }
+    .fun-grid { grid-template-columns: 1fr; }
+    .modal-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="frame">
+    <div class="header">
+      <div class="kicker">BLOOD ON THE CLOCKTOWER · 实时战绩殿堂</div>
+      <h1 id="siteTitle">翻斗家血染钟楼 · 赛季排行榜</h1>
+      <div class="header-sub" id="siteSub"></div>
+      <div class="meta-row" id="metaRow"></div>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="section-head">
+      <div class="section-title">🏆 赛季综合战力前三甲</div>
+      <div class="section-note">点击任意卡片查看该玩家完整对局履历</div>
+    </div>
+    <div class="podium-grid" id="podiumGrid"></div>
+
+    <div class="section-head">
+      <div class="section-title">📊 全员综合实力榜 &amp; 胜率明细</div>
+      <div class="section-note">点击玩家行查看个人生涯详情</div>
+    </div>
+    <div class="controls-bar">
+      <div class="btn-group" id="sortBtns">
+        <button class="ctrl-btn active" data-sort="power">综合战力</button>
+        <button class="ctrl-btn" data-sort="wr">总胜率</button>
+        <button class="ctrl-btn" data-sort="games">出场数</button>
+        <button class="ctrl-btn" data-sort="goodWr">善良胜率</button>
+        <button class="ctrl-btn" data-sort="evilWr">邪恶胜率</button>
+        <button class="ctrl-btn" data-sort="mvp">MVP/高光</button>
+      </div>
+      <div class="search-box">
+        <button class="ctrl-btn" id="minGamesBtn">仅看常驻 (≥3局)</button>
+        <input class="search-input" id="searchInput" type="text" placeholder="搜索玩家 / 外号...">
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th style="width:76px;">排名/评级</th>
+            <th style="width:104px;">玩家</th>
+            <th style="width:68px;">战力分</th>
+            <th style="width:112px;">总胜率 (胜/场)</th>
+            <th style="width:86px;">善 / 邪战绩</th>
+            <th style="width:104px;">荣誉 / 最拉</th>
+            <th>赛季评语</th>
+          </tr>
+        </thead>
+        <tbody id="rankBody"></tbody>
+      </table>
+    </div>
+    <div class="formula-note">
+      <span>📐 战力公式 = 贝叶斯平滑胜率×60 + 活跃度加分(最高15) + MVP×7 + 亮点×2.5 − 最拉×5.5 − 陪跑×1.2 + 邪恶全胜奖励(≥2局)</span>
+      <span>⚖️ 胜负按终局结算阵营计算（含中途转阵营）</span>
+    </div>
+
+    <div class="section-head">
+      <div class="section-title">🦊 骗术大师榜 vs 🐑 最易上当榜</div>
+      <div class="section-note">全部由实战名场面实锤佐证</div>
+    </div>
+    <div class="duel-grid" id="duelGrid"></div>
+
+    <div class="section-head">
+      <div class="section-title">🎭 赛季趣味之最</div>
+      <div class="section-note">名场面永久封存</div>
+    </div>
+    <div class="fun-grid" id="funGrid"></div>
+
+    <div class="section-head">
+      <div class="section-title">📜 历史对局完整档案（点击展开每局底牌）</div>
+      <div class="section-note" id="archiveCount"></div>
+    </div>
+    <div class="games-list" id="gamesList"></div>
+
+    <div class="st-box" id="storytellerBox"></div>
+    <div class="footer" id="footerText"></div>
+  </div>
+</div>
+
+<!-- Player Detail Modal -->
+<div class="modal-mask" id="playerModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="mName" style="font-size:22px;font-weight:900;color:#fff;"></span>
+          <span id="mTier"></span>
+        </div>
+        <div id="mTitle" style="font-size:12.5px;color:#f3ce80;margin-top:3px;font-weight:700;"></div>
+      </div>
+      <button class="modal-close" id="modalClose">×</button>
+    </div>
+    <div class="modal-stats" id="mStats"></div>
+    <div id="mComment" style="font-size:12.6px;color:#e4dbd0;background:rgba(255,255,255,0.04);padding:10px 12px;border-radius:9px;margin-bottom:14px;"></div>
+    <div style="font-size:13px;font-weight:800;color:#f3ce80;margin-bottom:8px;">📜 生涯逐局战绩</div>
+    <div class="modal-history" id="mHistory"></div>
+  </div>
+</div>
+
+<script src="./data/season_data.js"></script>
+<script>
+(() => {
+  const D = window.BOTC_DATA;
+  const games = D.games || [];
+
+  // Aggregate player stats dynamically from games[]
+  const map = new Map();
+  let goodWins = 0, evilWins = 0;
+
+  games.forEach((g) => {
+    if (g.winner === "good") goodWins++; else evilWins++;
+    g.players.forEach((p) => {
+      if (!map.has(p.name)) {
+        const prof = D.profiles[p.name] || {};
+        map.set(p.name, {
+          name: p.name,
+          alias: prof.alias || "",
+          title: prof.title || "血染玩家",
+          comment: prof.comment || "",
+          g: 0, w: 0, gg: 0, gw: 0, eg: 0, ew: 0,
+          mvp: 0, nom: 0, worst: 0, wnom: 0,
+          history: []
+        });
+      }
+      const s = map.get(p.name);
+      const win = p.align === g.winner;
+      s.g++; if (win) s.w++;
+      if (p.align === "good") { s.gg++; if (win) s.gw++; }
+      else { s.eg++; if (win) s.ew++; }
+      if (p.mvp) s.mvp++;
+      if (p.nom) s.nom++;
+      if (p.worst) s.worst++;
+      if (p.wnom) s.wnom++;
+      s.history.push({
+        label: g.label,
+        title: g.title,
+        role: p.role,
+        align: p.align,
+        win,
+        mvp: !!p.mvp,
+        nom: !!p.nom,
+        worst: !!p.worst,
+        tag: p.tag || ""
+      });
+    });
+  });
+
+  // Compute current streak for factions
+  let streakWinner = games.length ? games[games.length - 1].winner : "good";
+  let streakCount = 0;
+  for (let i = games.length - 1; i >= 0; i--) {
+    if (games[i].winner === streakWinner) streakCount++;
+    else break;
+  }
+
+  function getTier(score, g, worst) {
+    if (g === 1 && worst > 0) return { label: "D", cls: "t-d" };
+    if (score >= 66) return { label: "S+", cls: "t-sp" };
+    if (score >= 58) return { label: "S", cls: "t-s" };
+    if (score >= 51) return { label: "A+", cls: "t-ap" };
+    if (score >= 44) return { label: "A", cls: "t-a" };
+    if (score >= 38) return { label: "B+", cls: "t-bp" };
+    if (score >= 31) return { label: "B", cls: "t-b" };
+    if (score >= 22) return { label: "C", cls: "t-c" };
+    return { label: "C-", cls: "t-d" };
+  }
+
+  const players = Array.from(map.values()).map((s) => {
+    const wr = s.g ? (s.w / s.g) * 100 : 0;
+    const goodWr = s.gg ? (s.gw / s.gg) * 100 : -1;
+    const evilWr = s.eg ? (s.ew / s.eg) * 100 : -1;
+    // Bayesian smoothed win rate (prior 50% with weight 4)
+    const smoothWR = (s.w + 2) / (s.g + 4);
+    const evilBonus = (s.eg >= 2 && s.ew === s.eg) ? 2.5 : 0;
+    const power = +(smoothWR * 60 + Math.min(s.g, 10) * 1.5 + s.mvp * 7 + s.nom * 2.5 - s.worst * 5.5 - s.wnom * 1.2 + evilBonus).toFixed(1);
+    const tier = getTier(power, s.g, s.worst);
+    return { ...s, wr, goodWr, evilWr, power, tier };
+  });
+
+  // Default power-rank order
+  const byPower = [...players].sort((a, b) =>
+    b.power - a.power || b.wr - a.wr || b.g - a.g || (a.name === "羊皮" ? -1 : b.name === "羊皮" ? 1 : 0)
+  );
+  byPower.forEach((p, idx) => p.powerRank = idx + 1);
+
+  // Header & Meta
+  document.getElementById("siteTitle").textContent = D.meta.title;
+  document.getElementById("siteSub").textContent = `${D.meta.subtitle} ｜ 统计周期：${D.meta.period}`;
+  document.getElementById("metaRow").innerHTML = `
+    <span class="meta-pill"><strong>收录对局：</strong>${games.length} 局</span>
+    <span class="meta-pill"><strong>出场人数：</strong>${players.length} 位玩家</span>
+    <span class="meta-pill"><strong>全勤说书人：</strong>${D.meta.storyteller}</span>
+    <span class="meta-pill"><strong>最近更新：</strong>${D.meta.updatedAt}</span>
+  `;
+
+  // KPIs
+  const uniqueDates = new Set(games.map(g => g.date)).size;
+  const regulars = players.filter(p => p.g >= 3).sort((a, b) => b.wr - a.wr || b.g - a.g);
+  const topWR = regulars[0];
+  const topWRTied = regulars.filter(p => Math.abs(p.wr - topWR.wr) < 0.01 && p.g === topWR.g).map(p => p.name).join(" & ");
+  const topImpact = [...players].sort((a, b) => (b.mvp * 2 + b.nom) - (a.mvp * 2 + a.nom))[0];
+
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-label">📅 累计对局数</div>
+      <div class="kpi-val">${games.length} 局</div>
+      <div class="kpi-sub">覆盖 ${uniqueDates} 个比赛日 · ${players.length} 名玩家</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">⚔️ 阵营总大盘</div>
+      <div class="kpi-val"><span class="${evilWins >= goodWins ? 'hl-red' : 'hl-blue'}">${evilWins >= goodWins ? '邪恶' : '善良'} ${((Math.max(evilWins, goodWins)/games.length)*100).toFixed(0)}%</span></div>
+      <div class="kpi-sub"><span class="hl-blue">善 ${goodWins} 胜</span> · <span class="hl-red">邪 ${evilWins} 胜</span>（${streakWinner === 'evil' ? '邪恶' : '善良'}${streakCount}连胜）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">👑 常驻胜率王</div>
+      <div class="kpi-val"><span class="hl-gold">${topWR.wr.toFixed(1)}%</span></div>
+      <div class="kpi-sub">${topWRTied}（${topWR.w}/${topWR.g}${topWR.eg > 0 && topWR.ew === topWR.eg ? ' · 邪恶全胜' : ''}）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">🧠 最高光输出</div>
+      <div class="kpi-val"><span class="hl-purp">${topImpact.name} · ${topImpact.mvp + topImpact.nom} 次</span></div>
+      <div class="kpi-sub">${topImpact.mvp} 次 MVP ＋ ${topImpact.nom} 次亮点提名</div>
+    </div>
+  `;
+
+  // Podium (visual order: #2 left, #1 center, #3 right)
+  const top3 = [byPower[1], byPower[0], byPower[2]].filter(Boolean);
+  const podiumMeta = [
+    { cls: "podium-2", label: "🥈 NO.2 · 并列双子星" },
+    { cls: "podium-1", label: "👑 NO.1 · 赛季领跑王" },
+    { cls: "podium-3", label: "🥉 NO.3 · 最强逻辑鬼才" }
+  ];
+  document.getElementById("podiumGrid").innerHTML = top3.map((p, i) => `
+    <div class="podium-card ${podiumMeta[i].cls}" data-player="${p.name}">
+      <div class="podium-top">
+        <span class="podium-rank">${podiumMeta[i].label}</span>
+        <span class="tier ${p.tier.cls}">${p.tier.label}</span>
+      </div>
+      <div class="podium-name">${p.name}<span class="podium-alias">${p.alias && p.alias !== p.name ? '(' + p.alias + ')' : ''}</span></div>
+      <div class="podium-sub">${p.title}</div>
+      <div class="podium-pills">
+        <span class="p-pill">战力 <strong class="hl-gold">${p.power.toFixed(1)}</strong></span>
+        <span class="p-pill">胜率 <strong>${p.wr.toFixed(1)}%</strong> (${p.w}/${p.g})</span>
+        <span class="p-pill">🏆×${p.mvp} ✨×${p.nom}</span>
+      </div>
+      <div class="podium-desc">${p.comment}</div>
+    </div>
+  `).join("");
+
+  // Interactive Table State
+  let currentSort = "power";
+  let onlyRegular = false;
+  let searchQuery = "";
+
+  function renderTable() {
+    let list = [...players];
+    if (onlyRegular) list = list.filter(p => p.g >= 3);
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      list = list.filter(p => p.name.toLowerCase().includes(q) || p.alias.toLowerCase().includes(q) || p.comment.toLowerCase().includes(q));
+    }
+    list.sort((a, b) => {
+      if (currentSort === "power") return a.powerRank - b.powerRank;
+      if (currentSort === "wr") return b.wr - a.wr || b.g - a.g;
+      if (currentSort === "games") return b.g - a.g || b.wr - a.wr;
+      if (currentSort === "goodWr") return b.goodWr - a.goodWr || b.gg - a.gg;
+      if (currentSort === "evilWr") return b.evilWr - a.evilWr || b.eg - a.eg;
+      if (currentSort === "mvp") return (b.mvp * 3 + b.nom) - (a.mvp * 3 + a.nom) || b.wr - a.wr;
+      return a.powerRank - b.powerRank;
+    });
+
+    const medals = { 1: "🥇", 2: "🥈", 3: "🥉" };
+    document.getElementById("rankBody").innerHTML = list.map((p, idx) => {
+      const dispRank = idx + 1;
+      const barCls = p.wr >= 60 ? "" : p.wr >= 45 ? "purp" : p.wr >= 30 ? "blue" : "red";
+      const wrCls = p.wr >= 60 ? "hl-gold" : p.wr < 35 ? "hl-red" : "";
+      return `
+        <tr class="${dispRank <= 3 ? 'r-top' : ''}" data-player="${p.name}">
+          <td class="rank-cell"><span class="rank-num">${medals[dispRank] || dispRank}</span><span class="tier ${p.tier.cls}">${p.tier.label}</span></td>
+          <td><span class="pname">${p.name}</span><span class="palias">${p.alias}</span></td>
+          <td><span class="score-pill">${p.power.toFixed(1)}</span></td>
+          <td>
+            <div class="wr-wrap">
+              <div class="wr-top"><span class="${wrCls}">${p.wr.toFixed(1)}%</span><span>${p.w}/${p.g}</span></div>
+              <div class="wr-bar"><div class="wr-fill ${barCls}" style="width:${p.wr}%"></div></div>
+            </div>
+          </td>
+          <td class="split-cell">
+            <span class="hl-blue">善 ${p.gw}/${p.gg}</span><br>
+            <span class="hl-red">邪 ${p.ew}/${p.eg}</span>
+          </td>
+          <td class="honor-cell">
+            ${p.mvp ? `🏆 MVP×${p.mvp}` : '—'}${p.nom ? `<br>✨ 亮点×${p.nom}` : ''}
+            ${p.worst ? `<br>💀 最拉×${p.worst}` : (p.wnom ? `<br><span style="color:#a799b5;">陪跑×${p.wnom}</span>` : '')}
+          </td>
+          <td class="comment-cell">${p.comment}</td>
+        </tr>
+      `;
+    }).join("") || `<tr><td colspan="7" style="text-align:center;padding:24px;color:#9c8fb0;">未找到匹配的玩家</td></tr>`;
+  }
+
+  // Duel
+  document.getElementById("duelGrid").innerHTML = `
+    <div class="duel-card duel-liar">
+      <div class="duel-head">🦊 最会骗人 TOP 3（影帝 / 养猪宗师）</div>
+      ${D.duel.liars.map(x => `
+        <div class="duel-item">
+          <div class="duel-item-top"><span class="duel-who">${x.rank} ${x.name}</span><span class="duel-badge">${x.badge}</span></div>
+          <div>${x.desc}</div>
+        </div>
+      `).join("")}
+    </div>
+    <div class="duel-card duel-victim">
+      <div class="duel-head">🐑 最容易被骗 TOP 3（纯良上当 / 被养猪榜）</div>
+      ${D.duel.victims.map(x => `
+        <div class="duel-item">
+          <div class="duel-item-top"><span class="duel-who">${x.rank} ${x.name}</span><span class="duel-badge">${x.badge}</span></div>
+          <div>${x.desc}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  // Fun Awards
+  document.getElementById("funGrid").innerHTML = D.funAwards.map(a => `
+    <div class="fun-card">
+      <div class="fun-title">${a.icon} ${a.title}</div>
+      <div class="fun-who">${a.who}</div>
+      <div class="fun-desc">${a.desc}</div>
+    </div>
+  `).join("");
+
+  // Games Archive (newest first)
+  document.getElementById("archiveCount").textContent = `共 ${games.length} 局（默认按最新倒序排列）`;
+  document.getElementById("gamesList").innerHTML = [...games].reverse().map((g, idx) => `
+    <details class="game-item" ${idx === 0 ? "open" : ""}>
+      <summary>
+        <div class="g-left">
+          <span class="g-date">${g.label}</span>
+          <span class="g-title">${g.title}</span>
+        </div>
+        <div class="g-right">
+          <span style="color:#a799b5;">🏆 ${g.mvp.join(" / ")}</span>
+          <span class="tag ${g.winner === 'good' ? 'tag-good' : 'tag-evil'}">${g.winner === 'good' ? '善良胜' : '邪恶胜'}</span>
+        </div>
+      </summary>
+      <div class="g-detail">
+        <div class="g-meta">
+          <span>📜 剧本：${g.script}</span>
+          <span>⏱ 时长：${g.duration}</span>
+          <span>🏆 本局MVP：${g.mvp.join(" / ")}</span>
+          <span>💀 本局最拉：${g.worst.join(" / ")}</span>
+        </div>
+        <div class="g-summary">${g.summary}</div>
+        <div class="g-roster">
+          ${g.players.map(p => `
+            <div class="g-seat ${p.align === 'evil' ? 'evil' : ''}">
+              <div class="g-seat-top">
+                <span>${p.seat}号 ${p.name}</span>
+                <span class="tag ${p.tag === '转邪' ? 'tag-shift' : (p.align === 'evil' ? 'tag-evil' : 'tag-good')}">${p.tag === '转邪' ? '善→邪' : (p.align === 'evil' ? '邪恶' : '善良')}</span>
+              </div>
+              <div class="g-seat-role">${p.role}${p.mvp ? ' 🏆' : ''}${p.worst ? ' 💀' : ''}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    </details>
+  `).join("");
+
+  // Storyteller & Footer
+  document.getElementById("storytellerBox").innerHTML = `
+    <div class="st-head">🧙 特别致敬 · ${games.length} 局全勤说书人：${D.meta.storyteller}</div>
+    <div>${D.meta.storytellerNote}</div>
+  `;
+  document.getElementById("footerText").textContent = `${D.meta.title} · 截至 ${D.meta.updatedAt}（共 ${games.length} 局 · ${players.length} 人）· Hosted on GitHub Pages`;
+
+  // Player Modal
+  const modal = document.getElementById("playerModal");
+  function openPlayer(name) {
+    const p = players.find(x => x.name === name);
+    if (!p) return;
+    document.getElementById("mName").textContent = `${p.name}${p.alias && p.alias !== p.name ? ' (' + p.alias + ')' : ''}`;
+    document.getElementById("mTier").innerHTML = `<span class="tier ${p.tier.cls}">${p.tier.label} · 战力 ${p.power.toFixed(1)}</span>`;
+    document.getElementById("mTitle").textContent = `排名 #${p.powerRank} ｜ ${p.title}`;
+    document.getElementById("mStats").innerHTML = `
+      <div class="ms-box"><div class="ms-l">总胜率</div><div class="ms-v hl-gold">${p.wr.toFixed(1)}%</div><div class="ms-l">${p.w}胜 ${p.g - p.w}负</div></div>
+      <div class="ms-box"><div class="ms-l">善良胜率</div><div class="ms-v hl-blue">${p.gg ? ((p.gw/p.gg)*100).toFixed(0)+'%' : '—'}</div><div class="ms-l">${p.gw}/${p.gg}</div></div>
+      <div class="ms-box"><div class="ms-l">邪恶胜率</div><div class="ms-v hl-red">${p.eg ? ((p.ew/p.eg)*100).toFixed(0)+'%' : '—'}</div><div class="ms-l">${p.ew}/${p.eg}</div></div>
+      <div class="ms-box"><div class="ms-l">荣誉 / 最拉</div><div class="ms-v">🏆${p.mvp} 💀${p.worst}</div><div class="ms-l">亮点 ×${p.nom}</div></div>
+    `;
+    document.getElementById("mComment").textContent = p.comment;
+    document.getElementById("mHistory").innerHTML = [...p.history].reverse().map(h => `
+      <div class="mh-item">
+        <div>
+          <strong style="color:#f3ce80;">${h.label}</strong> · <span style="color:#fff;">${h.role}</span>
+          ${h.mvp ? ' <span class="hl-gold">🏆MVP</span>' : ''}${h.nom ? ' <span class="hl-purp">✨亮点</span>' : ''}${h.worst ? ' <span class="hl-red">💀最拉</span>' : ''}
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="tag ${h.tag === '转邪' ? 'tag-shift' : (h.align === 'evil' ? 'tag-evil' : 'tag-good')}">${h.tag === '转邪' ? '善→邪' : (h.align === 'evil' ? '邪恶' : '善良')}</span>
+          <span style="font-weight:900;color:${h.win ? '#7ee787' : '#ff7b89'};">${h.win ? '胜' : '负'}</span>
+        </div>
+      </div>
+    `).join("");
+    modal.classList.add("open");
+  }
+
+  // Event bindings
+  document.getElementById("sortBtns").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-sort]");
+    if (!btn) return;
+    currentSort = btn.dataset.sort;
+    document.querySelectorAll("#sortBtns .ctrl-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderTable();
+  });
+  document.getElementById("minGamesBtn").addEventListener("click", (e) => {
+    onlyRegular = !onlyRegular;
+    e.currentTarget.classList.toggle("active", onlyRegular);
+    renderTable();
+  });
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    searchQuery = e.target.value.trim();
+    renderTable();
+  });
+  document.addEventListener("click", (e) => {
+    const target = e.target.closest("[data-player]");
+    if (target) openPlayer(target.dataset.player);
+  });
+  document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+  renderTable();
+})();
+</script>
+</body>
+</html>
