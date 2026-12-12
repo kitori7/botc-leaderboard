@@ -13,13 +13,13 @@ window.BOTC_DATA = {
   profiles: {
     "羊皮": {
       alias: "羊皮皮",
-      title: "欺诈总教头 · 全勤双子星",
-      comment: "全勤 10 局 70% 胜率＋邪恶 3/3 全胜！当狼有撸猫糊弄学、金水叛变、双头养猪流；当好人有教授盲奶与真心抓谎；唯一痛点是 12/12 卡顿未提 7 惨遭南老师演穿破防。"
+      title: "欺诈总教头 · 赛季领跑王",
+      comment: "全勤 10 局 70% 胜率＋邪恶 3/3 全胜（2 MVP · 3 亮点）！当狼有撸猫糊弄学、金水叛变、双头养猪流；当好人有教授盲奶与真心抓谎；唯一痛点是 12/12 卡顿未提 7 惨遭南老师演穿破防。"
     },
     "柯柯": {
       alias: "KK EVI",
-      title: "双阵营全能王 · 全勤双子星",
-      comment: "全勤 10 局数据与羊皮完全镜像（7/10 · 邪恶 3/3 · 2 MVP · 3 亮点）！速通筑梦＋独眼吸干仇恨＋海德拉官 MVP＋疯咬 9 号打掩护，偶发牧师验死人扣分。"
+      title: "双阵营全能王 · 邪恶不败先生",
+      comment: "全勤 10 局 70% 胜率＋邪恶 3/3 全胜（1 MVP · 4 亮点）！筑梦首日速通、独眼摆烂吸干仇恨、海德拉从容吃票分裂送队友接刀＋疯咬 9 号完美打掩护，仅偶发牧师验死人略扣分。"
     },
     "PP": {
       alias: "PP",
@@ -29,12 +29,12 @@ window.BOTC_DATA = {
     "南老师": {
       alias: "wikin",
       title: "宗师级影帝 · 战术总导演",
-      comment: "12/11 帕克秒杀牛仔＋拥立 4 号夺官 MVP；12/12 突遭拥立接奇美拉，竟放弃蜗牛速胜最后 3 秒压哨提 7「把自己当好人打」演穿全场再夺 MVP！唯独偶有铁头红温吃最拉。"
+      comment: "12/11 帕克秒杀牛仔＋拥立 4 号夺 MVP；12/12 突遭拥立接奇美拉，竟放弃蜗牛速胜最后 3 秒压哨提 7「把自己当好人打」演穿全场再夺 MVP！唯独偶有铁头红温吃最拉。"
     },
     "拌饭": {
       alias: "真诚的野马",
       title: "最强进化 · 帕克代言人",
-      comment: "后期进化恐怖且 0 次最拉！奇美拉切形态绝杀、12/11 G2 帕克精准策反金水羊皮逆转（官 MVP）、贵族一眼拆穿 PP 假筑梦，成长曲线全场第一。"
+      comment: "后期进化恐怖且 0 次最拉！奇美拉切形态绝杀、12/11 G2 帕克精准策反金水羊皮逆转夺 MVP、贵族一眼拆穿 PP 假筑梦，成长曲线全场第一。"
     },
     "摆摆": {
       alias: "柏柏sama",
@@ -147,7 +147,7 @@ window.BOTC_DATA = {
   },
 
   funAwards: [
-    { icon: "😈", title: "邪恶不败双子星", who: "羊皮 (3/3) & 柯柯 (3/3)", desc: "全勤 10 局中各项数据完全镜像，且双双保持邪恶 100% 胜率，拿红牌就自带赢面！" },
+    { icon: "😈", title: "邪恶不败双子星", who: "羊皮 (3/3) & 柯柯 (3/3)", desc: "同为全勤 10 局 70% 胜率，且双双保持邪恶 3/3（100%）不败金身，拿到红牌就自带全场赢面！" },
     { icon: "🔥", title: "帕克封神三连击", who: "南老师 · 拌饭 · 米粉", desc: "12/11 至 12/12 连续三局见证帕克变地狱弃子＋白天秒拥立完成绝地翻盘，版本真神！" },
     { icon: "🧠", title: "全桌最清醒大脑", who: "PP (7次高光)", desc: "神之一盾、看穿无神论、两度独自看破奇美拉与帕克叛变，12/12 也盘出全变身链！" },
     { icon: "😭", title: "万年好人零胜王", who: "四月 (0胜4负)", desc: "多局玩家唯一 0 胜，抗推、炸车、被养猪、中蜗牛全吃遍，全村都在等你的首胜！" },
@@ -313,7 +313,7 @@ window.BOTC_DATA = {
         { seat: 2, name: "拌饭", role: "牛仔", align: "good", wnom: true },
         { seat: 3, name: "柯柯", role: "牧师", align: "good", worst: true },
         { seat: 4, name: "摆摆", role: "猫猫→大巫妖", align: "evil", nom: true, tag: "转邪" },
-        { seat: 5, name: "南老师", role: "帕克(官方MVP)", align: "evil", mvp: true },
+        { seat: 5, name: "南老师", role: "帕克", align: "evil", mvp: true },
         { seat: 6, name: "四字", role: "原大巫妖→弃子", align: "evil" },
         { seat: 7, name: "羔子", role: "送报童", align: "good" },
         { seat: 8, name: "PP", role: "代号X", align: "evil", nom: true },
@@ -334,7 +334,7 @@ window.BOTC_DATA = {
       summary: "好人开局锁出 5、6、8、9 超级铁好联盟，不料 2号拌饭（帕克）次夜精准把铁好金水 8号羊皮洗成弃子并秒拥立为新奇美拉！7号 PP 死后唯一看穿真相惜无提名权，5号南老师迷信 58 共边豪言背锅强推 2 号送走好局。",
       players: [
         { seat: 1, name: "小翅膀", role: "原奇美拉→弃子", align: "evil" },
-        { seat: 2, name: "拌饭", role: "帕克(官方MVP)", align: "evil", mvp: true },
+        { seat: 2, name: "拌饭", role: "帕克", align: "evil", mvp: true },
         { seat: 3, name: "柯柯", role: "调香师", align: "good", wnom: true },
         { seat: 4, name: "摆摆", role: "空中飞人", align: "good" },
         { seat: 5, name: "南老师", role: "大小姐", align: "good", worst: true },
@@ -352,13 +352,13 @@ window.BOTC_DATA = {
       script: "仲夏夜之梦 v1.1.1（5111）",
       winner: "evil",
       duration: "51分钟",
-      mvp: ["羊皮", "柯柯"],
+      mvp: ["羊皮"],
       worst: ["四月"],
       summary: "小羽圆梦名局！7号羊皮双头首夜拉黑 6号 PP 假发香互保，又把被心上人醉酒的 8号四月深度养猪洗脑；3号柯柯海德拉从容吃票分裂送 6号 PP 接邪恶海德拉解除共死，蓝海德拉四月听羊皮指挥误杀真贵族 2号拌饭！",
       players: [
         { seat: 1, name: "小翅膀", role: "心上人", align: "good" },
         { seat: 2, name: "拌饭", role: "贵族", align: "good", nom: true },
-        { seat: 3, name: "柯柯", role: "海德拉(官方MVP)", align: "evil", mvp: true },
+        { seat: 3, name: "柯柯", role: "海德拉", align: "evil", nom: true },
         { seat: 4, name: "摆摆", role: "游歌者", align: "good", wnom: true },
         { seat: 5, name: "南老师", role: "女武神", align: "good" },
         { seat: 6, name: "PP", role: "筑梦→双头→海德拉", align: "evil", nom: true, tag: "转邪" },

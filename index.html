@@ -1,259 +1,282 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>翻斗家血染钟楼 · 赛季排行榜</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0711" />
+<title>翻斗家血染钟楼 · 赛季排行榜 & 交互式一图流档案</title>
 <style>
   :root {
-    --bg: #0b0710;
-    --card: rgba(24, 16, 33, 0.84);
-    --card-deep: rgba(12, 8, 18, 0.72);
-    --border: rgba(226, 184, 102, 0.28);
-    --border-soft: rgba(255, 255, 255, 0.08);
-    --gold: #f3ce80;
-    --gold-bright: #ffe6a8;
-    --red: #ff7a89;
-    --blue: #7cc4ff;
-    --purp: #d8b4fe;
-    --text: #efe8df;
-    --muted: #a698b6;
+    --bg: #0b0711;
+    --bg-2: #140c1f;
+    --card: rgba(25, 16, 39, 0.9);
+    --card-deep: rgba(15, 9, 25, 0.94);
+    --border: rgba(226, 184, 102, 0.24);
+    --gold: #f0c975;
+    --gold-bright: #ffe6a3;
+    --red: #ff6b7b;
+    --blue: #7ac4ff;
+    --purp: #cf9fff;
+    --green: #7ee787;
+    --text: #efe8dd;
+    --muted: #a699b6;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
   body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
     background:
-      radial-gradient(ellipse 75% 420px at 50% 0%, rgba(196, 28, 56, 0.34), transparent 72%),
-      radial-gradient(ellipse 65% 480px at 95% 32%, rgba(114, 52, 178, 0.2), transparent 70%),
-      radial-gradient(ellipse 70% 500px at 6% 75%, rgba(212, 148, 48, 0.14), transparent 70%),
-      linear-gradient(180deg, #140a18 0%, #0b0710 55%, #120916 100%);
-    background-attachment: fixed;
+      radial-gradient(ellipse 900px 520px at 14% 0%, rgba(164, 34, 62, 0.24), transparent 62%),
+      radial-gradient(ellipse 840px 520px at 86% 6%, rgba(88, 52, 168, 0.24), transparent 62%),
+      linear-gradient(180deg, #0b0711 0%, #130b1d 55%, #0c0712 100%);
     color: var(--text);
-    font-family: "Microsoft YaHei UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
     min-height: 100vh;
+    max-width: 100%;
+    overflow-x: clip;
+    touch-action: manipulation;
   }
+  body.modal-open { overflow: hidden; }
+
+  .hl-gold { color: var(--gold-bright); font-weight: 700; }
+  .hl-red  { color: var(--red); font-weight: 700; }
+  .hl-blue { color: var(--blue); font-weight: 700; }
+  .hl-purp { color: var(--purp); font-weight: 700; }
+
   .container {
-    max-width: 1040px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 28px 16px 56px;
-  }
-  .frame {
-    border: 1.5px solid rgba(226, 184, 102, 0.34);
-    border-radius: 22px;
-    padding: 28px 24px 32px;
-    background: rgba(15, 9, 21, 0.74);
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
-    backdrop-filter: blur(8px);
+    padding: 24px 16px 56px;
   }
 
   /* Header */
-  .header {
+  .hero {
     text-align: center;
-    padding-bottom: 22px;
-    margin-bottom: 22px;
-    border-bottom: 1px solid rgba(226, 184, 102, 0.22);
+    padding: 22px 16px 18px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(35, 19, 48, 0.85) 0%, rgba(18, 11, 29, 0.85) 100%);
+    border: 1px solid rgba(230, 186, 103, 0.32);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5);
+    margin-bottom: 18px;
+    position: relative;
   }
-  .kicker {
+  .hero-kicker {
     display: inline-block;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 2.5px;
     color: var(--gold);
     background: rgba(230, 186, 103, 0.12);
-    border: 1px solid rgba(230, 186, 103, 0.36);
-    padding: 4px 14px;
+    border: 1px solid rgba(230, 186, 103, 0.34);
+    padding: 3px 13px;
     border-radius: 999px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
-  .header h1 {
-    font-size: clamp(24px, 4.2vw, 36px);
+  .hero h1 {
+    font-size: clamp(23px, 5vw, 38px);
     font-weight: 900;
-    letter-spacing: 1.8px;
-    background: linear-gradient(180deg, #fff8ea 0%, #ecc06d 100%);
+    letter-spacing: 1px;
+    background: linear-gradient(180deg, #fff7e2 0%, #f1c66a 58%, #cf8f35 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
-  .header-sub { font-size: 13.5px; color: #bcaad0; margin-bottom: 14px; }
-  .meta-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .hero-sub { font-size: 13px; color: #cbc0d4; margin-bottom: 12px; }
+  .meta-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
   .meta-pill {
-    font-size: 12px;
-    color: #d7ccb8;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 11.8px;
+    color: #e6ddce;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     padding: 4px 11px;
-    border-radius: 8px;
+    border-radius: 999px;
   }
   .meta-pill strong { color: var(--gold); }
+
+  /* Desktop Quick Jump Bar */
+  .quick-nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 13px;
+  }
+  .qnav-btn {
+    text-decoration: none;
+    font-size: 12.2px;
+    font-weight: 700;
+    color: #ede4d6;
+    background: rgba(230, 186, 103, 0.1);
+    border: 1px solid rgba(230, 186, 103, 0.28);
+    padding: 5px 13px;
+    border-radius: 999px;
+    transition: all 0.15s ease;
+  }
+  .qnav-btn:hover { background: rgba(230, 186, 103, 0.24); color: #fff; }
 
   /* KPI Grid */
   .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 24px;
+    gap: 11px;
+    margin-bottom: 20px;
   }
   .kpi-card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 14px 13px;
+    padding: 13px 14px;
     text-align: center;
   }
-  .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
-  .kpi-val { font-size: 22px; font-weight: 900; color: #fff6e6; line-height: 1.2; }
-  .kpi-sub { font-size: 11.4px; color: #cbbcd8; margin-top: 5px; }
+  .kpi-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #fff6e6; line-height: 1.25; }
+  .kpi-sub { font-size: 11.2px; color: #c7bcd0; margin-top: 3px; }
 
-  .hl-gold { color: var(--gold); font-weight: 700; }
-  .hl-red { color: var(--red); font-weight: 700; }
-  .hl-blue { color: var(--blue); font-weight: 700; }
-  .hl-purp { color: var(--purp); font-weight: 700; }
-
-  /* Section Titles */
-  .section-head {
+  /* Section Title */
+  .sec-wrap { margin-bottom: 24px; scroll-margin-top: 16px; }
+  .sec-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
     flex-wrap: wrap;
-    margin: 26px 0 12px;
+    gap: 8px;
+    margin-bottom: 11px;
   }
-  .section-title {
-    font-size: 16px;
-    font-weight: 800;
+  .sec-title {
+    font-size: 17px;
+    font-weight: 900;
     color: var(--gold);
-    letter-spacing: 0.7px;
     display: flex;
     align-items: center;
     gap: 8px;
   }
-  .section-title::before {
+  .sec-title::before {
     content: "";
     width: 4px;
-    height: 16px;
-    border-radius: 2px;
-    background: linear-gradient(180deg, #f7d282, #c9384a);
-    display: inline-block;
+    height: 17px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #ffe299, #cf8f35);
   }
-  .section-note { font-size: 11.8px; color: var(--muted); }
+  .sec-hint { font-size: 11.8px; color: var(--muted); }
 
   /* Podium */
   .podium-grid {
     display: grid;
-    grid-template-columns: 1fr 1.12fr 1fr;
+    grid-template-columns: 1fr 1.08fr 1fr;
     gap: 12px;
     align-items: stretch;
   }
   .podium-card {
-    border-radius: 16px;
-    padding: 16px 15px;
+    border-radius: 15px;
+    padding: 15px 16px;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    cursor: pointer;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    gap: 7px;
   }
-  .podium-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(0,0,0,0.45); }
+  .podium-card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45); }
   .podium-1 {
-    background: linear-gradient(160deg, rgba(240, 190, 74, 0.24) 0%, rgba(44, 27, 16, 0.86) 100%);
-    border: 1.5px solid rgba(246, 205, 118, 0.68);
+    background: linear-gradient(155deg, rgba(242, 193, 78, 0.24) 0%, rgba(44, 24, 34, 0.94) 100%);
+    border: 1.5px solid rgba(245, 200, 95, 0.68);
   }
   .podium-2 {
-    background: linear-gradient(160deg, rgba(168, 192, 232, 0.18) 0%, rgba(28, 22, 42, 0.86) 100%);
-    border: 1.2px solid rgba(168, 198, 240, 0.48);
+    background: linear-gradient(155deg, rgba(164, 184, 224, 0.18) 0%, rgba(28, 22, 46, 0.92) 100%);
+    border: 1.2px solid rgba(182, 200, 236, 0.44);
   }
   .podium-3 {
-    background: linear-gradient(160deg, rgba(214, 134, 88, 0.18) 0%, rgba(36, 20, 28, 0.86) 100%);
-    border: 1.2px solid rgba(218, 142, 96, 0.45);
+    background: linear-gradient(155deg, rgba(168, 85, 247, 0.18) 0%, rgba(30, 18, 48, 0.92) 100%);
+    border: 1.2px solid rgba(192, 132, 252, 0.44);
   }
-  .podium-top { display: flex; justify-content: space-between; align-items: center; }
-  .podium-rank { font-size: 12.2px; font-weight: 800; }
-  .podium-1 .podium-rank { color: #ffd97d; }
-  .podium-2 .podium-rank { color: #c7dcff; }
-  .podium-3 .podium-rank { color: #f2b48c; }
-  .podium-name { font-size: 22px; font-weight: 900; color: #fff; }
-  .podium-alias { font-size: 12.5px; color: #ccb8d8; font-weight: 500; margin-left: 4px; }
-  .podium-sub { font-size: 11.8px; color: #f5d89e; font-weight: 700; }
-  .podium-pills { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11.4px; }
+  .podium-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .podium-rank { font-size: 12px; font-weight: 800; color: var(--gold-bright); }
+  .podium-name { font-size: 20px; font-weight: 900; color: #fff; }
+  .podium-alias { font-size: 12px; color: var(--muted); font-weight: 500; margin-left: 5px; }
+  .podium-sub { font-size: 12px; color: #e2d4c0; font-weight: 600; }
+  .podium-pills { display: flex; flex-wrap: wrap; gap: 5px; }
   .p-pill {
-    background: rgba(0, 0, 0, 0.36);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 11.4px;
+    padding: 2px 8px;
     border-radius: 6px;
-    padding: 2px 7px;
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.09);
   }
-  .podium-desc { font-size: 12px; color: #e4dbd0; line-height: 1.5; }
+  .podium-desc { font-size: 12px; color: #dbd1c7; line-height: 1.55; }
 
-  /* Controls */
+  /* Controls Bar */
   .controls-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 12px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border-soft);
-    border-radius: 12px;
-    padding: 10px 12px;
+    margin-bottom: 10px;
   }
-  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
   .ctrl-btn {
-    background: rgba(255, 255, 255, 0.06);
-    color: #d8cee2;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    padding: 5px 11px;
-    font-size: 12px;
+    background: rgba(255, 255, 255, 0.055);
+    color: #d8cedf;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.2px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.15s ease;
+    white-space: nowrap;
+    transition: all 0.14s ease;
     font-family: inherit;
   }
-  .ctrl-btn:hover { background: rgba(230, 186, 103, 0.16); color: #fff; }
+  .ctrl-btn:hover { border-color: rgba(230, 186, 103, 0.48); color: #fff; }
   .ctrl-btn.active {
-    background: linear-gradient(135deg, rgba(240, 190, 74, 0.3), rgba(185, 28, 59, 0.25));
-    border-color: rgba(243, 206, 128, 0.65);
+    background: rgba(230, 186, 103, 0.24);
+    border-color: rgba(242, 200, 108, 0.72);
     color: var(--gold-bright);
   }
-  .search-box {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .search-input {
-    background: rgba(0, 0, 0, 0.38);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 8px;
-    padding: 5px 10px;
+  .filter-right { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+  .search-input, .filter-select {
+    background: rgba(15, 9, 25, 0.88);
+    border: 1px solid rgba(226, 184, 102, 0.28);
     color: #fff;
-    font-size: 12.2px;
-    width: 150px;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 13px;
     outline: none;
     font-family: inherit;
   }
-  .search-input:focus { border-color: var(--gold); }
+  .search-input { width: 175px; }
+  .search-input::placeholder { color: #8c7fa0; }
+  .search-input:focus, .filter-select:focus { border-color: var(--gold); }
+  .filter-select option { background: #191027; color: #fff; }
 
   /* Tier Badges */
   .tier {
     display: inline-block;
     font-size: 11px;
     font-weight: 900;
-    padding: 1.5px 7px;
+    padding: 2px 7px;
     border-radius: 6px;
-    min-width: 30px;
-    text-align: center;
+    letter-spacing: 0.4px;
   }
-  .t-sp { color: #1a1004; background: linear-gradient(135deg, #ffe28a, #d89628); }
-  .t-s  { color: #fff; background: linear-gradient(135deg, #c084fc, #7e22ce); }
-  .t-ap { color: #fff; background: linear-gradient(135deg, #fb7185, #be123c); }
+  .t-sp { color: #1d1002; background: linear-gradient(135deg, #fff1ba, #eab338); }
+  .t-s  { color: #f6e7ff; background: linear-gradient(135deg, rgba(168,85,247,0.85), rgba(107,33,168,0.9)); border: 1px solid rgba(216,180,254,0.55); }
+  .t-ap { color: #ffd9de; background: linear-gradient(135deg, rgba(225,29,72,0.72), rgba(159,18,57,0.82)); border: 1px solid rgba(251,113,133,0.45); }
   .t-a  { color: #ffe7b8; background: rgba(235, 178, 72, 0.24); border: 1px solid rgba(235, 178, 72, 0.55); }
   .t-bp { color: #93c5fd; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(96, 165, 250, 0.45); }
   .t-b  { color: #a7f3d0; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.42); }
   .t-c  { color: #d6c8e0; background: rgba(148, 130, 168, 0.18); border: 1px solid rgba(168, 150, 188, 0.36); }
   .t-d  { color: #ff99a4; background: rgba(225, 29, 72, 0.22); border: 1px solid rgba(255, 92, 110, 0.45); }
 
-  /* Table */
+  /* Desktop Ranking Table */
   .table-wrap {
     overflow-x: auto;
     border-radius: 13px;
@@ -277,14 +300,11 @@
     white-space: nowrap;
   }
   table.rank-table td {
-    padding: 8.5px 10px;
+    padding: 9px 10px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.055);
     vertical-align: middle;
   }
-  table.rank-table tbody tr {
-    cursor: pointer;
-    transition: background 0.15s ease;
-  }
+  table.rank-table tbody tr { cursor: pointer; transition: background 0.14s ease; }
   table.rank-table tbody tr:hover { background: rgba(230, 186, 103, 0.11) !important; }
   table.rank-table tbody tr:last-child td { border-bottom: none; }
   tr.r-top { background: rgba(235, 184, 72, 0.08); }
@@ -313,8 +333,67 @@
   .honor-cell { white-space: nowrap; font-size: 11.5px; line-height: 1.48; }
   .comment-cell { font-size: 12px; color: #dfd6ca; line-height: 1.48; }
 
+  /* Mobile Native Ranking Cards (shown < 820px) */
+  .mobile-rank-list { display: none; flex-direction: column; gap: 9px; }
+  .mr-card {
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 13px;
+    padding: 12px 13px;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+  .mr-card.r-top {
+    border-color: rgba(235, 184, 72, 0.44);
+    background: linear-gradient(155deg, rgba(235, 184, 72, 0.1) 0%, rgba(24, 15, 38, 0.94) 100%);
+  }
+  .mr-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .mr-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .mr-rank { font-size: 15px; font-weight: 900; color: var(--gold); min-width: 24px; text-align: center; }
+  .mr-name-wrap { min-width: 0; }
+  .mr-name { font-size: 15px; font-weight: 900; color: #fff; }
+  .mr-alias { font-size: 11px; color: var(--muted); margin-left: 5px; }
+  .mr-stats-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+  .mr-wr-box { flex: 1; min-width: 110px; }
+  .mr-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .mr-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .mr-comment {
+    font-size: 12.2px;
+    color: #ded4c8;
+    line-height: 1.5;
+    padding-top: 7px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  }
+  .mr-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    font-size: 11.2px;
+    color: var(--muted);
+  }
+  .mr-cta { color: var(--gold); font-weight: 700; }
+
   .formula-note {
-    margin-top: 8px;
+    margin-top: 9px;
     font-size: 11.4px;
     color: var(--muted);
     display: flex;
@@ -324,14 +403,14 @@
   }
 
   /* Duel Grid */
-  .duel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .duel-card { border-radius: 14px; padding: 15px 16px; display: flex; flex-direction: column; gap: 9px; }
+  .duel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+  .duel-card { border-radius: 14px; padding: 14px 15px; display: flex; flex-direction: column; gap: 9px; }
   .duel-liar {
-    background: linear-gradient(155deg, rgba(220, 38, 68, 0.18) 0%, rgba(34, 14, 28, 0.84) 100%);
+    background: linear-gradient(155deg, rgba(220, 38, 68, 0.18) 0%, rgba(34, 14, 28, 0.86) 100%);
     border: 1.2px solid rgba(255, 92, 110, 0.45);
   }
   .duel-victim {
-    background: linear-gradient(155deg, rgba(59, 130, 246, 0.16) 0%, rgba(18, 22, 38, 0.84) 100%);
+    background: linear-gradient(155deg, rgba(59, 130, 246, 0.16) 0%, rgba(18, 22, 38, 0.86) 100%);
     border: 1.2px solid rgba(96, 165, 250, 0.44);
   }
   .duel-head { font-size: 14.5px; font-weight: 900; padding-bottom: 7px; border-bottom: 1px dashed rgba(255, 255, 255, 0.14); }
@@ -342,10 +421,10 @@
     border: 1px solid rgba(255, 255, 255, 0.07);
     border-radius: 9px;
     padding: 9px 11px;
-    font-size: 12px;
+    font-size: 12.2px;
     color: #e4dbd0;
   }
-  .duel-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+  .duel-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; flex-wrap: wrap; }
   .duel-who { font-size: 13.5px; font-weight: 900; color: #fff; }
   .duel-badge { font-size: 10.8px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
   .duel-liar .duel-badge { color: #ffd4d9; background: rgba(225, 29, 72, 0.35); }
@@ -361,199 +440,832 @@
   }
   .fun-title { font-size: 12.2px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
   .fun-who { font-size: 14.5px; font-weight: 900; color: #fff; margin-bottom: 4px; }
-  .fun-desc { font-size: 11.8px; color: #d8cdd4; }
+  .fun-desc { font-size: 12px; color: #d8cdd4; }
 
-  /* Games Archive Accordion */
-  .games-list { display: flex; flex-direction: column; gap: 9px; }
-  .game-item {
+  /* Interactive Games Archive Section */
+  .archive-toolbar {
     background: var(--card);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 13px;
-    overflow: hidden;
-  }
-  .game-item summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
     display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .archive-search-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
     align-items: center;
+  }
+  .archive-search {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(11, 7, 17, 0.9);
+    border: 1px solid rgba(226, 184, 102, 0.32);
+    color: #fff;
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 13.5px;
+    outline: none;
+    font-family: inherit;
+  }
+  .archive-search:focus { border-color: var(--gold); }
+  .archive-search::placeholder { color: #8c7fa0; }
+  .archive-pills-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .games-list { display: flex; flex-direction: column; gap: 11px; }
+  .game-card {
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 14px 16px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .game-card:hover { border-color: rgba(230, 186, 103, 0.45); }
+  .gc-top {
+    display: flex;
     justify-content: space-between;
+    align-items: flex-start;
     gap: 10px;
     flex-wrap: wrap;
-    user-select: none;
+    margin-bottom: 8px;
   }
-  .game-item summary::-webkit-details-marker { display: none; }
-  .game-item summary:hover { background: rgba(255, 255, 255, 0.03); }
-  .g-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .gc-title-box { flex: 1; min-width: 220px; }
+  .gc-badges { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 5px; }
   .g-date {
-    font-size: 11.5px; font-weight: 800; color: var(--gold);
-    background: rgba(230, 186, 103, 0.13);
-    border: 1px solid rgba(230, 186, 103, 0.28);
+    font-size: 11.4px; font-weight: 800; color: var(--gold);
+    background: rgba(230, 186, 103, 0.14);
+    border: 1px solid rgba(230, 186, 103, 0.3);
+    padding: 2px 8px; border-radius: 6px;
+    white-space: nowrap;
+  }
+  .g-script-pill {
+    font-size: 11.2px; color: #c7bcd4;
+    background: rgba(255, 255, 255, 0.06);
     padding: 2px 8px; border-radius: 6px;
   }
-  .g-title { font-size: 14px; font-weight: 800; color: #fff6ea; }
-  .g-right { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .g-title { font-size: 15.5px; font-weight: 900; color: #fff6ea; line-height: 1.38; cursor: pointer; }
+  .g-title:hover { color: var(--gold-bright); }
+  .gc-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .tag {
     display: inline-block; font-size: 11.2px; font-weight: 700;
     padding: 2px 8px; border-radius: 999px; white-space: nowrap;
   }
-  .tag-good { color: #7cc4ff; background: rgba(59, 158, 255, 0.15); border: 1px solid rgba(86, 176, 255, 0.35); }
-  .tag-evil { color: #ff7a88; background: rgba(239, 68, 88, 0.18); border: 1px solid rgba(255, 92, 110, 0.42); }
-  .tag-shift { color: #d8b4fe; background: rgba(168, 85, 247, 0.22); border: 1px solid rgba(192, 132, 252, 0.5); }
-  .g-detail {
-    padding: 0 15px 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
-    font-size: 12.4px;
-    color: #e2d8cc;
-  }
-  .g-meta { display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0 8px; font-size: 11.8px; color: var(--muted); }
-  .g-summary {
-    background: rgba(0, 0, 0, 0.26);
+  .tag-good { color: #7cc4ff; background: rgba(59, 158, 255, 0.16); border: 1px solid rgba(86, 176, 255, 0.36); }
+  .tag-evil { color: #ff7a88; background: rgba(239, 68, 88, 0.19); border: 1px solid rgba(255, 92, 110, 0.44); }
+  .tag-demon { color: #ffd4d9; background: rgba(220, 38, 68, 0.35); border: 1px solid rgba(255, 92, 110, 0.55); }
+  .tag-outsider { color: #fde68a; background: rgba(234, 179, 8, 0.18); border: 1px solid rgba(250, 204, 21, 0.42); }
+  .tag-shift { color: #e2c6ff; background: rgba(168, 85, 247, 0.24); border: 1px solid rgba(192, 132, 252, 0.52); }
+
+  .gc-summary {
+    background: rgba(0, 0, 0, 0.28);
     border-left: 3px solid var(--gold);
     padding: 8px 11px;
     border-radius: 6px;
+    font-size: 12.6px;
+    color: #e4dad0;
+    margin-bottom: 9px;
+  }
+  .gc-match-box {
+    background: rgba(240, 201, 117, 0.1);
+    border: 1px dashed rgba(240, 201, 117, 0.42);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: #f4e6cc;
+    margin-bottom: 9px;
+  }
+  .gc-match-box mark, .search-mark {
+    background: rgba(240, 201, 117, 0.34);
+    color: #fff6d6;
+    border-radius: 3px;
+    padding: 0 3px;
+    font-weight: 800;
+  }
+  .gc-roster-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
     margin-bottom: 10px;
   }
-  .g-roster {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-    gap: 7px;
+  .seat-chip {
+    font-size: 11.4px;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #dfd6cb;
+    cursor: pointer;
+    transition: border-color 0.14s ease;
   }
-  .g-seat {
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 8px;
-    padding: 6px 9px;
-    font-size: 11.8px;
+  .seat-chip:hover { border-color: var(--gold); color: #fff; }
+  .seat-chip.evil { background: rgba(239, 68, 88, 0.11); border-color: rgba(255, 92, 110, 0.25); }
+  .seat-chip.focus { border-color: var(--gold-bright); background: rgba(240, 201, 117, 0.2); color: #fff; }
+
+  .gc-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
   }
-  .g-seat.evil { background: rgba(220, 38, 68, 0.09); border-color: rgba(255, 92, 110, 0.22); }
-  .g-seat-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #fff; }
-  .g-seat-role { font-size: 11.2px; color: #e2cfa4; margin-top: 2px; }
+  .gc-honors { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: #cbc0d4; }
+  .gc-actions { display: flex; gap: 7px; align-items: center; }
+  .btn-primary {
+    background: linear-gradient(135deg, rgba(240, 201, 117, 0.28), rgba(207, 143, 53, 0.24));
+    border: 1px solid rgba(240, 201, 117, 0.65);
+    color: var(--gold-bright);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12.4px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .btn-primary:hover { background: linear-gradient(135deg, rgba(240, 201, 117, 0.42), rgba(207, 143, 53, 0.36)); color: #fff; }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #ded4e4;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: #fff; }
 
   /* Storyteller Box */
-  .st-box {
-    margin-top: 20px;
-    background: linear-gradient(135deg, rgba(44, 24, 58, 0.85), rgba(20, 13, 28, 0.92));
-    border: 1px solid rgba(226, 184, 102, 0.34);
+  .storyteller-box {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(34, 20, 52, 0.9));
+    border: 1.2px solid rgba(192, 132, 252, 0.42);
     border-radius: 14px;
-    padding: 15px 18px;
+    padding: 15px 17px;
     font-size: 12.6px;
-    color: #e4dbd0;
+    color: #e4d8f2;
   }
-  .st-head { font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+  .st-head { font-size: 14.5px; font-weight: 900; color: var(--purp); margin-bottom: 5px; }
 
-  .footer {
-    margin-top: 22px;
+  footer {
     text-align: center;
-    font-size: 11.8px;
-    color: #8f809d;
-    letter-spacing: 0.8px;
+    font-size: 11.5px;
+    color: #847796;
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  /* Modal */
-  .modal-mask {
+  /* ==================== MODALS (Player + Full-Game 一图流) ==================== */
+  .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(5, 3, 10, 0.78);
-    backdrop-filter: blur(5px);
+    background: rgba(6, 3, 12, 0.84);
+    backdrop-filter: blur(6px);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 16px;
-    z-index: 999;
+    padding: 14px;
+    z-index: 1000;
+    overscroll-behavior: contain;
   }
-  .modal-mask.open { display: flex; }
-  .modal {
+  .modal-backdrop.open { display: flex; }
+
+  /* Player Modal */
+  .modal-panel {
     width: 100%;
-    max-width: 620px;
-    max-height: 86vh;
+    max-width: 640px;
+    max-height: 88vh;
     overflow-y: auto;
-    background: #170f21;
-    border: 1.5px solid rgba(243, 206, 128, 0.48);
-    border-radius: 18px;
-    padding: 22px 20px;
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
-  }
-  .modal-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-    margin-bottom: 14px;
+    -webkit-overflow-scrolling: touch;
+    background: #170e25;
+    border: 1.4px solid rgba(230, 186, 103, 0.48);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.72);
+    position: relative;
   }
   .modal-close {
-    background: rgba(255, 255, 255, 0.08);
-    border: none;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     color: #fff;
-    width: 30px;
-    height: 30px;
-    border-radius: 999px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
     font-size: 16px;
     cursor: pointer;
-  }
-  .modal-close:hover { background: rgba(255, 92, 110, 0.35); }
-  .modal-stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 14px;
+    place-items: center;
   }
+  .modal-close:hover { background: rgba(230, 186, 103, 0.28); }
+  .m-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 5px; padding-right: 40px; }
+  .m-name { font-size: 21px; font-weight: 900; color: #fff; }
+  .m-title { font-size: 12.6px; color: var(--gold); margin-bottom: 12px; }
+  .m-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
   .ms-box {
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(0, 0, 0, 0.32);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 10px;
     padding: 8px;
     text-align: center;
   }
   .ms-l { font-size: 10.8px; color: var(--muted); }
-  .ms-v { font-size: 16px; font-weight: 900; color: #fff; margin-top: 2px; }
-  .modal-history { display: flex; flex-direction: column; gap: 7px; }
+  .ms-v { font-size: 16px; font-weight: 900; color: #fff; margin: 2px 0; }
+  .m-comment {
+    background: rgba(230, 186, 103, 0.09);
+    border-left: 3px solid var(--gold);
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 12.6px;
+    margin-bottom: 14px;
+  }
+  .m-hist-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.6px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .m-hist-list { display: flex; flex-direction: column; gap: 7px; }
   .mh-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    background: rgba(0, 0, 0, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 9px;
-    padding: 8px 11px;
-    font-size: 12px;
+    padding: 9px 11px;
+    font-size: 12.4px;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .mh-item:hover { border-color: rgba(230, 186, 103, 0.55); background: rgba(230, 186, 103, 0.09); }
+
+  /* Full-Game 一图流 Viewer Modal */
+  .game-modal-panel {
+    width: 100%;
+    max-width: 960px;
+    max-height: 92vh;
+    background: #130b1e;
+    border: 1.5px solid rgba(230, 186, 103, 0.5);
+    border-radius: 18px;
+    box-shadow: 0 24px 68px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .gm-sticky-top {
+    background: linear-gradient(180deg, #1d112d 0%, #160d24 100%);
+    border-bottom: 1px solid rgba(230, 186, 103, 0.25);
+    padding: 12px 16px 10px;
+    flex-shrink: 0;
+  }
+  .gm-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .gm-bar-left, .gm-bar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .gm-meta-strip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+  }
+  .gm-nav-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #f0e8dc;
+    border-radius: 9px;
+    padding: 5px 10px;
+    font-size: 12.2px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .gm-nav-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-bright); }
+  .gm-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .gm-title { font-size: 18px; font-weight: 900; color: #fff7e6; line-height: 1.35; margin-bottom: 4px; }
+  .gm-sub { font-size: 12px; color: #bfb3cc; margin-bottom: 10px; }
+
+  .gm-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    margin-bottom: 8px;
+  }
+  .gm-tabs::-webkit-scrollbar { display: none; }
+  .gm-tab {
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #d7cce0;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12.2px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .gm-tab.active {
+    background: rgba(230, 186, 103, 0.25);
+    border-color: rgba(240, 201, 117, 0.72);
+    color: var(--gold-bright);
   }
 
-  /* Responsive */
+  .gm-hl-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-top: 2px;
+  }
+  .gm-hl-bar::-webkit-scrollbar { display: none; }
+  .gm-hl-label { font-size: 11.2px; color: var(--muted); white-space: nowrap; flex-shrink: 0; margin-right: 2px; }
+  .gm-hl-pill {
+    font-size: 11.4px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: #d8cedf;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-family: inherit;
+  }
+  .gm-hl-pill.active {
+    background: rgba(240, 201, 117, 0.28);
+    border-color: var(--gold-bright);
+    color: #fff8df;
+  }
+
+  .gm-scroll {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 18px 26px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Poster Blocks inside Full-Game Modal */
+  .p-block-title {
+    font-size: 14.5px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .truth-callout {
+    background: linear-gradient(135deg, rgba(220, 38, 68, 0.18), rgba(40, 16, 36, 0.85));
+    border: 1.2px solid rgba(255, 92, 110, 0.44);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12.8px;
+    color: #f3e8df;
+    line-height: 1.6;
+  }
+  .truth-callout.gold {
+    background: linear-gradient(135deg, rgba(235, 184, 72, 0.18), rgba(38, 24, 22, 0.86));
+    border-color: rgba(240, 201, 117, 0.48);
+  }
+  .truth-callout.purp {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(32, 16, 48, 0.88));
+    border-color: rgba(192, 132, 252, 0.5);
+  }
+  .truth-callout.crash {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(48, 20, 24, 0.88));
+    border-color: rgba(251, 191, 36, 0.52);
+  }
+
+  /* Detailed Role Table (Desktop) + Seat Cards (Mobile) */
+  .d-table-wrap {
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    background: rgba(11, 7, 17, 0.72);
+  }
+  table.d-role-table { width: 100%; border-collapse: collapse; font-size: 12.4px; }
+  table.d-role-table th {
+    text-align: left;
+    padding: 8px 10px;
+    background: rgba(230, 186, 103, 0.12);
+    color: var(--gold);
+    font-size: 11.8px;
+    border-bottom: 1px solid rgba(230, 186, 103, 0.22);
+    white-space: nowrap;
+  }
+  table.d-role-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  table.d-role-table tr:last-child td { border-bottom: none; }
+  table.d-role-table tr.row-evil, table.d-role-table tr.row-demon { background: rgba(239, 68, 88, 0.09); }
+  table.d-role-table tr.row-shift { background: rgba(168, 85, 247, 0.12); }
+  table.d-role-table tr.hl-row {
+    background: rgba(240, 201, 117, 0.2) !important;
+    outline: 1.5px solid rgba(240, 201, 117, 0.75);
+  }
+  .clickable-player {
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: underline dotted rgba(240, 201, 117, 0.55);
+    text-underline-offset: 3px;
+  }
+  .clickable-player:hover { color: var(--gold-bright); }
+  .role-sub { display: block; font-size: 11px; color: var(--purp); margin-top: 2px; }
+  .role-sub.red { color: var(--red); }
+  .player-id { display: block; font-size: 10.6px; color: var(--muted); font-weight: 500; }
+
+  .d-roster-cards { display: none; flex-direction: column; gap: 8px; }
+  .dr-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 11px;
+    padding: 10px 12px;
+  }
+  .dr-card.row-evil, .dr-card.row-demon { background: rgba(239, 68, 88, 0.1); border-color: rgba(255, 92, 110, 0.28); }
+  .dr-card.row-shift { background: rgba(168, 85, 247, 0.13); border-color: rgba(192, 132, 252, 0.36); }
+  .dr-card.hl-row { border-color: var(--gold-bright) !important; background: rgba(240, 201, 117, 0.16) !important; }
+  .dr-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap; }
+  .dr-who { display: flex; align-items: center; gap: 7px; font-size: 13.5px; }
+  .dr-seat {
+    font-size: 11px; font-weight: 900; color: var(--gold);
+    background: rgba(230, 186, 103, 0.14);
+    padding: 1px 7px; border-radius: 5px;
+  }
+  .dr-role { font-size: 12.6px; font-weight: 800; color: #f6e7cf; margin-bottom: 4px; }
+  .dr-notes { font-size: 12.2px; color: #dcd2c8; line-height: 1.52; }
+
+  /* Timeline */
+  .d-timeline { display: flex; flex-direction: column; gap: 9px; }
+  .dtl-item {
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.038);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3.5px solid var(--gold);
+    border-radius: 11px;
+    padding: 11px 13px;
+  }
+  .dtl-item.night {
+    background: rgba(94, 58, 178, 0.12);
+    border-color: rgba(168, 130, 248, 0.24);
+    border-left-color: var(--purp);
+  }
+  .dtl-item.finale {
+    background: rgba(220, 38, 68, 0.12);
+    border-color: rgba(255, 92, 110, 0.28);
+    border-left-color: var(--red);
+  }
+  .dtl-stage {
+    font-size: 12.4px;
+    font-weight: 900;
+    color: var(--gold-bright);
+    line-height: 1.4;
+  }
+  .dtl-item.night .dtl-stage { color: var(--purp); }
+  .dtl-item.finale .dtl-stage { color: #ff8e9c; }
+  .dtl-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.6px; color: #e5dcd2; line-height: 1.56; }
+  .dtl-list li {
+    position: relative;
+    padding-left: 13px;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+  }
+  .dtl-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 900;
+  }
+  .dtl-list li.hl-bullet {
+    background: rgba(240, 201, 117, 0.17);
+    border: 1px solid rgba(240, 201, 117, 0.48);
+    padding: 5px 8px 5px 18px;
+    color: #fff;
+  }
+  .dtl-list li.hl-bullet::before { left: 6px; }
+  .dtl-list li.dim-bullet { opacity: 0.42; }
+
+  /* Evidence Card with Click-to-Zoom Screenshot */
+  .d-evidence {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 14px;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(28, 16, 44, 0.92));
+    border: 1.2px solid rgba(192, 132, 252, 0.45);
+    border-radius: 13px;
+    padding: 13px;
+  }
+  .d-ev-img-wrap {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    cursor: zoom-in;
+    position: relative;
+    background: #09060f;
+  }
+  .d-ev-img-wrap img { width: 100%; max-height: 280px; object-fit: contain; display: block; }
+  .d-ev-zoom-tip {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    background: rgba(0, 0, 0, 0.72);
+    color: var(--gold-bright);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .d-ev-kicker { font-size: 11.4px; font-weight: 800; color: var(--purp); margin-bottom: 4px; }
+  .d-ev-title { font-size: 15px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+  .d-ev-desc { font-size: 12.5px; color: #e2d8ea; line-height: 1.55; margin-bottom: 8px; }
+  .d-ev-quote {
+    font-size: 12px;
+    color: var(--gold-bright);
+    background: rgba(0, 0, 0, 0.34);
+    border-left: 3px solid var(--purp);
+    padding: 7px 10px;
+    border-radius: 6px;
+  }
+
+  /* Moments & Awards & Takeaways */
+  .d-moments-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .d-moment-card {
+    background: rgba(255, 255, 255, 0.042);
+    border: 1px dashed rgba(226, 184, 102, 0.3);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.4px;
+    color: #e4dad0;
+    line-height: 1.55;
+  }
+  .d-moment-card.hl-bullet {
+    background: rgba(240, 201, 117, 0.16);
+    border: 1px solid rgba(240, 201, 117, 0.65);
+    color: #fff;
+  }
+  .d-awards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .d-award {
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: 12.4px;
+    line-height: 1.55;
+  }
+  .d-award.mvp {
+    background: linear-gradient(155deg, rgba(240, 201, 117, 0.18), rgba(34, 22, 24, 0.9));
+    border: 1.2px solid rgba(240, 201, 117, 0.5);
+  }
+  .d-award.worst {
+    background: linear-gradient(155deg, rgba(220, 38, 68, 0.18), rgba(32, 14, 24, 0.9));
+    border: 1.2px solid rgba(255, 92, 110, 0.45);
+  }
+  .da-label { font-size: 11.8px; font-weight: 800; margin-bottom: 3px; }
+  .d-award.mvp .da-label { color: var(--gold); }
+  .d-award.worst .da-label { color: #ff8e9c; }
+  .da-who { font-size: 16px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+  .da-reason { color: #e6ddd3; margin-bottom: 7px; }
+  .da-runner {
+    font-size: 11.8px;
+    color: #c8bdd4;
+    padding-top: 7px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  }
+
+  .d-keys-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .d-key-card {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(230, 186, 103, 0.24);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.2px;
+    color: #e0d6cc;
+    line-height: 1.52;
+  }
+  .d-key-head { font-size: 13px; font-weight: 900; color: var(--gold-bright); margin-bottom: 4px; }
+  .d-pregame-box {
+    background: rgba(168, 85, 247, 0.1);
+    border: 1px dashed rgba(192, 132, 252, 0.36);
+    border-radius: 11px;
+    padding: 11px 13px;
+    font-size: 12.3px;
+    color: #e2d8ec;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  /* Image Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1200;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 12px 44px rgba(0,0,0,0.8); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(74px + var(--safe-bottom));
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(24, 15, 38, 0.96);
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12.6px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 1300;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Mobile Bottom Nav Bar */
+  .mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(14, 9, 24, 0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(230, 186, 103, 0.28);
+    padding: 6px 8px calc(6px + var(--safe-bottom));
+    z-index: 900;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .mbn-item {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border-radius: 9px;
+    color: #b7aac4;
+    font-size: 10.6px;
+    font-weight: 700;
+  }
+  .mbn-icon { font-size: 17px; line-height: 1.1; }
+  .mbn-item.active, .mbn-item:active { color: var(--gold-bright); background: rgba(230, 186, 103, 0.14); }
+
+  /* ==================== MOBILE-FIRST BREAKPOINTS ==================== */
   @media (max-width: 820px) {
-    .frame { padding: 18px 14px 24px; border-radius: 16px; }
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .podium-grid { grid-template-columns: 1fr; }
+    .container { padding: 14px 12px calc(82px + var(--safe-bottom)); }
+    .hero { padding: 18px 12px 15px; border-radius: 15px; }
+    .quick-nav { display: none; }
+    .mobile-bottom-nav { display: grid; }
+
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .kpi-card { padding: 11px 10px; }
+    .kpi-val { font-size: 19px; }
+
+    /* Reorder podium so #1 is at top on mobile! */
+    .podium-grid { grid-template-columns: 1fr; gap: 10px; }
+    .podium-1 { order: 1; }
+    .podium-2 { order: 2; }
+    .podium-3 { order: 3; }
+
+    /* Switch desktop table to native mobile cards */
+    .table-wrap { display: none; }
+    .mobile-rank-list { display: flex; }
+
+    /* Horizontal swipeable sort bar on mobile */
+    .controls-bar { flex-direction: column; align-items: stretch; gap: 8px; max-width: 100%; }
+    .btn-group { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; max-width: 100%; }
+    .btn-group::-webkit-scrollbar { display: none; }
+    .filter-right { width: 100%; max-width: 100%; }
+    .search-input { flex: 1; min-width: 0; width: auto; font-size: 16px; padding: 8px 13px; }
+    .archive-search-row { flex-direction: column; align-items: stretch; }
+    .archive-search { min-width: 0; width: 100%; font-size: 16px; padding: 9px 13px; }
+    .filter-select { width: 100%; font-size: 14px; padding: 8px 11px; }
+    .gc-title-box { min-width: 0; }
+
     .duel-grid { grid-template-columns: 1fr; }
-    .fun-grid { grid-template-columns: 1fr; }
-    .modal-stats { grid-template-columns: repeat(2, 1fr); }
+    .fun-grid { grid-template-columns: 1fr; gap: 9px; }
+    .archive-pills-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; max-width: 100%; }
+    .archive-pills-row::-webkit-scrollbar { display: none; }
+
+    /* Fullscreen mobile sheets for Modals */
+    .modal-backdrop { padding: 0; align-items: flex-end; justify-content: flex-start; }
+    .modal-panel {
+      width: 100%;
+      max-width: 100%;
+      max-height: 92dvh;
+      border-radius: 18px 18px 0 0;
+      border-bottom: none;
+      padding: 16px 14px calc(22px + var(--safe-bottom));
+    }
+    .m-stats { grid-template-columns: repeat(2, 1fr); }
+
+    .game-modal-panel {
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      max-height: 100dvh;
+      border-radius: 0;
+      border: none;
+    }
+    .gm-sticky-top { padding: 10px 12px 9px; }
+    .gm-title { font-size: 15.5px; }
+    .gm-scroll { padding: 12px 12px calc(26px + var(--safe-bottom)); gap: 14px; }
+    .p-block-title { flex-wrap: wrap; }
+
+    /* Switch modal roster table to seat cards on mobile */
+    .d-table-wrap { display: none; }
+    .d-roster-cards { display: flex; }
+
+    /* Stack timeline stage above bullets on mobile */
+    .dtl-item { grid-template-columns: 1fr; gap: 6px; padding: 10px 11px; }
+    .dtl-stage { font-size: 12.8px; padding-bottom: 4px; border-bottom: 1px dashed rgba(255, 255, 255, 0.1); }
+    .dtl-list { font-size: 13px; }
+
+    .d-evidence { grid-template-columns: 1fr; }
+    .d-ev-img-wrap img { max-height: 300px; }
+    .d-moments-grid { grid-template-columns: 1fr; }
+    .d-awards-grid { grid-template-columns: 1fr; }
+    .d-keys-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="frame">
-    <div class="header">
-      <div class="kicker">BLOOD ON THE CLOCKTOWER · 实时战绩殿堂</div>
-      <h1 id="siteTitle">翻斗家血染钟楼 · 赛季排行榜</h1>
-      <div class="header-sub" id="siteSub"></div>
-      <div class="meta-row" id="metaRow"></div>
-    </div>
+<div class="container" id="top">
 
-    <div class="kpi-grid" id="kpiGrid"></div>
+  <header class="hero">
+    <div class="hero-kicker">BLOOD ON THE CLOCKTOWER · 实时战绩殿堂</div>
+    <h1 id="siteTitle">翻斗家血染钟楼 · 赛季排行榜</h1>
+    <div class="hero-sub" id="siteSub"></div>
+    <div class="meta-row" id="metaRow"></div>
+    <nav class="quick-nav">
+      <a class="qnav-btn" href="#sec-ranking">🏆 全员实力榜</a>
+      <a class="qnav-btn" href="#sec-archive">📜 逐局一图流详查</a>
+      <a class="qnav-btn" href="#sec-duel">🦊 骗术 vs 易骗榜</a>
+      <a class="qnav-btn" href="#sec-fun">🎲 赛季趣味之最</a>
+    </nav>
+  </header>
 
-    <div class="section-head">
-      <div class="section-title">🏆 赛季综合战力前三甲</div>
-      <div class="section-note">点击任意卡片查看该玩家完整对局履历</div>
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <section class="sec-wrap" id="sec-podium">
+    <div class="sec-head">
+      <div class="sec-title">赛季综合战力前三甲</div>
+      <div class="sec-hint">点击卡片查看个人完整履历</div>
     </div>
     <div class="podium-grid" id="podiumGrid"></div>
+  </section>
 
-    <div class="section-head">
-      <div class="section-title">📊 全员综合实力榜 &amp; 胜率明细</div>
-      <div class="section-note">点击玩家行查看个人生涯详情</div>
+  <section class="sec-wrap" id="sec-ranking">
+    <div class="sec-head">
+      <div class="sec-title">全员综合实力榜 &amp; 胜率明细</div>
+      <div class="sec-hint">点击任意玩家查看生涯与每局表现</div>
     </div>
     <div class="controls-bar">
       <div class="btn-group" id="sortBtns">
@@ -564,103 +1276,190 @@
         <button class="ctrl-btn" data-sort="evilWr">邪恶胜率</button>
         <button class="ctrl-btn" data-sort="mvp">MVP/高光</button>
       </div>
-      <div class="search-box">
+      <div class="filter-right">
         <button class="ctrl-btn" id="minGamesBtn">仅看常驻 (≥3局)</button>
-        <input class="search-input" id="searchInput" type="text" placeholder="搜索玩家 / 外号...">
+        <input type="search" class="search-input" id="searchInput" placeholder="搜索玩家 / 外号..." />
       </div>
     </div>
     <div class="table-wrap">
       <table class="rank-table">
         <thead>
           <tr>
-            <th style="width:76px;">排名/评级</th>
-            <th style="width:104px;">玩家</th>
-            <th style="width:68px;">战力分</th>
-            <th style="width:112px;">总胜率 (胜/场)</th>
-            <th style="width:86px;">善 / 邪战绩</th>
-            <th style="width:104px;">荣誉 / 最拉</th>
+            <th>排名 / 评级</th>
+            <th>玩家</th>
+            <th>战力分</th>
+            <th>总胜率 (胜/场)</th>
+            <th>善 / 邪战绩</th>
+            <th>荣誉 / 最拉</th>
             <th>赛季评语</th>
           </tr>
         </thead>
         <tbody id="rankBody"></tbody>
       </table>
     </div>
+    <div class="mobile-rank-list" id="mobileRankList"></div>
     <div class="formula-note">
-      <span>📐 战力公式 = 贝叶斯平滑胜率×60 + 活跃度加分(最高15) + MVP×7 + 亮点×2.5 − 最拉×5.5 − 陪跑×1.2 + 邪恶全胜奖励(≥2局)</span>
-      <span>⚖️ 胜负按终局结算阵营计算（含中途转阵营）</span>
+      <span>⚖️ 战力公式 ＝ 贝叶斯平滑胜率×60 ＋ 活跃度加分(最高15) ＋ 复盘MVP×7 ＋ 亮点×2.5 − 最拉×5.5 − 陪跑×1.2 ＋ 邪恶全胜奖励(≥2局)</span>
+      <span>🏆 仅统计复盘评选 MVP（不计游戏内官方结算 MVP） · 胜负按终局阵营计算</span>
     </div>
+  </section>
 
-    <div class="section-head">
-      <div class="section-title">🦊 骗术大师榜 vs 🐑 最易上当榜</div>
-      <div class="section-note">全部由实战名场面实锤佐证</div>
+  <section class="sec-wrap" id="sec-archive">
+    <div class="sec-head">
+      <div class="sec-title">全量对局档案 · 交互式一图流详查</div>
+      <div class="sec-hint" id="archiveCount"></div>
     </div>
-    <div class="duel-grid" id="duelGrid"></div>
-
-    <div class="section-head">
-      <div class="section-title">🎭 赛季趣味之最</div>
-      <div class="section-note">名场面永久封存</div>
-    </div>
-    <div class="fun-grid" id="funGrid"></div>
-
-    <div class="section-head">
-      <div class="section-title">📜 历史对局完整档案（点击展开每局底牌）</div>
-      <div class="section-note" id="archiveCount"></div>
+    <div class="archive-toolbar">
+      <div class="archive-search-row">
+        <input type="search" class="archive-search" id="gameSearchInput" placeholder="🔍 全文检索：身份、名场面、台词、事件（如：地狱弃子、母猫、6111、帕克...）" />
+        <select class="filter-select" id="gamePlayerFilter">
+          <option value="">👤 全部参战玩家</option>
+        </select>
+      </div>
+      <div class="archive-pills-row" id="gameFilterPills"></div>
     </div>
     <div class="games-list" id="gamesList"></div>
+  </section>
 
-    <div class="st-box" id="storytellerBox"></div>
-    <div class="footer" id="footerText"></div>
-  </div>
+  <section class="sec-wrap" id="sec-duel">
+    <div class="sec-head">
+      <div class="sec-title">骗术大师榜 vs 最易上当榜</div>
+      <div class="sec-hint">全凭实战名场面实锤收录</div>
+    </div>
+    <div class="duel-grid" id="duelGrid"></div>
+  </section>
+
+  <section class="sec-wrap" id="sec-fun">
+    <div class="sec-head">
+      <div class="sec-title">赛季趣味之最</div>
+      <div class="sec-hint">名场面永久封存</div>
+    </div>
+    <div class="fun-grid" id="funGrid"></div>
+  </section>
+
+  <section class="storyteller-box" id="storytellerBox"></section>
+
+  <footer id="footerText"></footer>
 </div>
+
+<!-- Mobile Bottom Quick Navigation -->
+<nav class="mobile-bottom-nav" id="mobileBottomNav">
+  <a class="mbn-item active" href="#sec-ranking" data-nav="sec-ranking"><span class="mbn-icon">🏆</span><span>实力榜</span></a>
+  <a class="mbn-item" href="#sec-archive" data-nav="sec-archive"><span class="mbn-icon">📜</span><span>一图流</span></a>
+  <a class="mbn-item" href="#sec-duel" data-nav="sec-duel"><span class="mbn-icon">🦊</span><span>骗术榜</span></a>
+  <a class="mbn-item" href="#sec-fun" data-nav="sec-fun"><span class="mbn-icon">🎲</span><span>趣味榜</span></a>
+  <a class="mbn-item" href="#top" data-nav="top"><span class="mbn-icon">🔝</span><span>回顶部</span></a>
+</nav>
 
 <!-- Player Detail Modal -->
-<div class="modal-mask" id="playerModal">
-  <div class="modal">
-    <div class="modal-head">
-      <div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span id="mName" style="font-size:22px;font-weight:900;color:#fff;"></span>
-          <span id="mTier"></span>
-        </div>
-        <div id="mTitle" style="font-size:12.5px;color:#f3ce80;margin-top:3px;font-weight:700;"></div>
-      </div>
-      <button class="modal-close" id="modalClose">×</button>
+<div class="modal-backdrop" id="playerModal">
+  <div class="modal-panel">
+    <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+    <div class="m-head">
+      <span class="m-name" id="mName"></span>
+      <span id="mTier"></span>
     </div>
-    <div class="modal-stats" id="mStats"></div>
-    <div id="mComment" style="font-size:12.6px;color:#e4dbd0;background:rgba(255,255,255,0.04);padding:10px 12px;border-radius:9px;margin-bottom:14px;"></div>
-    <div style="font-size:13px;font-weight:800;color:#f3ce80;margin-bottom:8px;">📜 生涯逐局战绩</div>
-    <div class="modal-history" id="mHistory"></div>
+    <div class="m-title" id="mTitle"></div>
+    <div class="m-stats" id="mStats"></div>
+    <div class="m-comment" id="mComment"></div>
+    <div class="m-hist-head">
+      <span>📋 历史逐局履历</span>
+      <span style="font-size:11px;color:#a699b6;font-weight:500;">点击任意一局直达该局一图流 ›</span>
+    </div>
+    <div class="m-hist-list" id="mHistory"></div>
   </div>
 </div>
 
+<!-- Full-Game Interactive 一图流 Modal -->
+<div class="modal-backdrop" id="gameModal">
+  <div class="game-modal-panel">
+    <div class="gm-sticky-top">
+      <div class="gm-bar">
+        <div class="gm-bar-left">
+          <button class="gm-nav-btn" id="gmCloseBtn">← 返回</button>
+        </div>
+        <div class="gm-bar-right">
+          <button class="gm-nav-btn" id="gmPrevBtn" title="上一局">‹ 上局</button>
+          <button class="gm-nav-btn" id="gmNextBtn" title="下一局">下局 ›</button>
+          <button class="gm-nav-btn" id="gmShareBtn" title="复制本局直达链接">🔗 分享</button>
+        </div>
+      </div>
+      <div class="gm-meta-strip">
+        <span class="g-date" id="gmDateBadge"></span>
+        <span id="gmWinBadge"></span>
+      </div>
+      <div class="gm-title" id="gmTitle"></div>
+      <div class="gm-sub" id="gmSub"></div>
+      <div class="gm-tabs" id="gmTabs">
+        <button class="gm-tab active" data-tab="all">📖 完整一图流</button>
+        <button class="gm-tab" data-tab="roster">🎭 全员身份</button>
+        <button class="gm-tab" data-tab="timeline">🕯️ 逐轮复盘</button>
+        <button class="gm-tab" data-tab="honors">🏆 荣誉名场面</button>
+      </div>
+      <div class="gm-hl-bar" id="gmHlBar"></div>
+    </div>
+    <div class="gm-scroll" id="gmScroll"></div>
+  </div>
+</div>
+
+<!-- Fullscreen Image Lightbox -->
+<div class="lightbox" id="lightbox">
+  <img id="lightboxImg" src="" alt="现场截图放大预览" />
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
 <script src="./data/season_data.js"></script>
+<script src="./data/game_details.js"></script>
 <script>
 (() => {
   const D = window.BOTC_DATA;
-  const games = D.games || [];
+  const DET = window.BOTC_DETAILS || { dayExtras: {}, details: {} };
+  const games = D.games;
+  const gamesDesc = [...games].reverse(); // newest first
 
-  // Aggregate player stats dynamically from games[]
+  const stripHtml = (s) => (s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  // Toast helper
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+  }
+
+  // Compute global stats dynamically from games[]
   const map = new Map();
   let goodWins = 0, evilWins = 0;
+  let streakWinner = null, streakCount = 0;
 
   games.forEach((g) => {
-    if (g.winner === "good") goodWins++; else evilWins++;
+    if (g.winner === "good") goodWins++;
+    else evilWins++;
+    if (g.winner === streakWinner) streakCount++;
+    else { streakWinner = g.winner; streakCount = 1; }
+
     g.players.forEach((p) => {
       if (!map.has(p.name)) {
-        const prof = D.profiles[p.name] || {};
+        const prof = D.profiles[p.name] || { alias: "", title: "活跃玩家", comment: "持续参赛积累战绩中。" };
         map.set(p.name, {
           name: p.name,
-          alias: prof.alias || "",
-          title: prof.title || "血染玩家",
-          comment: prof.comment || "",
+          alias: prof.alias,
+          title: prof.title,
+          comment: prof.comment,
           g: 0, w: 0, gg: 0, gw: 0, eg: 0, ew: 0,
           mvp: 0, nom: 0, worst: 0, wnom: 0,
           history: []
         });
       }
       const s = map.get(p.name);
-      const win = p.align === g.winner;
-      s.g++; if (win) s.w++;
+      const win = (p.align === g.winner);
+      s.g++;
+      if (win) s.w++;
       if (p.align === "good") { s.gg++; if (win) s.gw++; }
       else { s.eg++; if (win) s.ew++; }
       if (p.mvp) s.mvp++;
@@ -668,35 +1467,30 @@
       if (p.worst) s.worst++;
       if (p.wnom) s.wnom++;
       s.history.push({
+        gameId: g.id,
+        date: g.date,
         label: g.label,
         title: g.title,
+        seat: p.seat,
         role: p.role,
         align: p.align,
+        tag: p.tag || "",
         win,
         mvp: !!p.mvp,
         nom: !!p.nom,
-        worst: !!p.worst,
-        tag: p.tag || ""
+        worst: !!p.worst
       });
     });
   });
-
-  // Compute current streak for factions
-  let streakWinner = games.length ? games[games.length - 1].winner : "good";
-  let streakCount = 0;
-  for (let i = games.length - 1; i >= 0; i--) {
-    if (games[i].winner === streakWinner) streakCount++;
-    else break;
-  }
 
   function getTier(score, g, worst) {
     if (g === 1 && worst > 0) return { label: "D", cls: "t-d" };
     if (score >= 66) return { label: "S+", cls: "t-sp" };
     if (score >= 58) return { label: "S", cls: "t-s" };
-    if (score >= 51) return { label: "A+", cls: "t-ap" };
-    if (score >= 44) return { label: "A", cls: "t-a" };
-    if (score >= 38) return { label: "B+", cls: "t-bp" };
-    if (score >= 31) return { label: "B", cls: "t-b" };
+    if (score >= 52) return { label: "A+", cls: "t-ap" };
+    if (score >= 45) return { label: "A", cls: "t-a" };
+    if (score >= 39) return { label: "B+", cls: "t-bp" };
+    if (score >= 33) return { label: "B", cls: "t-b" };
     if (score >= 22) return { label: "C", cls: "t-c" };
     return { label: "C-", cls: "t-d" };
   }
@@ -705,7 +1499,6 @@
     const wr = s.g ? (s.w / s.g) * 100 : 0;
     const goodWr = s.gg ? (s.gw / s.gg) * 100 : -1;
     const evilWr = s.eg ? (s.ew / s.eg) * 100 : -1;
-    // Bayesian smoothed win rate (prior 50% with weight 4)
     const smoothWR = (s.w + 2) / (s.g + 4);
     const evilBonus = (s.eg >= 2 && s.ew === s.eg) ? 2.5 : 0;
     const power = +(smoothWR * 60 + Math.min(s.g, 10) * 1.5 + s.mvp * 7 + s.nom * 2.5 - s.worst * 5.5 - s.wnom * 1.2 + evilBonus).toFixed(1);
@@ -713,24 +1506,24 @@
     return { ...s, wr, goodWr, evilWr, power, tier };
   });
 
-  // Default power-rank order
   const byPower = [...players].sort((a, b) =>
-    b.power - a.power || b.wr - a.wr || b.g - a.g || (a.name === "羊皮" ? -1 : b.name === "羊皮" ? 1 : 0)
+    b.power - a.power || b.wr - a.wr || b.g - a.g || a.name.localeCompare(b.name, "zh-CN")
   );
   byPower.forEach((p, idx) => p.powerRank = idx + 1);
+  const playerNamesSet = new Set(players.map(p => p.name));
 
   // Header & Meta
   document.getElementById("siteTitle").textContent = D.meta.title;
   document.getElementById("siteSub").textContent = `${D.meta.subtitle} ｜ 统计周期：${D.meta.period}`;
   document.getElementById("metaRow").innerHTML = `
-    <span class="meta-pill"><strong>收录对局：</strong>${games.length} 局</span>
+    <span class="meta-pill"><strong>收录对局：</strong>${games.length} 局（含完整一图流）</span>
     <span class="meta-pill"><strong>出场人数：</strong>${players.length} 位玩家</span>
     <span class="meta-pill"><strong>全勤说书人：</strong>${D.meta.storyteller}</span>
     <span class="meta-pill"><strong>最近更新：</strong>${D.meta.updatedAt}</span>
   `;
 
   // KPIs
-  const uniqueDates = new Set(games.map(g => g.date)).size;
+  const uniqueDates = [...new Set(games.map(g => g.date))];
   const regulars = players.filter(p => p.g >= 3).sort((a, b) => b.wr - a.wr || b.g - a.g);
   const topWR = regulars[0];
   const topWRTied = regulars.filter(p => Math.abs(p.wr - topWR.wr) < 0.01 && p.g === topWR.g).map(p => p.name).join(" & ");
@@ -740,7 +1533,7 @@
     <div class="kpi-card">
       <div class="kpi-label">📅 累计对局数</div>
       <div class="kpi-val">${games.length} 局</div>
-      <div class="kpi-sub">覆盖 ${uniqueDates} 个比赛日 · ${players.length} 名玩家</div>
+      <div class="kpi-sub">覆盖 ${uniqueDates.length} 个比赛日 · ${players.length} 名玩家</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">⚔️ 阵营总大盘</div>
@@ -755,16 +1548,16 @@
     <div class="kpi-card">
       <div class="kpi-label">🧠 最高光输出</div>
       <div class="kpi-val"><span class="hl-purp">${topImpact.name} · ${topImpact.mvp + topImpact.nom} 次</span></div>
-      <div class="kpi-sub">${topImpact.mvp} 次 MVP ＋ ${topImpact.nom} 次亮点提名</div>
+      <div class="kpi-sub">${topImpact.mvp} 次复盘MVP ＋ ${topImpact.nom} 次亮点</div>
     </div>
   `;
 
-  // Podium (visual order: #2 left, #1 center, #3 right)
+  // Podium (desktop visual order: #2 left, #1 center, #3 right; CSS reorders #1 first on mobile)
   const top3 = [byPower[1], byPower[0], byPower[2]].filter(Boolean);
   const podiumMeta = [
-    { cls: "podium-2", label: "🥈 NO.2 · 并列双子星" },
+    { cls: "podium-2", label: "🥈 NO.2 · 赛季榜眼" },
     { cls: "podium-1", label: "👑 NO.1 · 赛季领跑王" },
-    { cls: "podium-3", label: "🥉 NO.3 · 最强逻辑鬼才" }
+    { cls: "podium-3", label: "🥉 NO.3 · 赛季探花" }
   ];
   document.getElementById("podiumGrid").innerHTML = top3.map((p, i) => `
     <div class="podium-card ${podiumMeta[i].cls}" data-player="${p.name}">
@@ -783,12 +1576,12 @@
     </div>
   `).join("");
 
-  // Interactive Table State
+  // Interactive Ranking Table + Mobile Cards
   let currentSort = "power";
   let onlyRegular = false;
   let searchQuery = "";
 
-  function renderTable() {
+  function renderRanking() {
     let list = [...players];
     if (onlyRegular) list = list.filter(p => p.g >= 3);
     if (searchQuery) {
@@ -806,6 +1599,8 @@
     });
 
     const medals = { 1: "🥇", 2: "🥈", 3: "🥉" };
+
+    // Desktop Table
     document.getElementById("rankBody").innerHTML = list.map((p, idx) => {
       const dispRank = idx + 1;
       const barCls = p.wr >= 60 ? "" : p.wr >= 45 ? "purp" : p.wr >= 30 ? "blue" : "red";
@@ -833,9 +1628,169 @@
         </tr>
       `;
     }).join("") || `<tr><td colspan="7" style="text-align:center;padding:24px;color:#9c8fb0;">未找到匹配的玩家</td></tr>`;
+
+    // Mobile Cards
+    document.getElementById("mobileRankList").innerHTML = list.map((p, idx) => {
+      const dispRank = idx + 1;
+      const barCls = p.wr >= 60 ? "" : p.wr >= 45 ? "purp" : p.wr >= 30 ? "blue" : "red";
+      const wrCls = p.wr >= 60 ? "hl-gold" : p.wr < 35 ? "hl-red" : "";
+      return `
+        <div class="mr-card ${dispRank <= 3 ? 'r-top' : ''}" data-player="${p.name}">
+          <div class="mr-head">
+            <div class="mr-left">
+              <span class="mr-rank">${medals[dispRank] || dispRank}</span>
+              <span class="tier ${p.tier.cls}">${p.tier.label}</span>
+              <div class="mr-name-wrap">
+                <span class="mr-name">${p.name}</span>
+                ${p.alias && p.alias !== p.name ? `<span class="mr-alias">${p.alias}</span>` : ''}
+              </div>
+            </div>
+            <span class="score-pill">${p.power.toFixed(1)}</span>
+          </div>
+          <div class="mr-stats-row">
+            <div class="mr-wr-box">
+              <div class="wr-top"><span class="${wrCls}">${p.wr.toFixed(1)}%</span><span>${p.w}胜 / ${p.g}局</span></div>
+              <div class="wr-bar"><div class="wr-fill ${barCls}" style="width:${p.wr}%"></div></div>
+            </div>
+            <div class="mr-chips">
+              <span class="mr-chip hl-blue">善 ${p.gw}/${p.gg}</span>
+              <span class="mr-chip hl-red">邪 ${p.ew}/${p.eg}</span>
+            </div>
+          </div>
+          <div class="mr-comment">${p.comment}</div>
+          <div class="mr-foot">
+            <span>${p.mvp ? `🏆 MVP×${p.mvp} ` : ''}${p.nom ? `✨ 亮点×${p.nom} ` : ''}${p.worst ? `💀 最拉×${p.worst}` : (p.wnom ? `陪跑×${p.wnom}` : (!p.mvp && !p.nom ? '持续积累高光中' : ''))}</span>
+            <span class="mr-cta">查看生涯 ›</span>
+          </div>
+        </div>
+      `;
+    }).join("") || `<div style="text-align:center;padding:22px;color:#9c8fb0;">未找到匹配的玩家</div>`;
   }
 
-  // Duel
+  // ==================== INTERACTIVE GAMES ARCHIVE & FULL-TEXT SEARCH ====================
+  let gameDateFilter = "all";
+  let gameWinnerFilter = "all";
+  let gamePlayerFilter = "";
+  let gameKeyword = "";
+
+  // Populate player dropdown
+  const pSelect = document.getElementById("gamePlayerFilter");
+  byPower.forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = p.name;
+    opt.textContent = `👤 ${p.name}（${p.g}局）`;
+    pSelect.appendChild(opt);
+  });
+
+  // Render Date + Winner Filter Pills
+  function renderArchiveFilterPills() {
+    const datesDesc = [...uniqueDates].reverse();
+    const datePills = [
+      `<button class="ctrl-btn ${gameDateFilter === 'all' ? 'active' : ''}" data-gdate="all">全部日期</button>`,
+      ...datesDesc.map(d => `<button class="ctrl-btn ${gameDateFilter === d ? 'active' : ''}" data-gdate="${d}">${d.slice(5).replace('-', '/')}</button>`)
+    ];
+    const winPills = [
+      `<span style="color:#5c4d70;margin:0 2px;">|</span>`,
+      `<button class="ctrl-btn ${gameWinnerFilter === 'all' ? 'active' : ''}" data-gwin="all">全阵营</button>`,
+      `<button class="ctrl-btn ${gameWinnerFilter === 'good' ? 'active' : ''}" data-gwin="good">🔵 善良胜</button>`,
+      `<button class="ctrl-btn ${gameWinnerFilter === 'evil' ? 'active' : ''}" data-gwin="evil">🔴 邪恶胜</button>`
+    ];
+    document.getElementById("gameFilterPills").innerHTML = datePills.concat(winPills).join("");
+  }
+
+  // Build searchable corpus per game from season_data + game_details
+  function searchInGame(g, kw) {
+    if (!kw) return { matched: true, snippet: "" };
+    const q = kw.toLowerCase();
+    const det = DET.details[g.id] || {};
+    const extra = DET.dayExtras[g.date] || {};
+    const fields = [
+      { label: "标题/概要", text: `${g.label} ${g.title} ${g.script} ${g.summary}` },
+      { label: "上帝真相", text: stripHtml(det.truthHtml) },
+      ...(det.roster || []).map(r => ({ label: `身份·${r.player}`, text: `${r.seat} ${r.player} ${stripHtml(r.roleHtml)} ${stripHtml(r.notesHtml)}` })),
+      ...(det.timeline || []).map(t => ({ label: `逐轮·${stripHtml(t.stage)}`, text: `${stripHtml(t.stage)} ${t.bullets.map(stripHtml).join(" ")} ${stripHtml(t.bodyHtml)}` })),
+      ...(det.moments || []).map(m => ({ label: "名场面", text: stripHtml(m) })),
+      ...(det.evidence ? [{ label: "现场实锤", text: `${det.evidence.title} ${stripHtml(det.evidence.descHtml)} ${stripHtml(det.evidence.quoteHtml)}` }] : []),
+      ...(det.mvpAward ? [{ label: "MVP详评", text: `${det.mvpAward.who} ${stripHtml(det.mvpAward.reasonHtml)} ${stripHtml(det.mvpAward.runnerHtml)}` }] : []),
+      ...(det.worstAward ? [{ label: "最拉详评", text: `${det.worstAward.who} ${stripHtml(det.worstAward.reasonHtml)} ${stripHtml(det.worstAward.runnerHtml)}` }] : []),
+      ...(extra.pregame ? [{ label: "赛前花絮", text: extra.pregame.items.map(stripHtml).join(" ") }] : []),
+      ...(extra.summary && extra.summary.cards ? extra.summary.cards.map(c => ({ label: "胜负手", text: `${c.title} ${stripHtml(c.bodyHtml)}` })) : [])
+    ];
+    for (const f of fields) {
+      const idx = f.text.toLowerCase().indexOf(q);
+      if (idx !== -1) {
+        const start = Math.max(0, idx - 26);
+        const end = Math.min(f.text.length, idx + kw.length + 52);
+        const raw = (start > 0 ? "…" : "") + f.text.slice(start, end) + (end < f.text.length ? "…" : "");
+        const hl = raw.replace(new RegExp(escapeRegExp(kw), "gi"), m => `<mark>${m}</mark>`);
+        return { matched: true, snippet: `🔍 命中【${f.label}】：${hl}` };
+      }
+    }
+    return { matched: false, snippet: "" };
+  }
+
+  function renderArchive() {
+    const matched = [];
+    gamesDesc.forEach(g => {
+      if (gameDateFilter !== "all" && g.date !== gameDateFilter) return;
+      if (gameWinnerFilter !== "all" && g.winner !== gameWinnerFilter) return;
+      if (gamePlayerFilter && !g.players.some(p => p.name === gamePlayerFilter)) return;
+      const res = searchInGame(g, gameKeyword);
+      if (!res.matched) return;
+      matched.push({ g, snippet: res.snippet });
+    });
+
+    document.getElementById("archiveCount").textContent =
+      matched.length === games.length
+        ? `共 ${games.length} 局完整一图流（点击任意对局展开逐轮详查）`
+        : `筛选命中 ${matched.length} / ${games.length} 局`;
+
+    document.getElementById("gamesList").innerHTML = matched.map(({ g, snippet }) => {
+      const det = DET.details[g.id];
+      const tlCount = det ? det.timeline.length : 0;
+      const momCount = det ? det.moments.length : 0;
+      const hasImg = det && det.evidence && det.evidence.img;
+      return `
+        <article class="game-card" data-open-game="${g.id}">
+          <div class="gc-top">
+            <div class="gc-title-box">
+              <div class="gc-badges">
+                <span class="g-date">${g.label}</span>
+                <span class="g-script-pill">📜 ${g.script}</span>
+                <span class="g-script-pill">⏱ ${g.duration}</span>
+                ${hasImg ? `<span class="g-script-pill" style="color:#d8b4fe;">📱 含实锤图</span>` : ''}
+              </div>
+              <div class="g-title">${g.title}</div>
+            </div>
+            <div class="gc-right">
+              <span class="tag ${g.winner === 'good' ? 'tag-good' : 'tag-evil'}">${g.winner === 'good' ? '🔵 善良胜' : '🔴 邪恶胜'}</span>
+            </div>
+          </div>
+          <div class="gc-summary">${g.summary}</div>
+          ${snippet ? `<div class="gc-match-box">${snippet}</div>` : ''}
+          <div class="gc-roster-strip">
+            ${g.players.map(p => `
+              <span class="seat-chip ${p.align === 'evil' ? 'evil' : ''} ${gamePlayerFilter === p.name ? 'focus' : ''}" data-player="${p.name}" title="点击查看 ${p.name} 生涯">
+                ${p.seat}号 ${p.name} · ${p.role}${p.mvp ? ' 🏆' : ''}${p.worst ? ' 💀' : ''}
+              </span>
+            `).join("")}
+          </div>
+          <div class="gc-foot">
+            <div class="gc-honors">
+              <span>🏆 MVP：<strong class="hl-gold">${g.mvp.join(" / ")}</strong></span>
+              <span>💀 最拉：<strong class="hl-red">${g.worst.join(" / ")}</strong></span>
+              <span style="color:#8f82a3;">🕯️ ${tlCount} 轮复盘 · ✨ ${momCount} 名场面</span>
+            </div>
+            <div class="gc-actions">
+              <button class="btn-primary" data-open-game-btn="${g.id}">📖 查看完整一图流</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("") || `<div style="text-align:center;padding:30px;color:#9c8fb0;background:var(--card);border-radius:14px;">未找到符合条件的对局记录，试试清空关键词或筛选条件</div>`;
+  }
+
+  // Duel & Fun Awards & Storyteller
   document.getElementById("duelGrid").innerHTML = `
     <div class="duel-card duel-liar">
       <div class="duel-head">🦊 最会骗人 TOP 3（影帝 / 养猪宗师）</div>
@@ -857,7 +1812,6 @@
     </div>
   `;
 
-  // Fun Awards
   document.getElementById("funGrid").innerHTML = D.funAwards.map(a => `
     <div class="fun-card">
       <div class="fun-title">${a.icon} ${a.title}</div>
@@ -866,55 +1820,37 @@
     </div>
   `).join("");
 
-  // Games Archive (newest first)
-  document.getElementById("archiveCount").textContent = `共 ${games.length} 局（默认按最新倒序排列）`;
-  document.getElementById("gamesList").innerHTML = [...games].reverse().map((g, idx) => `
-    <details class="game-item" ${idx === 0 ? "open" : ""}>
-      <summary>
-        <div class="g-left">
-          <span class="g-date">${g.label}</span>
-          <span class="g-title">${g.title}</span>
-        </div>
-        <div class="g-right">
-          <span style="color:#a799b5;">🏆 ${g.mvp.join(" / ")}</span>
-          <span class="tag ${g.winner === 'good' ? 'tag-good' : 'tag-evil'}">${g.winner === 'good' ? '善良胜' : '邪恶胜'}</span>
-        </div>
-      </summary>
-      <div class="g-detail">
-        <div class="g-meta">
-          <span>📜 剧本：${g.script}</span>
-          <span>⏱ 时长：${g.duration}</span>
-          <span>🏆 本局MVP：${g.mvp.join(" / ")}</span>
-          <span>💀 本局最拉：${g.worst.join(" / ")}</span>
-        </div>
-        <div class="g-summary">${g.summary}</div>
-        <div class="g-roster">
-          ${g.players.map(p => `
-            <div class="g-seat ${p.align === 'evil' ? 'evil' : ''}">
-              <div class="g-seat-top">
-                <span>${p.seat}号 ${p.name}</span>
-                <span class="tag ${p.tag === '转邪' ? 'tag-shift' : (p.align === 'evil' ? 'tag-evil' : 'tag-good')}">${p.tag === '转邪' ? '善→邪' : (p.align === 'evil' ? '邪恶' : '善良')}</span>
-              </div>
-              <div class="g-seat-role">${p.role}${p.mvp ? ' 🏆' : ''}${p.worst ? ' 💀' : ''}</div>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-    </details>
-  `).join("");
-
-  // Storyteller & Footer
   document.getElementById("storytellerBox").innerHTML = `
     <div class="st-head">🧙 特别致敬 · ${games.length} 局全勤说书人：${D.meta.storyteller}</div>
     <div>${D.meta.storytellerNote}</div>
   `;
-  document.getElementById("footerText").textContent = `${D.meta.title} · 截至 ${D.meta.updatedAt}（共 ${games.length} 局 · ${players.length} 人）· Hosted on GitHub Pages`;
+  document.getElementById("footerText").textContent = `${D.meta.title} · 截至 ${D.meta.updatedAt}（共 ${games.length} 局 · ${players.length} 人）· 仅计复盘 MVP · Hosted on GitHub Pages`;
 
-  // Player Modal
-  const modal = document.getElementById("playerModal");
-  function openPlayer(name) {
+  // ==================== MODAL HELPERS ====================
+  const playerModal = document.getElementById("playerModal");
+  const gameModal = document.getElementById("gameModal");
+  const lightbox = document.getElementById("lightbox");
+
+  function syncBodyLock() {
+    const anyOpen = playerModal.classList.contains("open") || gameModal.classList.contains("open") || lightbox.classList.contains("open");
+    document.body.classList.toggle("modal-open", anyOpen);
+  }
+
+  function closeAllModals(clearHash = true) {
+    playerModal.classList.remove("open");
+    gameModal.classList.remove("open");
+    lightbox.classList.remove("open");
+    syncBodyLock();
+    if (clearHash && location.hash && (location.hash.startsWith("#game=") || location.hash.startsWith("#player="))) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
+
+  // ==================== PLAYER MODAL ====================
+  function openPlayer(name, pushHash = true) {
     const p = players.find(x => x.name === name);
     if (!p) return;
+    gameModal.classList.remove("open");
     document.getElementById("mName").textContent = `${p.name}${p.alias && p.alias !== p.name ? ' (' + p.alias + ')' : ''}`;
     document.getElementById("mTier").innerHTML = `<span class="tier ${p.tier.cls}">${p.tier.label} · 战力 ${p.power.toFixed(1)}</span>`;
     document.getElementById("mTitle").textContent = `排名 #${p.powerRank} ｜ ${p.title}`;
@@ -922,49 +1858,460 @@
       <div class="ms-box"><div class="ms-l">总胜率</div><div class="ms-v hl-gold">${p.wr.toFixed(1)}%</div><div class="ms-l">${p.w}胜 ${p.g - p.w}负</div></div>
       <div class="ms-box"><div class="ms-l">善良胜率</div><div class="ms-v hl-blue">${p.gg ? ((p.gw/p.gg)*100).toFixed(0)+'%' : '—'}</div><div class="ms-l">${p.gw}/${p.gg}</div></div>
       <div class="ms-box"><div class="ms-l">邪恶胜率</div><div class="ms-v hl-red">${p.eg ? ((p.ew/p.eg)*100).toFixed(0)+'%' : '—'}</div><div class="ms-l">${p.ew}/${p.eg}</div></div>
-      <div class="ms-box"><div class="ms-l">荣誉 / 最拉</div><div class="ms-v">🏆${p.mvp} 💀${p.worst}</div><div class="ms-l">亮点 ×${p.nom}</div></div>
+      <div class="ms-box"><div class="ms-l">复盘MVP / 最拉</div><div class="ms-v">🏆${p.mvp} 💀${p.worst}</div><div class="ms-l">亮点 ×${p.nom}</div></div>
     `;
     document.getElementById("mComment").textContent = p.comment;
     document.getElementById("mHistory").innerHTML = [...p.history].reverse().map(h => `
-      <div class="mh-item">
+      <div class="mh-item" data-jump-game="${h.gameId}" data-jump-player="${p.name}">
         <div>
-          <strong style="color:#f3ce80;">${h.label}</strong> · <span style="color:#fff;">${h.role}</span>
+          <strong style="color:#f3ce80;">${h.label}</strong> · <span style="color:#fff;">${h.seat}号 ${h.role}</span>
           ${h.mvp ? ' <span class="hl-gold">🏆MVP</span>' : ''}${h.nom ? ' <span class="hl-purp">✨亮点</span>' : ''}${h.worst ? ' <span class="hl-red">💀最拉</span>' : ''}
         </div>
-        <div style="display:flex;gap:6px;align-items:center;">
+        <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
           <span class="tag ${h.tag === '转邪' ? 'tag-shift' : (h.align === 'evil' ? 'tag-evil' : 'tag-good')}">${h.tag === '转邪' ? '善→邪' : (h.align === 'evil' ? '邪恶' : '善良')}</span>
           <span style="font-weight:900;color:${h.win ? '#7ee787' : '#ff7b89'};">${h.win ? '胜' : '负'}</span>
+          <span style="color:#8f82a3;">›</span>
         </div>
       </div>
     `).join("");
-    modal.classList.add("open");
+    playerModal.classList.add("open");
+    syncBodyLock();
+    if (pushHash) history.replaceState(null, "", `#player=${encodeURIComponent(name)}`);
   }
 
-  // Event bindings
+  // ==================== FULL-GAME INTERACTIVE 一图流 VIEWER ====================
+  let activeGameId = null;
+  let activeGameTab = "all";
+  let activeHighlightPlayer = ""; // player name to highlight across roster/timeline/moments
+
+  function matchPlayerMention(htmlText, playerName, seatNum) {
+    if (!playerName) return false;
+    const text = stripHtml(htmlText);
+    if (text.includes(playerName)) return true;
+    // Match seat number like "10号" or "10 号" (avoid matching "10" inside "10号" when looking for "0号")
+    if (seatNum && /^\d+$/.test(String(seatNum))) {
+      const re = new RegExp(`(?<!\\d)${seatNum}\\s*号`);
+      if (re.test(text)) return true;
+    }
+    return false;
+  }
+
+  function resolveCanonicalPlayer(rawName) {
+    for (const pName of playerNamesSet) {
+      if (rawName.includes(pName)) return pName;
+    }
+    return "";
+  }
+
+  function renderGameModalBody() {
+    const g = games.find(x => x.id === activeGameId);
+    if (!g) return;
+    const det = DET.details[g.id] || {};
+    const extra = DET.dayExtras[g.date] || {};
+    const hlSeat = activeHighlightPlayer
+      ? (g.players.find(p => p.name === activeHighlightPlayer)?.seat || "")
+      : "";
+
+    // Highlight player pill bar
+    document.getElementById("gmHlBar").innerHTML = `
+      <span class="gm-hl-label">🎯 高亮玩家：</span>
+      <button class="gm-hl-pill ${!activeHighlightPlayer ? 'active' : ''}" data-hl-player="">全部</button>
+      ${g.players.map(p => `
+        <button class="gm-hl-pill ${activeHighlightPlayer === p.name ? 'active' : ''}" data-hl-player="${p.name}">
+          ${p.seat}号 ${p.name}
+        </button>
+      `).join("")}
+    `;
+
+    // Sync active tab pills
+    document.querySelectorAll("#gmTabs .gm-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === activeGameTab));
+
+    const parts = [];
+    const showAll = activeGameTab === "all";
+
+    // 1. Truth Callout
+    if (showAll && det.truthHtml) {
+      const tCls = (det.truthCls || "").replace("truth-callout", "").trim();
+      parts.push(`<div class="truth-callout ${tCls}">${det.truthHtml}</div>`);
+    }
+
+    // 2. Detailed Roster (Desktop Table + Mobile Cards)
+    if (showAll || activeGameTab === "roster") {
+      const rows = det.roster || [];
+      if (rows.length) {
+        parts.push(`
+          <section>
+            <div class="p-block-title">
+              <span>🎭 上帝视角全员身份与实战明细（${rows.length}人）</span>
+              <span style="font-size:11.2px;color:#a699b6;font-weight:500;">点击玩家名直达生涯档案</span>
+            </div>
+            <div class="d-table-wrap">
+              <table class="d-role-table">
+                <thead>
+                  <tr>
+                    <th style="width:58px;">座号</th>
+                    <th style="width:112px;">玩家</th>
+                    <th style="width:136px;">真实身份</th>
+                    <th>关键操作 / 实战表现</th>
+                    <th style="width:74px;">阵营</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(r => {
+                    const canon = resolveCanonicalPlayer(r.player);
+                    const isHl = activeHighlightPlayer && canon === activeHighlightPlayer;
+                    return `
+                      <tr class="${r.rowCls || ''} ${isHl ? 'hl-row' : ''}">
+                        <td><strong style="color:var(--gold);">${r.seat}</strong></td>
+                        <td>${canon ? `<span class="clickable-player" data-player="${canon}">${r.playerHtml}</span>` : r.playerHtml}</td>
+                        <td><strong>${r.roleHtml}</strong></td>
+                        <td>${r.notesHtml}</td>
+                        <td>${r.tagHtml}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+            <div class="d-roster-cards">
+              ${rows.map(r => {
+                const canon = resolveCanonicalPlayer(r.player);
+                const isHl = activeHighlightPlayer && canon === activeHighlightPlayer;
+                return `
+                  <div class="dr-card ${r.rowCls || ''} ${isHl ? 'hl-row' : ''}">
+                    <div class="dr-top">
+                      <div class="dr-who">
+                        <span class="dr-seat">${r.seat}</span>
+                        ${canon ? `<span class="clickable-player" data-player="${canon}">${r.player}</span>` : `<strong>${r.player}</strong>`}
+                      </div>
+                      <div>${r.tagHtml}</div>
+                    </div>
+                    <div class="dr-role">身份：${r.roleHtml}</div>
+                    <div class="dr-notes">${r.notesHtml}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `);
+      }
+    }
+
+    // 3. Round-by-Round Timeline
+    if (showAll || activeGameTab === "timeline") {
+      const tl = det.timeline || [];
+      if (tl.length) {
+        parts.push(`
+          <section>
+            <div class="p-block-title">
+              <span>🕯️ 上帝视角逐轮复盘时间线（${tl.length} 阶段）</span>
+              ${activeHighlightPlayer ? `<span style="font-size:11.4px;color:var(--gold-bright);">已高亮：${hlSeat}号 ${activeHighlightPlayer}</span>` : ''}
+            </div>
+            <div class="d-timeline">
+              ${tl.map(t => `
+                <div class="dtl-item ${t.kind}">
+                  <div class="dtl-stage">${t.stage}</div>
+                  <div>
+                    ${t.bullets.length ? `
+                      <ul class="dtl-list">
+                        ${t.bullets.map(b => {
+                          const hit = activeHighlightPlayer ? matchPlayerMention(b, activeHighlightPlayer, hlSeat) : false;
+                          const cls = activeHighlightPlayer ? (hit ? "hl-bullet" : "dim-bullet") : "";
+                          return `<li class="${cls}">${b}</li>`;
+                        }).join("")}
+                      </ul>
+                    ` : `<div style="font-size:12.6px;color:#e5dcd2;">${t.bodyHtml}</div>`}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        `);
+      }
+    }
+
+    // 4. Evidence Screenshot (if present)
+    if ((showAll || activeGameTab === "honors") && det.evidence) {
+      const ev = det.evidence;
+      parts.push(`
+        <section>
+          <div class="p-block-title"><span>📱 现场实锤 / 官方原图</span></div>
+          <div class="d-evidence">
+            ${ev.img ? `
+              <div class="d-ev-img-wrap" data-zoom-img="${ev.img}">
+                <img src="${ev.img}" alt="${ev.title}" loading="lazy" />
+                <span class="d-ev-zoom-tip">🔍 点击放大</span>
+              </div>
+            ` : ''}
+            <div>
+              <div class="d-ev-kicker">${ev.kicker}</div>
+              <div class="d-ev-title">${ev.title}</div>
+              <div class="d-ev-desc">${ev.descHtml}</div>
+              ${ev.quoteHtml ? `<div class="d-ev-quote">${ev.quoteHtml}</div>` : ''}
+            </div>
+          </div>
+        </section>
+      `);
+    }
+
+    // 5. Moments & Quotes
+    if ((showAll || activeGameTab === "honors") && det.moments && det.moments.length) {
+      parts.push(`
+        <section>
+          <div class="p-block-title"><span>✨ 本局名场面 &amp; 搞笑语录</span></div>
+          <div class="d-moments-grid">
+            ${det.moments.map(m => {
+              const hit = activeHighlightPlayer ? matchPlayerMention(m, activeHighlightPlayer, hlSeat) : false;
+              return `<div class="d-moment-card ${hit ? 'hl-bullet' : ''}">${m}</div>`;
+            }).join("")}
+          </div>
+        </section>
+      `);
+    }
+
+    // 6. MVP & Worst Detailed Cards
+    if ((showAll || activeGameTab === "honors") && (det.mvpAward || det.worstAward)) {
+      parts.push(`
+        <section>
+          <div class="p-block-title"><span>🏆 本局复盘 MVP 与 💀 本局最拉</span></div>
+          <div class="d-awards-grid">
+            ${det.mvpAward ? `
+              <div class="d-award mvp">
+                <div class="da-label">${det.mvpAward.label || '🏆 本局复盘 MVP'}</div>
+                <div class="da-who">${det.mvpAward.who}</div>
+                <div class="da-reason">${det.mvpAward.reasonHtml}</div>
+                ${det.mvpAward.runnerHtml ? `<div class="da-runner">${det.mvpAward.runnerHtml}</div>` : ''}
+              </div>
+            ` : ''}
+            ${det.worstAward ? `
+              <div class="d-award worst">
+                <div class="da-label">${det.worstAward.label || '💀 本局最拉'}</div>
+                <div class="da-who">${det.worstAward.who}</div>
+                <div class="da-reason">${det.worstAward.reasonHtml}</div>
+                ${det.worstAward.runnerHtml ? `<div class="da-runner">${det.worstAward.runnerHtml}</div>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        </section>
+      `);
+    }
+
+    // 7. Day-level Key Takeaways & Pregame Strip
+    if ((showAll || activeGameTab === "honors") && extra.summary && extra.summary.cards && extra.summary.cards.length) {
+      parts.push(`
+        <section>
+          <div class="p-block-title"><span>⚔️ ${extra.summary.title}</span></div>
+          <div class="d-keys-grid">
+            ${extra.summary.cards.map(c => `
+              <div class="d-key-card">
+                <div class="d-key-head">${c.title}</div>
+                <div>${c.bodyHtml}</div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `);
+    }
+
+    if ((showAll || activeGameTab === "honors") && extra.pregame && extra.pregame.items && extra.pregame.items.length) {
+      parts.push(`
+        <section>
+          <div class="p-block-title"><span>🎬 ${extra.pregame.title}</span></div>
+          <div class="d-pregame-box">
+            ${extra.pregame.items.map(it => `<div>• ${it}</div>`).join("")}
+          </div>
+        </section>
+      `);
+    }
+
+    const scrollEl = document.getElementById("gmScroll");
+    scrollEl.innerHTML = parts.join("");
+    scrollEl.scrollTop = 0;
+  }
+
+  function openGame(gameId, { highlightPlayer = "", tab = "all", pushHash = true } = {}) {
+    const idx = gamesDesc.findIndex(x => x.id === gameId);
+    if (idx === -1) return;
+    const g = gamesDesc[idx];
+    const det = DET.details[g.id] || {};
+    activeGameId = gameId;
+    activeGameTab = tab;
+    activeHighlightPlayer = highlightPlayer || "";
+
+    playerModal.classList.remove("open");
+    document.getElementById("gmDateBadge").textContent = g.label;
+    document.getElementById("gmWinBadge").innerHTML = `<span class="tag ${g.winner === 'good' ? 'tag-good' : 'tag-evil'}">${g.winner === 'good' ? '善良胜' : '邪恶胜'}</span>`;
+    document.getElementById("gmTitle").textContent = g.title;
+    document.getElementById("gmSub").textContent = det.sub || `${g.script} · 时长 ${g.duration} · 本局MVP：${g.mvp.join(" / ")}`;
+
+    // Prev = newer? Wait: users expect "上一局" to go to earlier or previous in list. Let's map Prev to older (idx+1) or previous in chronological order!
+    const chronoIdx = games.findIndex(x => x.id === gameId);
+    const prevBtn = document.getElementById("gmPrevBtn");
+    const nextBtn = document.getElementById("gmNextBtn");
+    prevBtn.disabled = chronoIdx <= 0;
+    nextBtn.disabled = chronoIdx >= games.length - 1;
+    prevBtn.dataset.targetId = chronoIdx > 0 ? games[chronoIdx - 1].id : "";
+    nextBtn.dataset.targetId = chronoIdx < games.length - 1 ? games[chronoIdx + 1].id : "";
+
+    renderGameModalBody();
+    gameModal.classList.add("open");
+    syncBodyLock();
+    if (pushHash) history.replaceState(null, "", `#game=${encodeURIComponent(gameId)}`);
+  }
+
+  // ==================== EVENT BINDINGS ====================
+  // Ranking sort / filter / search
   document.getElementById("sortBtns").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-sort]");
     if (!btn) return;
     currentSort = btn.dataset.sort;
     document.querySelectorAll("#sortBtns .ctrl-btn").forEach(b => b.classList.toggle("active", b === btn));
-    renderTable();
+    renderRanking();
   });
   document.getElementById("minGamesBtn").addEventListener("click", (e) => {
     onlyRegular = !onlyRegular;
     e.currentTarget.classList.toggle("active", onlyRegular);
-    renderTable();
+    renderRanking();
   });
   document.getElementById("searchInput").addEventListener("input", (e) => {
     searchQuery = e.target.value.trim();
-    renderTable();
+    renderRanking();
   });
-  document.addEventListener("click", (e) => {
-    const target = e.target.closest("[data-player]");
-    if (target) openPlayer(target.dataset.player);
-  });
-  document.getElementById("modalClose").addEventListener("click", () => modal.classList.remove("open"));
-  modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
-  renderTable();
+  // Archive search / filter
+  document.getElementById("gameSearchInput").addEventListener("input", (e) => {
+    gameKeyword = e.target.value.trim();
+    renderArchive();
+  });
+  document.getElementById("gamePlayerFilter").addEventListener("change", (e) => {
+    gamePlayerFilter = e.target.value;
+    renderArchive();
+  });
+  document.getElementById("gameFilterPills").addEventListener("click", (e) => {
+    const dBtn = e.target.closest("[data-gdate]");
+    if (dBtn) {
+      gameDateFilter = dBtn.dataset.gdate;
+      renderArchiveFilterPills();
+      renderArchive();
+      return;
+    }
+    const wBtn = e.target.closest("[data-gwin]");
+    if (wBtn) {
+      gameWinnerFilter = wBtn.dataset.gwin;
+      renderArchiveFilterPills();
+      renderArchive();
+    }
+  });
+
+  // Global delegated clicks
+  document.addEventListener("click", (e) => {
+    // 1. Zoom image
+    const zoom = e.target.closest("[data-zoom-img]");
+    if (zoom) {
+      document.getElementById("lightboxImg").src = zoom.dataset.zoomImg;
+      lightbox.classList.add("open");
+      syncBodyLock();
+      return;
+    }
+    // 2. Jump from player modal history straight to game 一图流 (with player highlighted!)
+    const jump = e.target.closest("[data-jump-game]");
+    if (jump) {
+      openGame(jump.dataset.jumpGame, { highlightPlayer: jump.dataset.jumpPlayer || "" });
+      return;
+    }
+    // 3. Explicit open-game button
+    const openBtn = e.target.closest("[data-open-game-btn]");
+    if (openBtn) {
+      openGame(openBtn.dataset.openGameBtn, { highlightPlayer: gamePlayerFilter });
+      return;
+    }
+    // 4. Player click (must come before card-level open-game so seat chips open player!)
+    const pl = e.target.closest("[data-player]");
+    if (pl) {
+      e.stopPropagation();
+      openPlayer(pl.dataset.player);
+      return;
+    }
+    // 5. Clicking game card title or empty space on card opens game modal
+    const gCard = e.target.closest("[data-open-game]");
+    if (gCard && !e.target.closest("button")) {
+      openGame(gCard.dataset.openGame, { highlightPlayer: gamePlayerFilter });
+      return;
+    }
+  });
+
+  // Game Modal internal controls
+  document.getElementById("gmCloseBtn").addEventListener("click", () => closeAllModals(true));
+  document.getElementById("gmPrevBtn").addEventListener("click", (e) => {
+    if (e.currentTarget.dataset.targetId) openGame(e.currentTarget.dataset.targetId, { tab: activeGameTab });
+  });
+  document.getElementById("gmNextBtn").addEventListener("click", (e) => {
+    if (e.currentTarget.dataset.targetId) openGame(e.currentTarget.dataset.targetId, { tab: activeGameTab });
+  });
+  document.getElementById("gmShareBtn").addEventListener("click", () => {
+    const url = `${location.origin}${location.pathname}#game=${encodeURIComponent(activeGameId)}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => showToast("✅ 已复制本局直达链接，可发微信群！")).catch(() => showToast("🔗 链接已在地址栏更新"));
+    } else {
+      showToast("🔗 链接已在地址栏更新，可直接分享");
+    }
+  });
+  document.getElementById("gmTabs").addEventListener("click", (e) => {
+    const tab = e.target.closest("[data-tab]");
+    if (!tab) return;
+    activeGameTab = tab.dataset.tab;
+    renderGameModalBody();
+  });
+  document.getElementById("gmHlBar").addEventListener("click", (e) => {
+    const pill = e.target.closest("[data-hl-player]");
+    if (!pill) return;
+    activeHighlightPlayer = pill.dataset.hlPlayer;
+    renderGameModalBody();
+  });
+
+  // Modal close handlers
+  document.getElementById("modalClose").addEventListener("click", () => closeAllModals(true));
+  playerModal.addEventListener("click", (e) => { if (e.target === playerModal) closeAllModals(true); });
+  gameModal.addEventListener("click", (e) => { if (e.target === gameModal) closeAllModals(true); });
+  lightbox.addEventListener("click", () => { lightbox.classList.remove("open"); syncBodyLock(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (lightbox.classList.contains("open")) { lightbox.classList.remove("open"); syncBodyLock(); }
+      else closeAllModals(true);
+    }
+  });
+
+  // Mobile bottom nav active highlight on scroll
+  const navLinks = document.querySelectorAll("#mobileBottomNav .mbn-item[data-nav]");
+  const trackedSecs = ["sec-ranking", "sec-archive", "sec-duel", "sec-fun"];
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY + 140;
+    let cur = "sec-ranking";
+    for (const id of trackedSecs) {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= y) cur = id;
+    }
+    navLinks.forEach(a => a.classList.toggle("active", a.dataset.nav === cur));
+  }, { passive: true });
+
+  // Deep link handler (#game=... or #player=...)
+  function applyHash() {
+    const h = location.hash || "";
+    if (h.startsWith("#game=")) {
+      const gid = decodeURIComponent(h.slice(6));
+      openGame(gid, { pushHash: false });
+    } else if (h.startsWith("#player=")) {
+      const pname = decodeURIComponent(h.slice(8));
+      openPlayer(pname, false);
+    }
+  }
+  window.addEventListener("hashchange", applyHash);
+
+  // Initial renders
+  renderRanking();
+  renderArchiveFilterPills();
+  renderArchive();
+  applyHash();
 })();
 </script>
 </body>
