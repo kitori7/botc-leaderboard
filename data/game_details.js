@@ -1011,13 +1011,13 @@ window.BOTC_DETAILS = {
           "tagHtml": "<span class=\"tag tag-good\">善良</span>"
         },
         {
-          "rowCls": "row-traveler",
+          "rowCls": "row-evil",
           "seat": "旅行者",
           "player": "四字(上官英威)",
           "playerHtml": "四字<br><span style=\"font-size:11px;color:#d6c298;\">(上官英威)</span>",
-          "roleHtml": "替罪羊",
+          "roleHtml": "替罪羊（红旅行者）",
           "notesHtml": "第 1 天中途空降加入，获羊皮调侃「好大的官威」；因串麦说书人房，夜晚疯狂戏精上身狂喊「我是精神病我要砍羊皮！」，被小羽无情拆台。",
-          "tagHtml": "<span class=\"tag tag-travel\">旅行者</span>"
+          "tagHtml": "<span class=\"tag tag-evil\">红旅行者</span>"
         }
       ],
       "timeline": [
