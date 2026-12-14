@@ -86,16 +86,36 @@ window.BOTC_DETAILS = {
       }
     },
     "2026-12-14": {
-      "pregame": null,
+      "pregame": {
+        "title": "🎬 赛前花絮 & 场外名梗",
+        "items": [
+          "<strong>上局没录音全员遗憾</strong>：21:58 刚结束的 10 人局没开录音，西西坦白「光顾着记笔记给忘了」，PP 与羔子哀嚎「开局天毒没录上好难受」，羊皮立规矩「以后要记战绩必须录音！」",
+          "<strong>南老师哄老婆离席 · 12人豪华局发车</strong>：南老师因老婆生气火速去哄、羔子有事暂离；羊皮、四字、四月、西西及借用阿东账号的 <strong>GG（吉吉）</strong> 补齐 12 人大局，小羽点名 2/4/10 三位新手先发言，果断把西西踢出新手名单（「十二不算！」）。",
+          "<strong>「公平发言 vs 自由发言」哲学梗</strong>：众人把「公屏发言」听成「公平发言」，小羽灵魂吐槽：「讲公平的时候在中国，讲自由的时候在美国是吧！」",
+          "<strong>四字多线程打血染</strong>：11号四字私聊阶段自曝「一边打渲染、一边看综艺、一边打视频」，拌饭与羊皮齐声威胁「把你电视砸了！」，结果四字竟靠多线程打出帕克巅峰局。"
+        ]
+      },
       "summary": {
-        "title": "12/14 第一局（微信打字局）复盘胜负手与战术推演",
+        "title": "12/14 复盘胜负手总结（第一局 & 第三局）",
         "cards": [
           {
-            "title": "① 拌饭报了「5」，真的就露馅了吗？",
+            "title": "【第三局】① 帕克单枪拆光好人武装",
+            "bodyHtml": "11号四字先在第 2 夜双刀蒸发筑梦师 PP 与猫猫西西，次日又抢先盲点提名秒杀真牛仔柯柯，三张好人最核心的强神牌在两天内全军覆没。"
+          },
+          {
+            "title": "【第三局】② 双头接海德拉完美解绑",
+            "bodyHtml": "5号小翅膀拉黑 9号羊皮后全程隐身，8号摆摆第 3 天主动认出吃票分裂，让公信力拉满的「真牧师」羊皮无缝接下邪恶海德拉解除共死。"
+          },
+          {
+            "title": "【第三局】③ 柯柯带偏节奏＋四月决赛选错人",
+            "bodyHtml": "1号柯柯残局硬喊「打飞 10 号」把好人阵营思路彻底带偏，9号羊皮顺水提 10 搅浑水；变身善良海德拉的四月先空刀死人 8 号、决赛又避开 9 号错提 5 号，错失翻盘良机。"
+          },
+          {
+            "title": "【第一局·打字局】拌饭报了「5」，真的就露馅了吗？",
             "bodyHtml": "没有。如果 6号真是善良猫猫，自己探险本该看到敌人；涡流让镇民拿错信息，报出同阵营的 5 恰好说得通。关键在于 4号南老师更信小马哥，没让拌饭把这套说辞换成票。"
           },
           {
-            "title": "② 红队还有哪一步能走？",
+            "title": "【第一局·打字局】红队还有哪一步能走？",
             "bodyHtml": "拌饭赛后提醒柯柯：被点死后，可以反过来说自己才是牛仔、4 才是爪牙——直接处决只证明两人是一对，没说谁是哪张牌。可柯柯还得解释为什么牛仔要跳游歌者，小翅膀说她有 1% 的概率会信。"
           }
         ]
@@ -1957,6 +1977,223 @@ window.BOTC_DETAILS = {
         "runnerHtml": ""
       },
       "worstAward": null
+    },
+    "2026-12-14-G3": {
+      "sub": "22:00 – 23:19 ｜ 12人局（7镇民·2外来·2爪牙·1恶魔）｜ 77分钟 ｜ 说书人：小羽",
+      "truthHtml": "🐍 <strong>上帝视角核心真相：双头拉黑真牧师＋海德拉完美分裂接棒！</strong> 初始邪恶三狼为 <strong>8号 摆摆（海德拉）＋ 5号 小翅膀（双头巨人）＋ 11号 四字（帕克）</strong>。首夜 5号小翅膀精准拉黑 <strong>9号 羊皮（原牧师）</strong> 转为邪恶双头！随后 <strong>11号 四字</strong> 靠单句私聊抿透底牌造出 PP＋西西双死并盲点秒杀真牛仔柯柯；<strong>7号 四月（堂吉诃德）</strong> 两度用「眼中钉」帮坏人圆谎，第 3 天 <strong>8号 摆摆</strong> 从容扛推分裂送 <strong>9号 羊皮</strong> 接棒邪恶海德拉解除共死——变身善良海德拉的四月先空刀死人 8 号、决赛又避开真恶魔羊皮错提 5 号，亲手把 0 胜战绩刷新至 <strong>0 胜 5 负</strong>！",
+      "truthCls": "truth-callout",
+      "roster": [
+        {
+          "rowCls": "",
+          "seat": "1号",
+          "player": "柯柯KK EVI",
+          "playerHtml": "柯柯<span class=\"player-id\">KK EVI</span>",
+          "roleHtml": "牛仔",
+          "notesHtml": "首夜成 7号眼中钉遭 11号假真心人诬陷；第 2 天被 <strong>11号四字抢先盲点提名直接处决</strong>，死后残局仍疯狂带节奏硬喊「打飞 10 号（真大小姐）」，遭全桌吐槽「经典帮坏人打」",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "2号",
+          "player": "冰子冰",
+          "playerHtml": "冰子<span class=\"player-id\">冰</span>",
+          "roleHtml": "送报童",
+          "notesHtml": "全程输出三条高质量真新闻（双头多头颅 / 海蛇出没 / 1号骑骏马坐实牛仔），第 4 夜被新海德拉 9号羊皮精准斩首",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "3号",
+          "player": "PPPP",
+          "playerHtml": "PP<span class=\"player-id\">PP</span>",
+          "roleHtml": "筑梦师",
+          "notesHtml": "首夜查 6号得「游歌/海德拉」，开局神准点出 9、11 两狼坑，但铁头喊「我陪葬」带队 7 票冤杀真游歌者 6号；第 2 夜惨遭帕克双刀抬走",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "4号",
+          "player": "勤涵勤涵",
+          "playerHtml": "勤涵<span class=\"player-id\">勤涵</span>",
+          "roleHtml": "贵族",
+          "notesHtml": "首日精准报出「3、6、8 必出一坏」（直接装进真海德拉 8号摆摆）；第 3 夜替 10号大小姐连坐惨死，成为全桌唯一明好锚点",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "5号",
+          "player": "小翅膀ʚ ɞ",
+          "playerHtml": "小翅膀<span class=\"player-id\">ʚ ɞ</span>",
+          "roleHtml": "双头巨人<span class=\"role-sub red\">穿皮：空中飞人</span>",
+          "notesHtml": "首夜精准拉黑 9号羊皮组双头；全程低调假跳空中飞人骗过 4号贵族；决赛日神来一笔反提队友 9号羊皮制造混乱，成功保送羊皮 3 票逃生！",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "6号",
+          "player": "拌饭真诚的野马",
+          "playerHtml": "拌饭<span class=\"player-id\">真诚的野马</span>",
+          "roleHtml": "游歌者",
+          "notesHtml": "首日宣言验 11、4，却惨遭 3号PP 与贵族包联手冤杀，7 票首日含冤出局，死后痛呼「我是真游歌啊！」",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "7号",
+          "player": "四月四月是你...",
+          "playerHtml": "四月<span class=\"player-id\">四月是你...</span>",
+          "roleHtml": "堂吉诃德<br>→ 善良海德拉<span class=\"role-sub\">第3天分裂变身</span>",
+          "notesHtml": "<strong>史诗级邪恶第六人！</strong>两度报「1号/3号眼中钉」完美救活 11号与 8号；变善良海德拉竟重复刀死人 8号；决赛 4 人局避开真恶魔 9号错提 5号，喜提 0 胜 5 负！",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "8号",
+          "player": "摆摆柏柏sama",
+          "playerHtml": "摆摆<span class=\"player-id\">柏柏sama</span>",
+          "roleHtml": "海德拉（恶魔）<span class=\"role-sub red\">穿皮：女裁缝</span>",
+          "notesHtml": "边忙单子边淡定假跳女裁缝报「3、4 不共边」（巧合撞上四月眼中钉）；第 3 天顺势认出 5 票扛推完成完美分裂，助 9号羊皮接魔解除双头共死！",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "row-shift",
+          "seat": "9号",
+          "player": "羊皮羊皮皮",
+          "playerHtml": "羊皮<span class=\"player-id\">羊皮皮</span>",
+          "roleHtml": "原牧师→双头<br>→ 邪恶海德拉<span class=\"role-sub red\">本局复盘 MVP</span>",
+          "notesHtml": "<strong>带飞全场真核！</strong>首夜遭拉黑后借牧师真皮连续编出 3/8非爪、1/6非爪、2/5非外来完美逻辑链；反踩 8号送摆摆分裂接棒海德拉，决赛 3 票惊险逃生锁胜！",
+          "tagHtml": "<span class=\"tag tag-shift\">善→邪</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "10号",
+          "player": "GG吉吉 · 用阿东号",
+          "playerHtml": "GG<span class=\"player-id\">吉吉 · 用阿东号</span>",
+          "roleHtml": "大小姐（外来者）",
+          "notesHtml": "新人首秀表现亮眼！第 3 夜挨刀触发替死带走 4号与 11号，次日顺势坐实金身；决赛遭 9号羊皮污蔑沉着反击，获 PP 盛赞「吉吉很聪明，上手很快」！",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "11号",
+          "player": "四字小魔仙冲...",
+          "playerHtml": "四字<span class=\"player-id\">小魔仙冲...</span>",
+          "roleHtml": "帕克（爪牙）<span class=\"role-sub red\">穿皮：真心人</span>",
+          "notesHtml": "<strong>生涯巅峰局！</strong>边渲染边看综艺，单句私聊抿透两边底牌；第 2 夜帕克开刀造 PP＋西西双死；第 2 天盲点直接提名秒杀 1号真牛仔柯柯，第 3 夜替大小姐连坐谢幕！",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "12号",
+          "player": "西西曦曦来了",
+          "playerHtml": "西西<span class=\"player-id\">曦曦来了</span>",
+          "roleHtml": "猫猫探险队",
+          "notesHtml": "首日藏技能没探险，却在私聊里向假真心人 11号四字透露底牌，第 2 夜惨遭帕克精准斩首技能零发动，赛后遭 PP 语重心长劝告「拿猫猫别跟任何人说！」",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        }
+      ],
+      "timeline": [
+        {
+          "kind": "night",
+          "stage": "首夜<br>22:05–22:10",
+          "bullets": [
+            "<strong>双头精准拉黑真牧师</strong>：邪恶方首夜超长布局 5 分钟——<strong>5号小翅膀（双头巨人）</strong>率先拉黑 <strong>9号羊皮（原牧师）</strong>，二人正式结成邪恶双头（共死绑定，需等海德拉分裂接棒才能解绑）。",
+            "<strong>好人重磅信息齐发</strong>：<strong>4号勤涵（贵族）</strong>拿到「3、6、8 必出一坏」（锁定真恶魔 8号摆摆）；<strong>3号PP（筑梦师）</strong>验 6号拌饭得「游歌者 / 海德拉」；<strong>2号冰子（送报童）</strong>收到真新闻「警惕医疗诈骗，由镇民变成多个头颅」；<strong>7号四月（堂吉诃德）</strong>眼中钉落在 1号柯柯身上。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 1 天<br>22:10–22:36",
+          "bullets": [
+            "<strong>四月神助攻救活假真心人</strong>：<strong>11号四字（帕克）</strong>假跳真心人拉 1号柯柯并瞎编「1号说谎」，险些首轮聊爆——关键时刻 <strong>7号四月（堂吉诃德）</strong> 主动跳外来报「1号是眼中钉」，瞬间帮 11号把假信息圆得滴水不漏！",
+            "<strong>羊皮借牧师真皮搅局</strong>：<strong>9号羊皮</strong>私聊 6号拌饭报「首夜验 3、8 不是爪牙」（3是筑梦、8是恶魔确实都不是爪牙），利用真话擦边球彻底搅浑 3、6、8 贵族包。",
+            "<strong>PP 硬刚带队，7 票冤杀 6 号</strong>：3号PP 虽神直觉点出「狼坑 6、9、11、12」（精准锁中 9、11 两狼），却铁头认定 6号拌饭是海德拉高喊「我陪葬」发起提名；最终 <strong>1、3、4、5、8、9、11 刚好 7 票将真游歌者 6号拌饭处决</strong>！1号柯柯顺手提 9号羊皮未过。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "night",
+          "stage": "第 2 夜<br>22:36–22:40",
+          "bullets": [
+            "<strong>小魔仙帕克双刀斩首</strong>：<strong>11号四字（帕克）</strong>仅靠首日与两边私聊短短一句话就抿透神职底牌，与 <strong>8号摆摆（海德拉）</strong> 联手双刀——<strong>3号PP（筑梦师）</strong> 与私聊漏底的 <strong>12号西西（猫猫探险队）</strong> 一夜双双倒牌，好人两大核心信息位团灭！"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 2 天<br>22:40–22:51",
+          "bullets": [
+            "<strong>海蛇新闻＋四月二度背书</strong>：2号冰子读出真新闻「警惕疑似有海蛇出没」；<strong>8号摆摆</strong>边忙单子边假跳女裁缝报「3、4 不共边」，巧合撞上 <strong>7号四月</strong> 询问说书人得知今晚眼中钉换成 3号PP，四月二度帮坏人完美解围！",
+            "<strong>羊皮反踩 8 号铺路分裂</strong>：9号羊皮正式公聊起跳牧师，报出「首夜 3、8 非爪，次夜 1、6 非爪」，顺势借贵族包将火力引向队友 8号摆摆（为海德拉主动吃票分裂铺路）。",
+            "<strong>惊天盲点！四字提名秒杀真牛仔</strong>：提名阶段 <strong>11号四字</strong> 突然发起对 <strong>1号柯柯</strong> 的提名——小羽直接跳过投票宣布<span class=\"hl-red\">「1号被处决！」</span>柯柯当场爆出「我是牛仔，11号铁爪牙」，四字虽暴露身份，却直接拔掉好人最强杀器！"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "night",
+          "stage": "第 3 夜<br>22:51–22:53",
+          "bullets": [
+            "<strong>大小姐替死一好一坏双倒</strong>：恶魔精准刀向 <strong>10号GG（大小姐）</strong>，触发大小姐替死被动，说书人小羽带走明好白板 <strong>4号勤涵（贵族）</strong> 与明坏爪牙 <strong>11号四字（帕克）</strong>，场上瞬间进入精简残局。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 3 天<br>22:54–23:06",
+          "bullets": [
+            "<strong>骏马新闻坐实牛仔，摆摆从容赴死</strong>：10号GG 跳出大小姐坐实金身；2号冰子宣读第 3 条真新闻「1号骑着一匹骏马来到了这里」彻底坐实柯柯真牛仔；9号羊皮报出「2、5 非外来」并从容表示「我可以认出」做高好人面。",
+            "<strong>海德拉扛推分裂达成</strong>：在全场聚焦 3、6、8 贵族包后，<strong>8号摆摆（海德拉）</strong> 冷静认出（「我技能用完了，扛出没毛病」），以 <strong>5 票被处决</strong>，经典分裂杀招正式启动！"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "night",
+          "stage": "第 4 夜<br>23:06–23:08",
+          "bullets": [
+            "<strong>羊皮接棒邪恶海德拉解除共死</strong>：8号摆摆分裂成功！<strong>9号羊皮</strong> 接下<span class=\"hl-red\">邪恶海德拉</span>彻底解除与 5号小翅膀的共死绑定，并果断刀掉报真新闻的 <strong>2号冰子（送报童）</strong>！",
+            "<strong>善良海德拉离谱空刀</strong>：<strong>7号四月</strong> 变身为<span class=\"hl-blue\">善良海德拉</span>，手握唯一反杀邪恶的夜刀，竟因「实在不知道刀谁」<strong>重复刀了已经死掉的 8 号摆摆</strong>，白白浪费绝佳机会！"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "finale",
+          "stage": "终局决战<br>23:08–23:19",
+          "bullets": [
+            "<strong>四人生死局（5 小翅膀 · 7 四月 · 9 羊皮 · 10 GG）</strong>：5号小翅膀假跳空中飞人称「一直在藏想吃刀」；7号四月自曝变善良海德拉＋空刀 8 号震惊全桌！",
+            "<strong>柯柯残局带偏＋羊皮搅局</strong>：1号柯柯死后仍执着猛喊「打飞 10 号（真大小姐 GG）」，遭全场吐槽「怎么当坏人打了」；9号羊皮顺水推舟主动提名 10号GG 搅乱局势（遭 GG 机智反击，PP 盛赞「吉吉很聪明」），彻底带偏了 <strong>7号四月</strong> 的判断——四月跳过 9号羊皮去提名了 <strong>5号小翅膀</strong>！",
+            "<strong>小翅膀神反提，羊皮 3 票惊险锁胜</strong>：5号小翅膀灵机一动反手提名队友 <strong>9号羊皮</strong> 搅乱票型，PP 因怀疑 5号没穿衣服拒绝跟票、四月也没能投出 9号，最终 <strong>9号羊皮仅吃 3 票逃生</strong>！小羽宣告：「对不起，四月，你选错了，9号才是那个海德拉——<span class=\"hl-red\">邪恶阵营获胜！</span>」"
+          ],
+          "bodyHtml": ""
+        }
+      ],
+      "evidence": {
+        "img": "./assets/dec14_g3_result.jpg",
+        "kicker": "📱 官方结算原图 · 房间 2343",
+        "title": "12 人仲夏夜之梦 v1.1.1（77 分钟 · 邪恶阵营获胜）",
+        "descHtml": "官方圆桌结算实锤：<strong>5号小翅膀（双头巨人）</strong>首夜拉黑 <strong>9号羊皮（原牧师）</strong>，配合 <strong>8号摆摆（海德拉）</strong> 与 <strong>11号四字（帕克）</strong> 四邪力克八好；10号位由新玩家 <strong>GG（吉吉）</strong> 借用阿东账号参战。",
+        "quoteHtml": "9号 羊皮赛后破防实录：「我真他妈吓哭了，带个小魔仙、带个小翅膀、还加个摆摆，我他妈汗流浃背！」"
+      },
+      "moments": [
+        "<strong>四字封神宣言</strong>：「为什么死两个？因为我是帕克！我只靠跟两边私聊一句话就知道他们是什么身份，我牛不牛逼？我双刀都开完了！」",
+        "<strong>羊皮汗流浃背反遭质问</strong>：羊皮狂叹「带个小魔仙、小翅膀、摆摆吓哭了」，队友当场怒怼：「你说清楚谁带谁？谁带你？」羊皮光速滑跪：「你们都非常有用！」",
+        "<strong>四月 0 胜传说再续</strong>：小羽宣告「对不起四月，你选错了，9号才是海德拉」后全桌爆笑齐喊：「跟着四月投，相信狼王！四月到今天胜率还是零！」",
+        "<strong>小魔仙感恩戴德</strong>：「我第一轮差点聊爆，全靠四月跳出来说 1号是眼中钉，我当时就觉得有救了！全靠四月！」",
+        "<strong>死后嘴硬真真心人</strong>：11号四字明明指名秒杀牛仔铁狼坐实，死后仍在公聊狂刷「不要再踩十一了，十一真的是一张好人真心人牌！」，全场齐喊「闭嘴！」",
+        "<strong>PP 痛定思痛新策略</strong>：连跪两把后 PP 放狠话：「以后拿验身份的牌，再也不验拌饭、柯柯、羊皮了，我就专验小魔仙和四月！」"
+      ],
+      "mvpAward": {
+        "label": "🏆 本局复盘 MVP",
+        "who": "9号 羊皮（原牧师→双头→新海德拉）",
+        "reasonHtml": "首夜遭双头拉黑后临危扛起邪恶大梁，手握原牧师真皮连续三晚编出天衣无缝的查验链（3/8非爪、1/6非爪、2/5非外来）；第 2 天精准借贵族包反踩摆摆铺路分裂，第 3 天接棒邪恶海德拉解除双头共死魔咒，决赛主动提 10 号搅局并 3 票惊险逃生锁死胜局！",
+        "runnerHtml": "✨ 亮点提名：<strong>11号 四字（帕克）</strong>多线程渲染看综艺却一语抿透底牌，双刀抬走 PP＋西西＋盲点秒杀真牛仔，打出个人生涯代表作！<strong>8号 摆摆（海德拉）</strong>淡定扛推完成关键分裂。"
+      },
+      "worstAward": {
+        "label": "💀 本局最拉",
+        "who": "1号 柯柯（牛仔）",
+        "reasonHtml": "第 2 天尚未开枪便遭 11号四字（帕克）抢先盲点提名直接送走；更致命的是决赛残局在 10号GG 已被大小姐被动坐实金身的情况下，仍执着带节奏狂喊「打飞 10 号、10 号可能是双头」，直接把好人视角带偏、帮真恶魔 9号羊皮成功脱身，遭全桌灵魂吐槽「柯柯经典帮坏人打」！",
+        "runnerHtml": "陪跑提名：<strong>7号 四月（堂吉诃德→善良海德拉）</strong>两度报眼中钉救活坏人、变善良海德拉重刀死人 8 号，决赛错提 5 号将 0 胜战绩刷至 0 胜 5 负；<strong>12号 西西（猫猫）</strong>首日藏技能却给假真心人漏底惨遭斩首。"
+      }
     }
   }
 };
