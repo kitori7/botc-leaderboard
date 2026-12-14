@@ -1777,12 +1777,12 @@
           </div>
           <div class="gc-foot">
             <div class="gc-honors">
-              <span>🏆 MVP：<strong class="hl-gold">${g.mvp.join(" / ")}</strong></span>
-              <span>💀 最拉：<strong class="hl-red">${g.worst.join(" / ")}</strong></span>
-              <span style="color:#8f82a3;">🕯️ ${tlCount} 轮复盘 · ✨ ${momCount} 名场面</span>
+              <span>🏆 MVP：<strong class="hl-gold">${g.mvp && g.mvp.length ? g.mvp.join(" / ") : "—"}</strong></span>
+              <span>💀 最拉：${g.worst && g.worst.length ? `<strong class="hl-red">${g.worst.join(" / ")}</strong>` : `<span style="color:#8f82a3;">无录音未评</span>`}</span>
+              <span style="color:#8f82a3;">${tlCount || momCount ? `🕯️ ${tlCount} 轮复盘 · ✨ ${momCount} 名场面` : `📱 仅结算战绩录入`}</span>
             </div>
             <div class="gc-actions">
-              <button class="btn-primary" data-open-game-btn="${g.id}">📖 查看完整一图流</button>
+              <button class="btn-primary" data-open-game-btn="${g.id}">${tlCount || momCount ? "📖 查看完整一图流" : "📱 查看战绩原图"}</button>
             </div>
           </div>
         </article>

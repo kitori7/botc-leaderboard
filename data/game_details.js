@@ -1,4 +1,4 @@
-// 自动提取自全赛季 5 个比赛日（10 局）完整一图流复盘数据
+// 自动提取自全赛季完整一图流复盘数据
 // 新增对局时在 details 中追加对应 game.id 条目即可
 window.BOTC_DETAILS = {
   "dayExtras": {
@@ -81,6 +81,26 @@ window.BOTC_DETAILS = {
           {
             "title": "③ 奇美拉三连变身收割",
             "bodyHtml": "先借假发香洗白奇美拉嫌疑，再切蜗牛污染牧师与游歌、顺手刀死猫猫，最终切大巫妖双刀抬走 4、6 两铁好，丝滑锁定邪恶跨日 5 连胜！"
+          }
+        ]
+      }
+    },
+    "2026-12-13": {
+      "pregame": null,
+      "summary": null
+    },
+    "2026-12-14": {
+      "pregame": null,
+      "summary": {
+        "title": "复盘胜负手与战术推演",
+        "cards": [
+          {
+            "title": "① 拌饭报了「5」，真的就露馅了吗？",
+            "bodyHtml": "没有。如果 6号真是善良猫猫，自己探险本该看到敌人；涡流让镇民拿错信息，报出同阵营的 5 恰好说得通。关键在于 4号南老师更信小马哥，没让拌饭把这套说辞换成票。"
+          },
+          {
+            "title": "② 红队还有哪一步能走？",
+            "bodyHtml": "拌饭赛后提醒柯柯：被点死后，可以反过来说自己才是牛仔、4 才是爪牙——直接处决只证明两人是一对，没说谁是哪张牌。可柯柯还得解释为什么牛仔要跳游歌者，小翅膀说她有 1% 的概率会信。"
           }
         ]
       }
@@ -1691,6 +1711,255 @@ window.BOTC_DETAILS = {
         "who": "9号 羊皮（真心人）",
         "reasonHtml": "第 3 天该提 7 号时意外卡顿没点出去，白白把「压哨破蜗牛」的免死金牌拱手送给真恶魔 10 号；决赛不仅遭 PP 铁锤百口莫辩，还在 6 号西西一眼点破 10 号是大狼时亲自帮南老师作保，崩溃自提亲手送走好人最后希望！",
         "runnerHtml": "陪跑提名：<strong>4号 PP（牧师）</strong>精准盘出奇美拉全形态却在决赛 50/50 铁头错投 9 号；<strong>3号 东哥（代号 X）</strong>首日拒穿衣服撞贵族包秒跪；<strong>7号 四月</strong>喜提跨日 0 胜 4 负。"
+      }
+    },
+    "2026-12-13-G1": {
+      "sub": "2026-12-13 晚 ｜ 10人局（7镇民·0外来·2爪牙·1恶魔）｜ 72分钟 ｜ 无饭耳录音 · 官方结算录入 ｜ 说书人：小羽",
+      "truthHtml": "📱 <strong>官方结算档案（无饭耳录音复盘）：</strong> 本局 10 人仲夏夜之梦 v1.1.1 共耗时 72 分钟，由 <strong>7号 南老师（帕克）</strong>、<strong>3号 PP（奇美拉）</strong>、<strong>4号 羔子（代号X）</strong> 领衔邪恶阵营；局内说书人陆续将 <strong>2号 冰子（筑梦师）</strong>、<strong>5号 小翅膀（游歌者）</strong>、<strong>6号 拌饭（送报童）</strong> 变更为邪恶阵营，终局六邪大胜！<strong>7号 南老师</strong>凭帕克带飞斩获本局 MVP，助力邪恶达成 6 连胜。",
+      "truthCls": "truth-callout",
+      "roster": [
+        {
+          "rowCls": "",
+          "seat": "1号",
+          "player": "柯柯KK EVI",
+          "playerHtml": "柯柯<span class=\"player-id\">KK EVI</span>",
+          "roleHtml": "女裁缝",
+          "notesHtml": "被处决（官方得分 14 · 慧眼一票 / 处决推手 / 稳如磐石）",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-shift",
+          "seat": "2号",
+          "player": "冰子冰",
+          "playerHtml": "冰子<span class=\"player-id\">冰</span>",
+          "roleHtml": "筑梦师<br>→ 转邪",
+          "notesHtml": "新人首秀！阵亡，局内由说书人变更为邪恶阵营随队获胜",
+          "tagHtml": "<span class=\"tag tag-shift\">善→邪</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "3号",
+          "player": "PP",
+          "playerHtml": "PP",
+          "roleHtml": "奇美拉（恶魔）",
+          "notesHtml": "存活至终局，率邪恶阵营获胜",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "4号",
+          "player": "羔子伦敦糕",
+          "playerHtml": "羔子<span class=\"player-id\">伦敦糕</span>",
+          "roleHtml": "代号X（爪牙）",
+          "notesHtml": "被处决，随邪恶阵营获胜",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "row-shift",
+          "seat": "5号",
+          "player": "小翅膀ʚ ɞ",
+          "playerHtml": "小翅膀<span class=\"player-id\">ʚ ɞ</span>",
+          "roleHtml": "游歌者<br>→ 转邪",
+          "notesHtml": "阵亡，局内由说书人变更为邪恶阵营随队获胜",
+          "tagHtml": "<span class=\"tag tag-shift\">善→邪</span>"
+        },
+        {
+          "rowCls": "row-shift",
+          "seat": "6号",
+          "player": "拌饭真诚的野马",
+          "playerHtml": "拌饭<span class=\"player-id\">真诚的野马</span>",
+          "roleHtml": "送报童<br>→ 转邪",
+          "notesHtml": "存活至终局，局内由说书人变更为邪恶阵营随队获胜",
+          "tagHtml": "<span class=\"tag tag-shift\">善→邪</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "7号",
+          "player": "南老师wikin",
+          "playerHtml": "南老师<span class=\"player-id\">wikin</span>",
+          "roleHtml": "帕克（爪牙）<span class=\"role-sub red\">本局 MVP</span>",
+          "notesHtml": "存活至终局，帕克带队策反多员大将拿下胜利，获本局 MVP",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "8号",
+          "player": "摆摆柏柏sama",
+          "playerHtml": "摆摆<span class=\"player-id\">柏柏sama</span>",
+          "roleHtml": "女武神",
+          "notesHtml": "阵亡，善良阵营告负",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "9号",
+          "player": "勤涵",
+          "playerHtml": "勤涵",
+          "roleHtml": "调香师",
+          "notesHtml": "新人首秀！存活至终局，善良阵营告负",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "10号",
+          "player": "东哥阿东",
+          "playerHtml": "东哥<span class=\"player-id\">阿东</span>",
+          "roleHtml": "祈愿妖精",
+          "notesHtml": "存活至终局，善良阵营告负",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        }
+      ],
+      "timeline": [],
+      "evidence": {
+        "img": "./assets/dec13_g1_result.jpg",
+        "kicker": "📱 官方结算原图 · 无饭耳录音",
+        "title": "10 人仲夏夜之梦 v1.1.1（72 分钟 · 邪恶阵营获胜）",
+        "descHtml": "官方战绩圆桌结算原图：7号南老师（帕克）斩获本局 MVP，2号冰子、5号小翅膀、6号拌饭局内由说书人变更为邪恶阵营随队获胜。",
+        "quoteHtml": "系统记录：说书人变更 ②号（筑梦师）、⑤号（游歌者）、⑥号（送报童）为邪恶阵营 → 游戏结束：邪恶阵营获胜"
+      },
+      "moments": [],
+      "mvpAward": {
+        "label": "🏆 本局 MVP",
+        "who": "7号 南老师（帕克）",
+        "reasonHtml": "本局无饭耳复盘录音，按官方战绩结算确认由 7号南老师（帕克）斩获 MVP：存活至终局、配合队友将多名好人转邪收割，助邪恶阵营达成 6 连胜！",
+        "runnerHtml": ""
+      },
+      "worstAward": null
+    },
+    "2026-12-14-G1": {
+      "sub": "14:15 – 14:49 ｜ 6人微信打字局（4镇民·0外来·1爪牙·1恶魔）｜ 两夜两天 · 34分钟 ｜ 说书人：小羽",
+      "truthHtml": "🤠 <strong>上帝视角核心真相：六个人，三套假身份，牛仔精准点俩！</strong> 邪恶为 <strong>6号 拌饭（涡流）＋ 2号 柯柯（代号 X）</strong>，全局没有人换身份。场上共出现三套伪装：<strong>2号跳游歌者、4号借穿牧师衣服、6号跳猫猫探险队</strong>。在涡流导致首夜两条好人信息全错的干扰下，<strong>4号 南老师（牛仔）</strong>首日黄昏抢先一步点死爪牙，次日听完打架口供果断力保真牧师 3号小马哥并抢先提名 6号拌饭，4 票送走恶魔，两发提名全中，终结邪恶 6 连胜！",
+      "truthCls": "truth-callout gold",
+      "roster": [
+        {
+          "rowCls": "",
+          "seat": "1号",
+          "player": "西西曦曦",
+          "playerHtml": "西西<span class=\"player-id\">曦曦</span>",
+          "roleHtml": "调香师",
+          "notesHtml": "首日藏牌想留到晚上给恶魔送香，第 2 夜先倒下醒来还在找谁续了香；白天追着真牧师小马哥打了半天，末轮却把宝贵死票投给了真恶魔拌饭",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "2号",
+          "player": "柯柯KK",
+          "playerHtml": "柯柯<span class=\"player-id\">KK</span>",
+          "roleHtml": "代号 X（爪牙）<span class=\"role-sub red\">穿皮：游歌者</span>",
+          "notesHtml": "首日跳游歌者公开点 1、3，想出 5号小翅膀，反被 4号牛仔识破当场提名直决送走；末轮死票投给了 3号小马哥",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "3号",
+          "player": "小马哥",
+          "playerHtml": "小马哥",
+          "roleHtml": "牧师",
+          "notesHtml": "新人首秀！报的是牧师信息，西西却听成他跳了筑梦师；末轮被拌饭反手提名后干脆喊出「我投我自己」，实际把票投向了真恶魔拌饭",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "4号",
+          "player": "南老师",
+          "playerHtml": "南老师",
+          "roleHtml": "牛仔<span class=\"role-sub\">穿皮：牧师</span>",
+          "notesHtml": "<strong>全场封神！</strong>首日先借穿牧师衣服藏身，没等爪牙先提名就抢先点掉 2号柯柯；次日亮牌力保小马哥，再抢先提名 6号拌饭把票导向恶魔，两次提名全中",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "5号",
+          "player": "小翅膀翅膀",
+          "playerHtml": "小翅膀<span class=\"player-id\">翅膀</span>",
+          "roleHtml": "筑梦师",
+          "notesHtml": "首夜查西西拿到「牧师 / 帕克」，两张牌都对不上；次日再报「空中飞人 / 帕克」；末轮坚定投 6 不投 3，没让拌饭翻盘",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "6号",
+          "player": "拌饭",
+          "playerHtml": "拌饭",
+          "roleHtml": "涡流（恶魔）<span class=\"role-sub red\">穿皮：猫猫探险队</span>",
+          "notesHtml": "首日即公开探险为假跳猫猫铺路；次日报数先打「2」再连发两个「5」，先打 5 是大狼后改口认 5 好，回头提名 3 自救惜 2 票落败",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        }
+      ],
+      "timeline": [
+        {
+          "kind": "night",
+          "stage": "首夜<br>14:15",
+          "bullets": [
+            "<strong>两条错报全指向西西</strong>：<strong>5号小翅膀（筑梦师）</strong>查 1号西西，拿到「牧师 / 帕克」；据南老师后来转述，<strong>3号小马哥（牧师）</strong>查的是 1、4，结果是「两人都不是镇民」。",
+            "<strong>涡流在场实锤</strong>：偏偏 1号是调香师、4号是牛仔，两条镇民信息全错，正是 <strong>6号拌饭（涡流）</strong> 在场的效果。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 1 天<br>14:20",
+          "bullets": [
+            "<strong>有人去探险，有人请大家喝酒</strong>：私聊结束，<strong>6号拌饭</strong>宣布探险（为假跳猫猫铺路），<strong>2号柯柯</strong>跳游歌者公开点 1、3。5号怀疑 1号，1号西西表示「牧师 / 帕克」两张都不是。",
+            "<strong>牛仔藏身借衣识破爪牙</strong>：<strong>4号南老师（牛仔）</strong>借穿牧师衣服，把查验报成「1、3 都不是镇民」，转头保下 5号。柯柯想出小翅膀，南老师却精准盯上了柯柯：<span class=\"hl-gold\">「六人局里，一个游歌者上来就可能醉倒两名镇民，这张牌真会在场吗？」</span>"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 1 天黄昏<br>14:30",
+          "bullets": [
+            "<strong>4 提 2，跳过投票直接处决</strong>：说书人小羽确认提名后，紧接着宣布<span class=\"hl-blue\">「2号被处决」「入夜」</span>！",
+            "<strong>牛仔 vs 代号 X 先手胜</strong>：2号柯柯只知道牛仔在场却不知道是谁，两人中谁先被对方提名，谁就立即被处决。<strong>4号南老师抢了先手</strong>，代号 X 没能活到第二夜！"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "night",
+          "stage": "第 2 夜<br>14:30–14:35",
+          "bullets": [
+            "<strong>香还没送到，人先没了</strong>：天亮公布 <strong>1号西西（调香师）</strong> 死亡。西西疑惑表示自己选了恶魔却没人接香——看板子右侧夜序瞬间明白：<span class=\"hl-purp\">恶魔先行动，轮到调香师时，她已经死了</span>。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 2 天<br>14:35",
+          "bullets": [
+            "<strong>牛仔亮牌，牧师遭误咬</strong>：<strong>4号南老师</strong>承认首日借穿了 3号的衣服。<strong>1号西西</strong>却死咬 3号小马哥：「明明自称筑梦师，怎么报的是牧师信息？」<strong>5号小翅膀</strong>又报出「空中飞人 / 帕克」，公聊里没说清查了谁。",
+            "<strong>假猫猫改口与互相提名</strong>：<strong>6号拌饭</strong>报数先打了「2」，再连发两个「5」，先说 5 是大狼、随后改口认 5 好。<strong>4号南老师</strong>相信 3号只是叫错了角色名，果断提名 <strong>6号拌饭</strong>；拌饭反手把 <strong>3号小马哥</strong> 提上来对决。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "finale",
+          "stage": "终局投票<br>14:46–14:49",
+          "bullets": [
+            "<strong>4 提 6 · 拌饭（4 票处决）</strong>：1号西西（死票）、3号小马哥、4号南老师、5号小翅膀 <strong>全员上票</strong>！",
+            "<strong>6 提 3 · 小马哥（2 票未追平）</strong>：仅 2号柯柯（死票）与 6号拌饭投票（拌饭激动举了两次手，只算一票）。3号未追平，<strong>6号拌饭被处决</strong>，<span class=\"hl-blue\">善良阵营获胜</span>！"
+          ],
+          "bodyHtml": ""
+        }
+      ],
+      "evidence": null,
+      "moments": [
+        "<strong>「我投我自己」</strong>（14:46 小马哥）：被反手提名后洒脱同意出自己，实际把关键一票投给了拌饭。",
+        "<strong>「信我，没错的」</strong>（14:46 拌饭）：末轮拉票豪言刚发出去，下一条就是游戏结束。",
+        "<strong>「我真是个搅屎棍」</strong>（14:51 西西）：全程追咬真牧师，获奖感言提前交了。",
+        "<strong>「精准点俩」</strong>（14:52 南老师）：两发提名弹无虚发，直接给这局起好了标题。",
+        "<strong>14:53 彩蛋 · 这把算战绩吗？</strong>：西西先连发「别算」「就更拉了」，南老师淡定提醒「你赢了」，西西秒变脸刷屏：「噢 对」「算上」「算上 算上」「加满」！"
+      ],
+      "mvpAward": {
+        "label": "🏆 本局复盘 MVP",
+        "who": "4号 南老师（牛仔）",
+        "reasonHtml": "第一天借穿牧师衣服藏住牛仔，一眼看穿 6 人局假游歌者破绽抢先点杀爪牙柯柯；第二天听完两套互相打架的口供，敢保真牧师小马哥并抢先提名真恶魔拌饭——两次提名，全中！",
+        "runnerHtml": ""
+      },
+      "worstAward": {
+        "label": "💀 本局最拉 · 最佳搅屎棍",
+        "who": "1号 西西 / 曦曦（调香师）",
+        "reasonHtml": "活着怕被醉，死了还在找香；听岔身份追着真牧师小马哥打了半天，最后却把宝贵的死票投给真恶魔拌饭——嘴上拌错人，手上没投错，赛后听见「你赢了」光速变脸喊「算上加满」！",
+        "runnerHtml": ""
       }
     }
   }
