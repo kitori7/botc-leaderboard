@@ -2060,7 +2060,7 @@ window.BOTC_DETAILS = {
           "seat": "9号",
           "player": "羊皮羊皮皮",
           "playerHtml": "羊皮<span class=\"player-id\">羊皮皮</span>",
-          "roleHtml": "原牧师→双头<br>→ 邪恶海德拉<span class=\"role-sub red\">本局复盘 MVP</span>",
+          "roleHtml": "原牧师→双头<br>→ 邪恶海德拉<span class=\"role-sub\">第3天接海德拉</span>",
           "notesHtml": "<strong>带飞全场真核！</strong>首夜遭拉黑后借牧师真皮连续编出 3/8非爪、1/6非爪、2/5非外来完美逻辑链；反踩 8号送摆摆分裂接棒海德拉，决赛 3 票惊险逃生锁胜！",
           "tagHtml": "<span class=\"tag tag-shift\">善→邪</span>"
         },
@@ -2078,7 +2078,7 @@ window.BOTC_DETAILS = {
           "seat": "11号",
           "player": "四字小魔仙冲...",
           "playerHtml": "四字<span class=\"player-id\">小魔仙冲...</span>",
-          "roleHtml": "帕克（爪牙）<span class=\"role-sub red\">穿皮：真心人</span>",
+          "roleHtml": "帕克（爪牙）<span class=\"role-sub red\">本局复盘 MVP · 穿皮真心人</span>",
           "notesHtml": "<strong>生涯巅峰局！</strong>边渲染边看综艺，单句私聊抿透两边底牌；第 2 夜帕克开刀造 PP＋西西双死；第 2 天盲点直接提名秒杀 1号真牛仔柯柯，第 3 夜替大小姐连坐谢幕！",
           "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
         },
@@ -2185,9 +2185,9 @@ window.BOTC_DETAILS = {
       ],
       "mvpAward": {
         "label": "🏆 本局复盘 MVP",
-        "who": "9号 羊皮（原牧师→双头→新海德拉）",
-        "reasonHtml": "首夜遭双头拉黑后临危扛起邪恶大梁，手握原牧师真皮连续三晚编出天衣无缝的查验链（3/8非爪、1/6非爪、2/5非外来）；第 2 天精准借贵族包反踩摆摆铺路分裂，第 3 天接棒邪恶海德拉解除双头共死魔咒，决赛主动提 10 号搅局并 3 票惊险逃生锁死胜局！",
-        "runnerHtml": "✨ 亮点提名：<strong>11号 四字（帕克）</strong>多线程渲染看综艺却一语抿透底牌，双刀抬走 PP＋西西＋盲点秒杀真牛仔，打出个人生涯代表作！<strong>8号 摆摆（海德拉）</strong>淡定扛推完成关键分裂。"
+        "who": "11号 四字 / 小魔仙（帕克）",
+        "reasonHtml": "生涯封神代表作！一边打渲染一边看综艺，仅靠与两边私聊一句话便看透双边神职底牌；第 2 夜帕克果断配合开出双刀，一夜蒸发 3号PP（筑梦师）与 12号西西（猫猫）两大核心信息位；第 2 天更是顶着假真心人盲点提名直接秒杀 1号柯柯（真牛仔），单枪匹马拆光好人全部武装，连羊皮赛后都直呼「小魔仙真牛逼，全身份全看透！」",
+        "runnerHtml": "✨ 亮点提名：<strong>9号 羊皮（原牧师→双头→新海德拉）</strong>遭拉黑后借牧师真皮编出三晚完美查验链，接棒海德拉解除共死并 3 票惊险锁胜；<strong>8号 摆摆（海德拉）</strong>淡定扛推完成关键分裂。"
       },
       "worstAward": {
         "label": "💀 本局最拉",
