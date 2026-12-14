@@ -85,14 +85,10 @@ window.BOTC_DETAILS = {
         ]
       }
     },
-    "2026-12-13": {
-      "pregame": null,
-      "summary": null
-    },
     "2026-12-14": {
       "pregame": null,
       "summary": {
-        "title": "复盘胜负手与战术推演",
+        "title": "12/14 第一局（微信打字局）复盘胜负手与战术推演",
         "cards": [
           {
             "title": "① 拌饭报了「5」，真的就露馅了吗？",
@@ -1713,122 +1709,9 @@ window.BOTC_DETAILS = {
         "runnerHtml": "陪跑提名：<strong>4号 PP（牧师）</strong>精准盘出奇美拉全形态却在决赛 50/50 铁头错投 9 号；<strong>3号 东哥（代号 X）</strong>首日拒穿衣服撞贵族包秒跪；<strong>7号 四月</strong>喜提跨日 0 胜 4 负。"
       }
     },
-    "2026-12-13-G1": {
-      "sub": "2026-12-13 晚 ｜ 10人局（7镇民·0外来·2爪牙·1恶魔）｜ 72分钟 ｜ 无饭耳录音 · 官方结算录入 ｜ 说书人：小羽",
-      "truthHtml": "📱 <strong>官方结算档案（无饭耳录音复盘）：</strong> 本局 10 人仲夏夜之梦 v1.1.1 共耗时 72 分钟，由 <strong>7号 南老师（帕克）</strong>、<strong>3号 PP（奇美拉）</strong>、<strong>4号 羔子（代号X）</strong> 领衔邪恶阵营；局内说书人陆续将 <strong>2号 冰子（筑梦师）</strong>、<strong>5号 小翅膀（游歌者）</strong>、<strong>6号 拌饭（送报童）</strong> 变更为邪恶阵营，终局六邪大胜！<strong>7号 南老师</strong>凭帕克带飞斩获本局 MVP，助力邪恶达成 6 连胜。",
-      "truthCls": "truth-callout",
-      "roster": [
-        {
-          "rowCls": "",
-          "seat": "1号",
-          "player": "柯柯KK EVI",
-          "playerHtml": "柯柯<span class=\"player-id\">KK EVI</span>",
-          "roleHtml": "女裁缝",
-          "notesHtml": "被处决（官方得分 14 · 慧眼一票 / 处决推手 / 稳如磐石）",
-          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
-        },
-        {
-          "rowCls": "row-shift",
-          "seat": "2号",
-          "player": "冰子冰",
-          "playerHtml": "冰子<span class=\"player-id\">冰</span>",
-          "roleHtml": "筑梦师<br>→ 转邪",
-          "notesHtml": "新人首秀！阵亡，局内由说书人变更为邪恶阵营随队获胜",
-          "tagHtml": "<span class=\"tag tag-shift\">善→邪</span>"
-        },
-        {
-          "rowCls": "row-evil",
-          "seat": "3号",
-          "player": "PP",
-          "playerHtml": "PP",
-          "roleHtml": "奇美拉（恶魔）",
-          "notesHtml": "存活至终局，率邪恶阵营获胜",
-          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
-        },
-        {
-          "rowCls": "row-evil",
-          "seat": "4号",
-          "player": "羔子伦敦糕",
-          "playerHtml": "羔子<span class=\"player-id\">伦敦糕</span>",
-          "roleHtml": "代号X（爪牙）",
-          "notesHtml": "被处决，随邪恶阵营获胜",
-          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
-        },
-        {
-          "rowCls": "row-shift",
-          "seat": "5号",
-          "player": "小翅膀ʚ ɞ",
-          "playerHtml": "小翅膀<span class=\"player-id\">ʚ ɞ</span>",
-          "roleHtml": "游歌者<br>→ 转邪",
-          "notesHtml": "阵亡，局内由说书人变更为邪恶阵营随队获胜",
-          "tagHtml": "<span class=\"tag tag-shift\">善→邪</span>"
-        },
-        {
-          "rowCls": "row-shift",
-          "seat": "6号",
-          "player": "拌饭真诚的野马",
-          "playerHtml": "拌饭<span class=\"player-id\">真诚的野马</span>",
-          "roleHtml": "送报童<br>→ 转邪",
-          "notesHtml": "存活至终局，局内由说书人变更为邪恶阵营随队获胜",
-          "tagHtml": "<span class=\"tag tag-shift\">善→邪</span>"
-        },
-        {
-          "rowCls": "row-evil",
-          "seat": "7号",
-          "player": "南老师wikin",
-          "playerHtml": "南老师<span class=\"player-id\">wikin</span>",
-          "roleHtml": "帕克（爪牙）<span class=\"role-sub red\">本局 MVP</span>",
-          "notesHtml": "存活至终局，帕克带队策反多员大将拿下胜利，获本局 MVP",
-          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
-        },
-        {
-          "rowCls": "",
-          "seat": "8号",
-          "player": "摆摆柏柏sama",
-          "playerHtml": "摆摆<span class=\"player-id\">柏柏sama</span>",
-          "roleHtml": "女武神",
-          "notesHtml": "阵亡，善良阵营告负",
-          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
-        },
-        {
-          "rowCls": "",
-          "seat": "9号",
-          "player": "勤涵",
-          "playerHtml": "勤涵",
-          "roleHtml": "调香师",
-          "notesHtml": "新人首秀！存活至终局，善良阵营告负",
-          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
-        },
-        {
-          "rowCls": "",
-          "seat": "10号",
-          "player": "东哥阿东",
-          "playerHtml": "东哥<span class=\"player-id\">阿东</span>",
-          "roleHtml": "祈愿妖精",
-          "notesHtml": "存活至终局，善良阵营告负",
-          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
-        }
-      ],
-      "timeline": [],
-      "evidence": {
-        "img": "./assets/dec13_g1_result.jpg",
-        "kicker": "📱 官方结算原图 · 无饭耳录音",
-        "title": "10 人仲夏夜之梦 v1.1.1（72 分钟 · 邪恶阵营获胜）",
-        "descHtml": "官方战绩圆桌结算原图：7号南老师（帕克）斩获本局 MVP，2号冰子、5号小翅膀、6号拌饭局内由说书人变更为邪恶阵营随队获胜。",
-        "quoteHtml": "系统记录：说书人变更 ②号（筑梦师）、⑤号（游歌者）、⑥号（送报童）为邪恶阵营 → 游戏结束：邪恶阵营获胜"
-      },
-      "moments": [],
-      "mvpAward": {
-        "label": "🏆 本局 MVP",
-        "who": "7号 南老师（帕克）",
-        "reasonHtml": "本局无饭耳复盘录音，按官方战绩结算确认由 7号南老师（帕克）斩获 MVP：存活至终局、配合队友将多名好人转邪收割，助邪恶阵营达成 6 连胜！",
-        "runnerHtml": ""
-      },
-      "worstAward": null
-    },
     "2026-12-14-G1": {
       "sub": "14:15 – 14:49 ｜ 6人微信打字局（4镇民·0外来·1爪牙·1恶魔）｜ 两夜两天 · 34分钟 ｜ 说书人：小羽",
-      "truthHtml": "🤠 <strong>上帝视角核心真相：六个人，三套假身份，牛仔精准点俩！</strong> 邪恶为 <strong>6号 拌饭（涡流）＋ 2号 柯柯（代号 X）</strong>，全局没有人换身份。场上共出现三套伪装：<strong>2号跳游歌者、4号借穿牧师衣服、6号跳猫猫探险队</strong>。在涡流导致首夜两条好人信息全错的干扰下，<strong>4号 南老师（牛仔）</strong>首日黄昏抢先一步点死爪牙，次日听完打架口供果断力保真牧师 3号小马哥并抢先提名 6号拌饭，4 票送走恶魔，两发提名全中，终结邪恶 6 连胜！",
+      "truthHtml": "🤠 <strong>上帝视角核心真相：六个人，三套假身份，牛仔精准点俩！</strong> 邪恶为 <strong>6号 拌饭（涡流）＋ 2号 柯柯（代号 X）</strong>，全局没有人换身份。场上共出现三套伪装：<strong>2号跳游歌者、4号借穿牧师衣服、6号跳猫猫探险队</strong>。在涡流导致首夜两条好人信息全错的干扰下，<strong>4号 南老师（牛仔）</strong>首日黄昏抢先一步点死爪牙，次日听完打架口供果断力保真牧师 3号小马哥并抢先提名 6号拌饭，4 票送走恶魔，两发提名全中，终结邪恶 5 连胜！",
       "truthCls": "truth-callout gold",
       "roster": [
         {
@@ -1961,6 +1844,119 @@ window.BOTC_DETAILS = {
         "reasonHtml": "活着怕被醉，死了还在找香；听岔身份追着真牧师小马哥打了半天，最后却把宝贵的死票投给真恶魔拌饭——嘴上拌错人，手上没投错，赛后听见「你赢了」光速变脸喊「算上加满」！",
         "runnerHtml": ""
       }
+    },
+    "2026-12-14-G2": {
+      "sub": "2026-12-14 晚 ｜ 10人局（7镇民·0外来·2爪牙·1恶魔）｜ 72分钟 ｜ 无饭耳录音 · 官方结算录入 ｜ 说书人：小羽",
+      "truthHtml": "📱 <strong>官方结算档案（无饭耳录音复盘）：</strong> 本局 10 人仲夏夜之梦 v1.1.1 共耗时 72 分钟，由 <strong>7号 南老师（帕克）</strong>、<strong>3号 PP（奇美拉）</strong>、<strong>4号 羔子（代号X）</strong> 组成三邪阵营，其余七名玩家均为善良阵营。三邪配合力克全场获胜，<strong>7号 南老师</strong>凭帕克带飞斩获本局 MVP！",
+      "truthCls": "truth-callout",
+      "roster": [
+        {
+          "rowCls": "",
+          "seat": "1号",
+          "player": "柯柯KK EVI",
+          "playerHtml": "柯柯<span class=\"player-id\">KK EVI</span>",
+          "roleHtml": "女裁缝",
+          "notesHtml": "被处决（官方得分 14 · 慧眼一票 / 处决推手 / 稳如磐石），善良阵营告负",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "2号",
+          "player": "冰子冰",
+          "playerHtml": "冰子<span class=\"player-id\">冰</span>",
+          "roleHtml": "筑梦师",
+          "notesHtml": "新人首秀！局内阵亡，善良阵营告负",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "3号",
+          "player": "PP",
+          "playerHtml": "PP",
+          "roleHtml": "奇美拉（恶魔）",
+          "notesHtml": "存活至终局，率三邪阵营拿下胜利",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "4号",
+          "player": "羔子伦敦糕",
+          "playerHtml": "羔子<span class=\"player-id\">伦敦糕</span>",
+          "roleHtml": "代号X（爪牙）",
+          "notesHtml": "被处决，随三邪阵营获胜",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "5号",
+          "player": "小翅膀ʚ ɞ",
+          "playerHtml": "小翅膀<span class=\"player-id\">ʚ ɞ</span>",
+          "roleHtml": "游歌者",
+          "notesHtml": "局内阵亡，善良阵营告负",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "6号",
+          "player": "拌饭真诚的野马",
+          "playerHtml": "拌饭<span class=\"player-id\">真诚的野马</span>",
+          "roleHtml": "送报童",
+          "notesHtml": "存活至终局，善良阵营告负",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "7号",
+          "player": "南老师wikin",
+          "playerHtml": "南老师<span class=\"player-id\">wikin</span>",
+          "roleHtml": "帕克（爪牙）<span class=\"role-sub red\">本局 MVP</span>",
+          "notesHtml": "存活至终局，帕克带队三邪拿下胜利，斩获本局 MVP",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "8号",
+          "player": "摆摆柏柏sama",
+          "playerHtml": "摆摆<span class=\"player-id\">柏柏sama</span>",
+          "roleHtml": "女武神",
+          "notesHtml": "局内阵亡，善良阵营告负",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "9号",
+          "player": "勤涵",
+          "playerHtml": "勤涵",
+          "roleHtml": "调香师",
+          "notesHtml": "新人首秀！存活至终局，善良阵营告负",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "10号",
+          "player": "东哥阿东",
+          "playerHtml": "东哥<span class=\"player-id\">阿东</span>",
+          "roleHtml": "祈愿妖精",
+          "notesHtml": "存活至终局，善良阵营告负",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        }
+      ],
+      "timeline": [],
+      "evidence": {
+        "img": "./assets/dec14_g2_result.jpg",
+        "kicker": "📱 官方结算原图 · 无饭耳录音",
+        "title": "10 人仲夏夜之梦 v1.1.1（72 分钟 · 邪恶阵营获胜）",
+        "descHtml": "官方战绩圆桌结算原图：3号 PP（奇美拉）、4号 羔子（代号X）、7号 南老师（帕克）三邪获胜，其余七人为善良阵营告负；7号南老师凭帕克斩获本局 MVP。",
+        "quoteHtml": "注：本局无饭耳录音复盘，按实际三邪七善胜负口径收录（底部系统变阵营日志为结算界面操作，不计转邪）。"
+      },
+      "moments": [],
+      "mvpAward": {
+        "label": "🏆 本局 MVP",
+        "who": "7号 南老师（帕克）",
+        "reasonHtml": "本局无饭耳复盘录音，按战绩确认由 7号南老师（帕克）斩获 MVP：存活至终局、携手 3号 PP（奇美拉）与 4号羔子（代号X）三邪力克七好取胜！",
+        "runnerHtml": ""
+      },
+      "worstAward": null
     }
   }
 };
