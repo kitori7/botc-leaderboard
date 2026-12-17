@@ -120,6 +120,34 @@ window.BOTC_DETAILS = {
           }
         ]
       }
+    },
+    "2026-12-17": {
+      "pregame": {
+        "title": "🎬 今晚爆笑场外花絮 & 方言整活全记录",
+        "items": [
+          "<strong>「重开！四月一定要赢！」</strong>：第二局原已发牌开局，众人一看四月在观众席立刻喊停重开拉四月进场，结果这一把真成了四月终结 0 胜 5 负的圆梦局！",
+          "<strong>方言「讷神」失控现场</strong>：小羽把传奇说书人「讷神」魔改成「全场不能说普通话，戴帽得两票」——10号南老师自告奋勇接帽，全程狂飙高能粤语白话，9号羊皮（梅州人）沦为专属翻译官；更有 6号勤涵秀四川话、众人乱飙韩语/泰语「萨瓦迪卡」，笑到全桌崩溃。",
+          "<strong>黑夜刷嘉年华 &amp; 佛前求几千年</strong>：第二局漫长第 2 夜，有人深情高歌《求佛》与《香水有毒》给拌饭消气，众人还起哄点开 10号南老师头像「三二一送嘉年华」，竟然真有人掏出背包里的嘉年华砸了出去！",
+          "<strong>小羽又忘减外来 · 紧急补挂哨兵</strong>：第二局奇美拉板子忘了减外来，小羽急中生智半路掏出传奇角色「哨兵」，被南老师一眼看穿：「扑街仔又炸车，发现炸车才把哨兵补上去的！」"
+        ]
+      },
+      "summary": {
+        "title": "⚔️ 12月17日双局复盘三大名场面总结",
+        "cards": [
+          {
+            "title": "① 团结双生＋拌饭手滑自投",
+            "bodyHtml": "第一局 3号小翅膀从三角洲急召归来，悍跳假猫猫连拖两平安日，终局靠拌饭手滑投自己一票 3:2 绝杀，终结拌饭零最拉金身。"
+          },
+          {
+            "title": "② 羊皮 4/4 邪恶金身告破",
+            "bodyHtml": "第二局邪恶方已洗黑 7号柯柯布局养猪，却被 11号四字祈愿精神病一刀斩杀 9号大恶魔羊皮，帕克 5 连胜神话与羊皮邪恶不败同秒终结。"
+          },
+          {
+            "title": "③ 全村狂欢！四月终迎首胜",
+            "bodyHtml": "开局前众人高喊「重开，四月一定要赢！」，最终真由小魔仙一刀定乾坤带飞 12号四月，正式告别 0 胜 5 负历史魔咒！"
+          }
+        ]
+      }
     }
   },
   "details": {
@@ -2194,6 +2222,290 @@ window.BOTC_DETAILS = {
         "who": "1号 柯柯（牛仔）",
         "reasonHtml": "第 2 天尚未开枪便遭 11号四字（帕克）抢先盲点提名直接送走；更致命的是决赛残局在 10号GG 已被大小姐被动坐实金身的情况下，仍执着带节奏狂喊「打飞 10 号、10 号可能是双头」，直接把好人视角带偏、帮真恶魔 9号羊皮成功脱身，遭全桌灵魂吐槽「柯柯经典帮坏人打」！",
         "runnerHtml": "陪跑提名：<strong>7号 四月（堂吉诃德→善良海德拉）</strong>边渲染边看综艺打视频，两度报眼中钉救活坏人、变善良海德拉重刀死人 8 号，决赛错提 5 号将 0 胜战绩刷至 0 胜 5 负；<strong>12号 西西（猫猫）</strong>首日藏技能却给假真心人漏底惨遭斩首。"
+      }
+    },
+    "2026-12-17-G1": {
+      "sub": "20:47 – 21:27 ｜ 6人局（3镇民·1外来·1爪牙·1恶魔）｜ 40分钟 ｜ 说书人：小羽",
+      "truthHtml": "🦊 <strong>上帝视角核心真相：一发天毒＋双平安日＋决选手滑！</strong> 邪恶双狼为 <strong>3号 小翅膀（奇美拉）＋ 2号 淡泊（代号X）</strong>。新人 2号淡泊虽赛后自称没搞懂代号X怎么用，却在首夜一发天毒精准毒歪 <strong>1号 PP（女裁缝）</strong> 给出「2、3 不共边」假信息！3号小翅膀刚从《三角洲行动》被小羽打电话喊回来，直接悍跳假猫猫探险队硬刚 <strong>4号 拌饭（空中飞人）</strong>，连续拖出两个平安日进入「团结双生」决选，拌饭竟手滑投了自己一票，3:2 痛失好局！",
+      "truthCls": "truth-callout",
+      "roster": [
+        {
+          "rowCls": "",
+          "seat": "1号",
+          "player": "PPPP",
+          "playerHtml": "PP<span class=\"player-id\">PP</span>",
+          "roleHtml": "女裁缝",
+          "notesHtml": "首夜即遭 2号天毒，验 2、3 得出假信息「不共边」；第 2 天看穿 5号可能白板发起提名未过，第 3 夜惨遭恶魔斩首",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "2号",
+          "player": "淡泊淡泊的... · 新人",
+          "playerHtml": "淡泊<span class=\"player-id\">淡泊的... · 新人</span>",
+          "roleHtml": "代号X（爪牙）<span class=\"role-sub red\">首夜神天毒</span>",
+          "notesHtml": "新人首秀即立奇功！首夜一发毒精准废掉 1号 PP 女裁缝信息，白天还假跳祈愿精神病宣称要砍 4号拌饭，助恶魔稳进决选",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "3号",
+          "player": "小翅膀ʚ ɞ",
+          "playerHtml": "小翅膀<span class=\"player-id\">ʚ ɞ</span>",
+          "roleHtml": "奇美拉（恶魔）<span class=\"role-sub red\">本局复盘 MVP</span>",
+          "notesHtml": "<strong>打三角洲归来直接封神！</strong>被小羽电话催回场，临危悍跳假猫猫反咬 4号不共边，连续拖出两个平安日，终局 3:2 力克拌饭绝杀（官方得分 65）！",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "4号",
+          "player": "拌饭真诚的野马",
+          "playerHtml": "拌饭<span class=\"player-id\">真诚的野马</span>",
+          "roleHtml": "空中飞人",
+          "notesHtml": "第 3 天一针见血拆穿 3号假猫猫（「真猫猫怎么能活这么久？」），却在终局「团结双生」决选关键时刻<strong>手滑投了自己一票</strong>，2:3 含恨落败",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "5号",
+          "player": "刀马Daoma",
+          "playerHtml": "刀马<span class=\"player-id\">Daoma</span>",
+          "roleHtml": "调香师",
+          "notesHtml": "夜里给「帕克」发香无人响应，准确排除帕克锁定场上为代号X，可惜受限于信息链混乱未能带队推掉 3号",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "6号",
+          "player": "勤涵勤涵",
+          "playerHtml": "勤涵<span class=\"player-id\">勤涵</span>",
+          "roleHtml": "心上人（外来者）",
+          "notesHtml": "首日提名 3号小翅膀精准嗅到破绽惜未上台；第 2 夜惨遭恶魔斩首，死后触发心上人被动致好人醉酒",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        }
+      ],
+      "timeline": [
+        {
+          "kind": "day",
+          "stage": "第 1 天<br>平安日",
+          "bullets": [
+            "<strong>首夜天毒埋雷</strong>：2号淡泊（代号X）首夜精准毒死 1号PP（女裁缝），令 PP 查出「2、3 不共边」的错觉；6号勤涵直觉提名 3号小翅膀未获足够票数，首日<strong>平安日</strong>无人出局。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 2 夜/天<br>真假猫猫交锋",
+          "bullets": [
+            "<strong>6 号心上人夜死，3 号差点口误聊爆</strong>：第 2 夜 6号勤涵（心上人）倒牌，3号小翅膀脱口说「我验 4 跟我不共边」被 4号拌饭抓包「怎么今天不探险」；5号刀马跳调香师报给「帕克」发香无人接，准确锁出代号X。",
+            "<strong>互提未果再出平安日</strong>：3号提 4号、4号反提 3号、1号PP 提 5号均未上处决台，连续两天<strong>平安日</strong>，小羽无奈催促「你们积极提名处决好不好！」。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "finale",
+          "stage": "第 3 夜/天<br>团结双生绝杀",
+          "bullets": [
+            "<strong>1 号倒牌，触发「团结双生」</strong>：第 3 夜 1号PP 阵亡，小羽吟诗「知否知否，应是绿肥红瘦」宣告进入终极决选——<strong>3号小翅膀 vs 4号拌饭</strong>，票多者阵营获胜！",
+            "<strong>拌饭手滑投自己，3:2 邪恶胜</strong>：4号拌饭跳空中飞人犀利拆穿 3号假猫猫不吃刀漏洞，却在投票时手滑点投自己（「我以为是投 3 了！」）；最终小羽宣布 <strong>3:2，3号小翅膀胜出</strong>，<span class=\"hl-red\">邪恶阵营获胜</span>！"
+          ],
+          "bodyHtml": ""
+        }
+      ],
+      "evidence": {
+        "img": "./assets/dec17_g1_result.jpg",
+        "kicker": "📱 官方结算原图 · 21:27",
+        "title": "6 人仲夏夜之梦 v1.1.1（40 分钟 · 邪恶阵营获胜）",
+        "descHtml": "3号小翅膀（奇美拉）与 2号淡泊（代号X）双狼力克 1号PP、4号拌饭、5号刀马、6号勤涵四好人；赛后小羽坦白本想发大巫妖不小心点成了奇美拉。",
+        "quoteHtml": "3号 小翅膀赛后坦白：「我真在打三角洲，说书人给我打电话我才看到都第一天了，吓死我了！」"
+      },
+      "moments": [],
+      "mvpAward": {
+        "label": "🏆 本局复盘 MVP",
+        "who": "3号 小翅膀（奇美拉）",
+        "reasonHtml": "刚从《三角洲行动》被电话叫回场的极限逆袭！面对 1号女裁缝与 4号拌饭的步步紧逼，悍跳假猫猫硬扛到底并连拖两个平安日，终局「团结双生」3:2 力压拌饭拿下绝杀，无愧全场 65 分统治级表现！",
+        "runnerHtml": "✨ 亮点提名：<strong>2号 淡泊（代号X）</strong>新人首秀一发天毒精准废掉 PP 女裁缝，堪称邪恶最大隐形功臣。"
+      },
+      "worstAward": {
+        "label": "💀 本局最拉",
+        "who": "4号 拌饭（空中飞人）",
+        "reasonHtml": "虽然逻辑在线、第 3 天一眼拆穿 3号假猫猫不吃刀破绽，却连续两轮未能带票推掉恶魔，更在终局生死决选里离谱<strong>手滑投了自己一票</strong>（「我以为是投 3 了！」），亲手把胜利拱手相让，终结赛季零最拉金身！",
+        "runnerHtml": "陪跑提名：<strong>1号 PP（女裁缝）</strong>首夜即遭下毒，被假「2、3 不共边」牵着鼻子走完全场。"
+      }
+    },
+    "2026-12-17-G2": {
+      "sub": "21:36 – 22:32 ｜ 12人局（7镇民·2外来·2爪牙·1恶魔＋讷神/哨兵）｜ 55分钟 ｜ 说书人：小羽",
+      "truthHtml": "🗡️ <strong>上帝视角史诗真相：坏人布局天衣无缝，不料小魔仙猜拳赢刀一发秒杀大恶魔！</strong> 邪恶阵营为 <strong>9号 羊皮（奇美拉）＋ 10号 南老师（帕克）＋ 6号 勤涵（爪牙）</strong>。南老师戴帽当「讷神」狂飙粤语白话、羊皮充当专属翻译官，两人穿「真心人＋报童」高调互绑，第 2 夜更由帕克精准把 <strong>7号 柯柯</strong> 转邪准备养 PP 猪，连小羽都私聊感叹「这把坏人稳赢了」！结果第 2 天 <strong>11号 四字（祈愿妖精→善良精神病）</strong> 跟小羽猜拳赢刀，凭女人的直觉大喊「我要砍九号！」一刀直接秒杀真恶魔羊皮——<strong>羊皮邪恶 4/4 不败金身当场告破，四月 0 胜 5 负历史魔咒同秒终结喜提首胜！</strong>",
+      "truthCls": "truth-callout gold",
+      "roster": [
+        {
+          "rowCls": "",
+          "seat": "1号",
+          "player": "PPPP",
+          "playerHtml": "PP<span class=\"player-id\">PP</span>",
+          "roleHtml": "筑梦师",
+          "notesHtml": "首夜验 7号柯柯互认金水，次夜验 4号拌饭得假信息「心上人/X」；一眼看穿小羽忘减外来补挂哨兵＋奇美拉第 2 夜切蜗牛，险些掉进南老师养猪陷阱",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "2号",
+          "player": "淡泊淡泊的...",
+          "playerHtml": "淡泊<span class=\"player-id\">淡泊的...</span>",
+          "roleHtml": "好人",
+          "notesHtml": "被 4号拌饭首夜牧师验为「2、3 非爪牙」，低调站边好人随队躺赢",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "3号",
+          "player": "小翅膀ʚ ɞ",
+          "playerHtml": "小翅膀<span class=\"player-id\">ʚ ɞ</span>",
+          "roleHtml": "猫猫探险队",
+          "notesHtml": "首日 1号PP 探险后拿到「1、12 不共边」（实因奇美拉切蜗牛给假信息），敏锐怀疑代号X 双毒造假蜗牛局",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "4号",
+          "player": "拌饭真诚的野马",
+          "playerHtml": "拌饭<span class=\"player-id\">真诚的野马</span>",
+          "roleHtml": "牧师",
+          "notesHtml": "首夜验「2、3 非爪牙」，被 8号游歌点中醉酒后心态炸裂高喊「出我以此明志」；第 2 夜醉酒验「5、6 非镇民」，眼看次日将扛推被小魔仙一刀救下",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "5号",
+          "player": "刀马Daoma",
+          "playerHtml": "刀马<span class=\"player-id\">Daoma</span>",
+          "roleHtml": "好人（夜技能位）",
+          "notesHtml": "第 1 天遭 8号游歌点中醉酒，发现自己夜间技能产生偏差后在第 2 天果断帮 8号自证真游歌者，逻辑扎实",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "6号",
+          "player": "勤涵勤涵",
+          "playerHtml": "勤涵<span class=\"player-id\">勤涵</span>",
+          "roleHtml": "爪牙",
+          "notesHtml": "首日私聊不小心撞进 9、10 狼聊后自觉秒退避嫌，全程低调潜伏，惜大哥 9号惨遭天降一刀遗憾落败",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "row-shift",
+          "seat": "7号",
+          "player": "柯柯KK EVI",
+          "playerHtml": "柯柯<span class=\"player-id\">KK EVI</span>",
+          "roleHtml": "原好人<br>→ 被帕克转邪<span class=\"role-sub red\">第2夜变双头</span>",
+          "notesHtml": "首夜获 1号PP 金水护体，第 2 夜惨遭 10号南老师（帕克）洗成邪恶双头，刚准备启动「顺出 9/10 养 PP 猪」史诗剧本就被一刀终结",
+          "tagHtml": "<span class=\"tag tag-shift\">善→邪</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "8号",
+          "player": "8号新人游歌者 · 仅此1局",
+          "playerHtml": "8号新人<span class=\"player-id\">游歌者 · 仅此1局</span>",
+          "roleHtml": "游歌者",
+          "notesHtml": "首日盲点 4号拌饭、5号刀马、9号羊皮（直接醉倒两名好人）；第 2 夜即惨遭恶魔斩首，死后还不忘问「我死了还能发言吗？」",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "9号",
+          "player": "羊皮羊皮皮",
+          "playerHtml": "羊皮<span class=\"player-id\">羊皮皮</span>",
+          "roleHtml": "奇美拉（恶魔）<span class=\"role-sub red\">穿皮：报童/真心</span>",
+          "notesHtml": "全程充当南老师专属粤语翻译官，第 2 夜切蜗牛刀死 8号；因太安静躲在南老师身后等躺赢，被 11号四字凭直觉一刀秒杀，<strong>邪恶 4/4 金身告破</strong>！",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "10号",
+          "player": "南老师wikin",
+          "playerHtml": "南老师<span class=\"player-id\">wikin</span>",
+          "roleHtml": "帕克（爪牙）<span class=\"role-sub red\">方言讷神 · 穿皮报童</span>",
+          "notesHtml": "戴帽狂飙粤语粗口白话笑翻全场！联手羊皮编「绝命毒师/猩红女巫」假新闻并把 7号柯柯洗邪，完美布局却遭神经刀一刀掀桌，痛失帕克不败纪录",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "11号",
+          "player": "四字小魔仙冲...",
+          "playerHtml": "四字<span class=\"player-id\">小魔仙冲...</span>",
+          "roleHtml": "祈愿妖精<br>→ 善良精神病<span class=\"role-sub red\">本局复盘 MVP</span>",
+          "notesHtml": "<strong>两连 MVP 封神夜！</strong>跟小羽石头剪刀布三把赢刀，识破 9、10 互绑信息位不高却硬装的破绽，第 2 天大喊「我要砍九号！」一刀斩首大恶魔，亲手带四月首胜！",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "12号",
+          "player": "四月四月是你...",
+          "playerHtml": "四月<span class=\"player-id\">四月是你...</span>",
+          "roleHtml": "外来者<span class=\"role-sub\">🎉 赛季首胜达成</span>",
+          "notesHtml": "被奇美拉蜗牛污染导致 3号猫猫报「1、12 不共边」险些背锅，关键时刻靠好姐妹小魔仙天降神刀一发入魂，<strong>终于终结 0 胜 5 负历史魔咒喜提首胜</strong>！",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        }
+      ],
+      "timeline": [
+        {
+          "kind": "night",
+          "stage": "开局整活<br>21:36–21:44",
+          "bullets": [
+            "<strong>方言讷神诞生</strong>：小羽规定戴帽者不能说普通话但拥两票，四月狂喊「我不要，我要堂堂正正赢！」；<strong>10号南老师</strong>霸气接帽，开启全程高能粤语粗口白话模式（「你听唔听得嗨明啊唔关我事」），<strong>9号羊皮</strong>（梅州人）被迫上线充当专属同声传译。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 1 天<br>21:44–22:06",
+          "bullets": [
+            "<strong>9、10 狼人双簧「穿同一条裤」</strong>：9号羊皮与 10号南老师进房定计，得知场上无人拿真心人、报童后，一人穿真心人一人穿报童，联手编出假新闻<strong>「村子里怎么有他妈的绝命毒师」</strong>（还被调侃成「挺萌的绝命毒师」），公聊大喊「9、10 穿同一条裤」！",
+            "<strong>8 号游歌盲点醉倒两好人</strong>：8号新人跳游歌者自信宣言「四五九裸点三狼」，结果精准醉倒了真牧师 4号拌饭与好人 5号刀马；4号拌饭心态炸裂高喊「出我以此明志」，10号南老师反手借「9、10 确非蜗牛」将其保下，首日<strong>平安日</strong>无人处决。",
+            "<strong>小羽半路掏出「哨兵」</strong>：21:59 小羽发现奇美拉忘减外来，紧急亮出「哨兵」补救，10号南老师当场粤语痛骂「扑街仔又炸车！」。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "night",
+          "stage": "第 2 夜<br>22:06–22:14",
+          "bullets": [
+            "<strong>邪恶终极养猪布局成型</strong>：<strong>9号羊皮（奇美拉）</strong>切换<span class=\"hl-purp\">蜗牛</span>令全桌信息全错，同时刀掉早跳的 <strong>8号游歌者</strong>（让 4、5 持续醉酒）；<strong>10号南老师（帕克）</strong>则精准把与 1号PP 互认金水的 <strong>7号柯柯</strong> 洗成邪恶双头，准备下轮顺出 9/10 把 7号打成终极金水恶魔养死 PP！",
+            "<strong>小魔仙暗度陈仓赢来神刀</strong>：<strong>11号四字（祈愿妖精）</strong>许愿变身「善良的精神病患者」，与说书人小羽石头剪刀布三局苦战，成功赢得一把白天随时可挥的绝命大刀！"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "finale",
+          "stage": "第 2 天终局<br>22:14–22:32",
+          "bullets": [
+            "<strong>蜗牛信息乱战，PP 识破哨兵真相</strong>：9、10 继续编造假新闻「复联五猩红女巫来村当反派」；3号小翅膀报「1、12 不共边」、1号PP 报验 4号拌饭得「心上人/X」——PP 与南老师激烈推理出「小羽忘减外来补哨兵＋奇美拉切蜗牛」，全场准备顺推 4号拌饭！",
+            "<strong>天降神刀！一发入魂斩碎双纪录</strong>：就在小羽私聊暗赞「坏人稳赢了」的刹那，<strong>11号四字（小魔仙）</strong>突然霸气开麦：<span class=\"hl-gold\">「妈，急死了，急死了，我是精神病，我要砍九号！」</span>小羽反复确认怕她点错，随即宣告：<span class=\"hl-blue\">「九号死亡，游戏结束——善良阵营获胜！」</span>",
+            "<strong>全桌沸腾，两大纪录同秒改写</strong>：<strong>9号羊皮</strong>「邪恶 4/4 不败金身」当场碎裂；<strong>12号四月</strong>终于打破 0 胜 5 负魔咒，拿下赛季首胜！"
+          ],
+          "bodyHtml": ""
+        }
+      ],
+      "evidence": null,
+      "moments": [
+        "<strong>小魔仙封神砍人实录</strong>：「急死了我是精神病我要砍九号！」赛后揭秘：「第一轮觉得 PP 太吵差点砍他，看羊皮一直在那安静等南老师带赢，就一刀把他砍了！」",
+        "<strong>羊皮破防耍赖名言</strong>：「把我邪恶百分百胜率干没了！神经刀不算不算！数据库掌握在我的手里，我还忘录音了！」众人起哄：「已经上处决台了赖不掉！」",
+        "<strong>四月首胜全村狂喜</strong>：PP 惊呼：「四月赢的第一把居然赢得如此牛逼！」小魔仙傲娇收功：「我昨天就说了，我来带你赢！谢谢大家夸奖！」",
+        "<strong>南老师粤语粗口播报</strong>：戴帽当方言讷神放飞自我：「边度有粗口啫，你妈，我从来都唔会收！」全桌听傻：「这还是血染吗？听不懂先票出去！」",
+        "<strong>帕克不败神话首败</strong>：南老师痛心疾首：「我们都布局好把 KK 变坏养 PP 猪了，帕克第一把输居然输给女人直觉神经刀！」",
+        "<strong>小羽反复确认笑疯全场</strong>：小羽赛后坦白：「我以为小魔仙又在整活，还特意重新问了一遍怕她激动选错人，一看 9号羊皮直接倒牌！」"
+      ],
+      "mvpAward": {
+        "label": "🏆 本局复盘 MVP",
+        "who": "11号 四字 / 小魔仙（祈愿妖精→精神病）",
+        "reasonHtml": "<strong>豪取跨日两连 MVP！</strong>在邪恶方（奇美拉＋帕克洗黑柯柯）已将局势彻底锁死、连说书人都宣告坏人稳赢的绝境下，石头剪刀布赢来神之一刀，凭借毒辣直觉看穿 9、10 互绑装腔作势，一刀直取大恶魔羊皮首级，以一己之力改写两大赛季纪录！",
+        "runnerHtml": "✨ 亮点提名：<strong>10号 南老师（帕克）</strong>全程方言讷神飙粤语戏耍全场、次夜精准洗黑柯柯差点造出史诗养猪局；<strong>1号 PP（筑梦师）</strong>精准推演哨兵炸车与奇美拉切蜗牛。"
+      },
+      "worstAward": {
+        "label": "💀 本局最拉",
+        "who": "9号 羊皮（奇美拉）",
+        "reasonHtml": "手握南老师铺好的完美必胜剧本，却因全程过于安静躲在 10号身后「等着南老师带赢」、加上双人高调穿真心人/报童互绑引起 11号小魔仙强烈警觉，第 2 天惨遭天降神刀一发暴毙，亲手葬送邪恶 4/4 不败金身！",
+        "runnerHtml": "陪跑提名：<strong>8号 新人（游歌者）</strong>首日自信盲点「4、5、9 裸点三狼」反而精准醉倒真牧师拌饭与好人刀马，次夜即吃刀倒牌。"
       }
     }
   }
