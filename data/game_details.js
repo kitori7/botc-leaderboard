@@ -203,6 +203,32 @@ window.BOTC_DETAILS = {
           }
         ]
       }
+    },
+    "2026-12-29": {
+      "pregame": {
+        "title": "🎬 12月29日新板「王不见王」＆说书人换班花絮",
+        "items": [
+          "<strong>南老师接棒「新锐说书人」</strong>：连续带本 17 局的小羽因为加班被舅舅逮住晚到几分钟，南老师果断接过说书人衣钵导入全新剧本<strong>《王不见王》</strong>（房间 2592），让小羽终于体验了一把下场当玩家的滋味！",
+          "<strong>泰坦规则赛前科普</strong>：开局前小羽还在群里追问「泰坦配置算爪牙，被查验算外来还是爪牙」，南老师专门科普「泰坦和大狼互不认识」——结果开局新人<strong>橙子（原ID「冷静的猕猴桃」，现改名「一个大橙子」）</strong>就抽中 10号泰坦直接首秀夺冠！"
+        ]
+      },
+      "summary": {
+        "title": "⚔️ 12月29日「王不见王」三大看点",
+        "cards": [
+          {
+            "title": "① 冰子克隆封神，三邪零损速通",
+            "bodyHtml": "5号冰子（克隆）配合 1号拌饭（神杖之父）与 10号新人橙子（泰坦）打出完美联动，三名邪恶全程无人出局，60 分钟干脆利落收下胜利，冰子荣膺官方＆复盘双料 MVP！"
+          },
+          {
+            "title": "② 小羽下场玩家首秀喜提最拉",
+            "bodyHtml": "带了 17 局本的传奇说书人小羽首次下场拿 6号呆瓜，第 2 天主动提名并送走 8号好人灵探西西，第 3 夜和 2号PP 双双倒牌，玩家处子秀直接拿下本局最拉！"
+          },
+          {
+            "title": "③ 四月女爵高亮表现＆橙子首秀开门红",
+            "bodyHtml": "好人阵营虽 60 分钟惜败，3号四月（女爵）依旧稳定输出拿下亮点提名；新人 10号橙子首秀泰坦即迎 100% 胜率开门红！"
+          }
+        ]
+      }
     }
   },
   "details": {
@@ -2952,6 +2978,172 @@ window.BOTC_DETAILS = {
         "who": "2号 羊皮（游歌者）",
         "reasonHtml": "游歌者连夜点外来者 12号羔子，复盘惨遭说书人小羽灵魂拷问「你一直选外来想干嘛」；第 4 天被四字一句「我让你探险你没去」脏穿，加上一路死信东哥与拌饭，最终惨遭 7 票含冤出局（「我自己都把自己盘出去了」），现场被全桌公投最拉，回程车上疯狂上诉「我不认！」",
         "runnerHtml": "陪跑提名：<strong>12号 羔子（心上人）</strong>首日假跳真心人撞车邪恶拌饭帮红队做高身份；<strong>1号 小翅膀（牧师）</strong>首日裸跳强神第 2 夜惨遭斩首；萌新 <strong>7号 Mia（调香师）</strong>发香大恶魔还透底南老师，赛后主动认领「这把败在我」（新手保护期免上榜）。"
+      }
+    },
+    "2026-12-29-G1": {
+      "sub": "22:12 – 23:12 ｜ 12人局（7镇民·2外来·2爪牙·1恶魔）｜ 60分钟 ｜ 房间 2592 ｜ 说书人：南老师",
+      "truthHtml": "👑 <strong>新板《王不见王》60 分钟三邪零阵亡速通！</strong>本局由 <strong>南老师</strong>首次接棒担任说书人，邪恶阵营由 <strong>1号 拌饭（神杖之父）＋ 5号 冰子（克隆）＋ 10号 橙子（泰坦）</strong>组成。好人方第 1 天处决 <strong>9号 摆摆（真心人）</strong>，第 2 夜 <strong>4号 柯柯（调香师）</strong>倒牌；第 2 天首次下场当玩家的 <strong>6号 小羽（呆瓜）</strong>亲手提名并推动处决好人 <strong>8号 西西（灵探）</strong>，第 3 夜 <strong>2号 PP（博学者）与 6号 小羽（呆瓜）双双死亡</strong>，邪恶阵营在三狼零阵亡状态下直接宣告获胜！<strong>5号 冰子</strong>荣膺双料 MVP，<strong>3号 四月（女爵）</strong>获亮点提名，<strong>6号 小羽</strong>玩家首秀喜提最拉！",
+      "truthCls": "evil",
+      "roster": [
+        {
+          "rowCls": "row-evil",
+          "seat": "1号",
+          "player": "拌饭真诚的野马",
+          "playerHtml": "拌饭<span class=\"player-id\">真诚的野马</span>",
+          "roleHtml": "神杖之父",
+          "notesHtml": "坐镇 1 号位稳健存活至终局，携冰子、橙子三邪零阵亡 60 分钟速通夺冠，豪取个人两连胜",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "2号",
+          "player": "PPPP",
+          "playerHtml": "PP<span class=\"player-id\">PP</span>",
+          "roleHtml": "博学者<span class=\"role-sub\">死于第3夜</span>",
+          "notesHtml": "第 2 天提名 11号刀马未上台，第 3 夜与 6号小羽双双倒牌，未能扭转好人颓势",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "3号",
+          "player": "四月四月是你...",
+          "playerHtml": "四月<span class=\"player-id\">四月是你...</span>",
+          "roleHtml": "女爵<span class=\"role-sub\">✨ 本局亮点提名</span>",
+          "notesHtml": "好人阵营状态最在线核心位，存活至终局并凭扎实发挥拿下本局亮点提名！",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "4号",
+          "player": "柯柯KK EVI",
+          "playerHtml": "柯柯<span class=\"player-id\">KK EVI</span>",
+          "roleHtml": "调香师<span class=\"role-sub\">死于第2夜</span>",
+          "notesHtml": "第 2 夜惨遭邪恶阵营精准清除倒牌",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "5号",
+          "player": "冰子冰",
+          "playerHtml": "冰子<span class=\"player-id\">冰</span>",
+          "roleHtml": "克隆<span class=\"role-sub red\">🏆 官方＆复盘 MVP</span>",
+          "notesHtml": "<strong>全场大 C！</strong>拿 5号克隆精准带节奏零阵亡存活至终局，60 分钟速通碾压局荣膺官方＆复盘双料 MVP！",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "6号",
+          "player": "小羽极品少萝...",
+          "playerHtml": "小羽<span class=\"player-id\">极品少萝...</span>",
+          "roleHtml": "呆瓜<span class=\"role-sub red\">💀 本局最拉 · 死于第3夜</span>",
+          "notesHtml": "17 局王牌说书人首次下场当玩家！第 2 天亲手提名并推动处决好人 8号西西（灵探），第 3 夜与 2号PP 双死，首秀喜提最拉！",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "7号",
+          "player": "勤涵勤涵",
+          "playerHtml": "勤涵<span class=\"player-id\">勤涵</span>",
+          "roleHtml": "邪术师",
+          "notesHtml": "存活至终局却依旧未能打破魔咒，遗憾来到 0 胜 6 负",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "8号",
+          "player": "西西曦曦来了",
+          "playerHtml": "西西<span class=\"player-id\">曦曦来了</span>",
+          "roleHtml": "灵探<span class=\"role-sub\">第2天被处决</span>",
+          "notesHtml": "第 2 天遭 6号小羽提名送上处决台，好人关键信息位含冤出局",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "9号",
+          "player": "摆摆柏柏sama",
+          "playerHtml": "摆摆<span class=\"player-id\">柏柏sama</span>",
+          "roleHtml": "真心人<span class=\"role-sub\">第1天被处决</span>",
+          "notesHtml": "首日即被送上处决台出局，好人开局折损强验证位",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "10号",
+          "player": "橙子一个大橙子",
+          "playerHtml": "橙子<span class=\"player-id\">原冷静的猕猴桃</span>",
+          "roleHtml": "泰坦<span class=\"role-sub\">新人首秀夺冠</span>",
+          "notesHtml": "群内新人重磅首秀！拿 10号泰坦低调稳健存活至终局，随邪恶三狼 60 分钟速通喜提 100% 胜率开门红！",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "11号",
+          "player": "刀马Daoma",
+          "playerHtml": "刀马<span class=\"player-id\">Daoma</span>",
+          "roleHtml": "蘑菇仔",
+          "notesHtml": "第 2 天被 2号PP 提名但未上台，坚持存活至终局惜败",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "",
+          "seat": "12号",
+          "player": "羔子伦敦糕",
+          "playerHtml": "羔子<span class=\"player-id\">伦敦糕</span>",
+          "roleHtml": "死灵少女",
+          "notesHtml": "存活至终局，未能挡住第 3 夜双死终结",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        }
+      ],
+      "timeline": [
+        {
+          "kind": "day",
+          "stage": "第 1 天<br>开局处决",
+          "bullets": [
+            "<strong>新板《王不见王》开战，9 号真心人首日出局</strong>：南老师首次担任说书人开出 12 人新板；首日好人阵营处决了 <strong>9号 摆摆（真心人）</strong>，邪恶三狼（1号拌饭、5号冰子、10号橙子）全员安然过关。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 2 夜/天<br>小羽错推灵探",
+          "bullets": [
+            "<strong>4 号调香师倒牌，6 号小羽提名送走 8 号灵探</strong>：第 2 夜 <strong>4号 柯柯（调香师）</strong>死亡；白天 <strong>6号 小羽（呆瓜）</strong>提名 <strong>8号 西西（灵探）</strong>，2号PP 提名 11号刀马未超票，最终 <strong>8号 西西被处决</strong>，好人防线彻底崩盘！"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "finale",
+          "stage": "第 3 夜终局<br>60分钟速通",
+          "bullets": [
+            "<strong>2 号＆6 号双死定音，三邪零损大胜！</strong>第 3 夜天亮公布 <strong>2号 PP（博学者）与 6号 小羽（呆瓜）双双死亡</strong>，系统直接宣告<span class=\"hl-red\">邪恶阵营获胜</span>！<strong>5号 冰子（克隆）</strong>夺得双料 MVP，<strong>3号 四月（女爵）</strong>获亮点提名，<strong>6号 小羽</strong>玩家首秀喜提最拉！"
+          ],
+          "bodyHtml": ""
+        }
+      ],
+      "evidence": {
+        "img": "./assets/dec29_g1_result.jpg",
+        "kicker": "📱 官方结算实锤 · 房间 2592（王不见王 · 60 分钟）",
+        "title": "5号 冰子（克隆）夺官方 MVP ｜ 南老师首秀说书 · 小羽下场喜提最拉",
+        "descHtml": "官方结算图完整呈现《王不见王》12 人底牌与第 2 夜至第 3 夜日志：第 2 夜 4号柯柯死亡、第 2 天 6号小羽提名处决 8号西西、第 3 夜 2号PP 与 6号小羽双死终局，邪恶三狼（1号拌饭、5号冰子、10号橙子）零阵亡夺冠。注：10号「冷静的...」为新人橙子（原名冷静的猕猴桃，现改名一个大橙子）。",
+        "quoteHtml": "南老师接棒新锐说书人，17 局全勤说书人小羽首次下场拿呆瓜即喜提最拉！"
+      },
+      "moments": [
+        "<strong>17 局传奇说书人下场即最拉</strong>：小羽终于熬到南老师接棒说书，下场拿 6号呆瓜第 2 天就亲手提名处决了 8号好人灵探西西，第 3 夜双死出局，玩家首秀喜提最拉！",
+        "<strong>冰子克隆 60 分钟速通夺 MVP</strong>：5号冰子携手 1号神杖之父拌饭、10号泰坦新人橙子打出零阵亡完胜，一举斩获官方＆复盘双料 MVP！",
+        "<strong>新人橙子泰坦首秀 100% 胜率开门红</strong>：原 ID「冷静的猕猴桃」（现改名「一个大橙子」）首战即稳住 10号泰坦存活到终局轻松躺赢！",
+        "<strong>勤涵继续冲击非酋传奇</strong>：7号邪术师坚持活到终局仍难挽狂澜，战绩来到 0 胜 6 负，全村继续为勤涵首胜祈福！"
+      ],
+      "mvpAward": {
+        "label": "🏆 本局官方＆复盘双料 MVP",
+        "who": "5号 冰子（克隆）",
+        "reasonHtml": "在新板《王不见王》中凭借 5号克隆精准控场，配合 1号拌饭（神杖之父）与 10号新人橙子（泰坦）实现三邪零阵亡 60 分钟速通，官方与复盘双双锁定 MVP！",
+        "runnerHtml": "✨ 亮点提名：<strong>3号 四月（女爵）</strong>在好人阵营整体被动、接连错推的逆风局中保持清醒与亮眼表现，获评本局亮点！"
+      },
+      "worstAward": {
+        "label": "💀 本局最拉",
+        "who": "6号 小羽（呆瓜）",
+        "reasonHtml": "连带 17 局本的传奇说书人首次下场体验玩家，拿到 6号呆瓜在第 2 天亲自发起提名把好人 8号灵探西西送上处决台，随后第 3 夜与 2号PP 双双倒牌终结比赛，玩家首秀直接喜提最拉！",
+        "runnerHtml": "场外彩蛋：新锐说书人<strong>南老师</strong>首次掌麦带新板 60 分钟丝滑收官！"
       }
     }
   }

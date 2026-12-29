@@ -1410,8 +1410,8 @@
 <!-- Toast -->
 <div class="toast" id="toast"></div>
 
-<script src="./data/season_data.js?v=1798315290327"></script>
-<script src="./data/game_details.js?v=1798315290327"></script>
+<script src="./data/season_data.js?v=1798558015650"></script>
+<script src="./data/game_details.js?v=1798558015650"></script>
 <script>
 (() => {
   const D = window.BOTC_DATA;
@@ -1518,7 +1518,7 @@
   document.getElementById("metaRow").innerHTML = `
     <span class="meta-pill"><strong>收录对局：</strong>${games.length} 局（含完整一图流）</span>
     <span class="meta-pill"><strong>出场人数：</strong>${players.length} 位玩家</span>
-    <span class="meta-pill"><strong>全勤说书人：</strong>${D.meta.storyteller}</span>
+    <span class="meta-pill"><strong>主力说书人：</strong>${D.meta.storyteller}</span>
     <span class="meta-pill"><strong>最近更新：</strong>${D.meta.updatedAt}</span>
   `;
 
@@ -1821,7 +1821,7 @@
   `).join("");
 
   document.getElementById("storytellerBox").innerHTML = `
-    <div class="st-head">🧙 特别致敬 · ${games.length} 局全勤说书人：${D.meta.storyteller}</div>
+    <div class="st-head">🧙 特别致敬 · 说书人团队：${D.meta.storyteller}</div>
     <div>${D.meta.storytellerNote}</div>
   `;
   document.getElementById("footerText").textContent = `${D.meta.title} · 截至 ${D.meta.updatedAt}（共 ${games.length} 局 · ${players.length} 人）· 仅计复盘 MVP · Hosted on GitHub Pages`;
