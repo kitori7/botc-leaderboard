@@ -992,6 +992,14 @@
     border-radius: 13px;
     padding: 13px;
   }
+  .d-evidence.dual {
+    grid-template-columns: 350px 1fr;
+  }
+  .d-ev-imgs-dual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
   .d-ev-img-wrap {
     border-radius: 10px;
     overflow: hidden;
@@ -1228,7 +1236,7 @@
     .dtl-stage { font-size: 12.8px; padding-bottom: 4px; border-bottom: 1px dashed rgba(255, 255, 255, 0.1); }
     .dtl-list { font-size: 13px; }
 
-    .d-evidence { grid-template-columns: 1fr; }
+    .d-evidence, .d-evidence.dual { grid-template-columns: 1fr; }
     .d-ev-img-wrap img { max-height: 300px; }
     .d-moments-grid { grid-template-columns: 1fr; }
     .d-awards-grid { grid-template-columns: 1fr; }
@@ -1410,8 +1418,8 @@
 <!-- Toast -->
 <div class="toast" id="toast"></div>
 
-<script src="./data/season_data.js?v=1798684204430"></script>
-<script src="./data/game_details.js?v=1798684204430"></script>
+<script src="./data/season_data.js?v=1798685653929"></script>
+<script src="./data/game_details.js?v=1798685653929"></script>
 <script>
 (() => {
   const D = window.BOTC_DATA;
@@ -2036,13 +2044,22 @@
       parts.push(`
         <section>
           <div class="p-block-title"><span>📱 现场实锤 / 官方原图</span></div>
-          <div class="d-evidence">
-            ${ev.img ? `
+          <div class="d-evidence${ev.imgs && ev.imgs.length > 1 ? ' dual' : ''}">
+            ${ev.imgs && ev.imgs.length > 1 ? `
+              <div class="d-ev-imgs-dual">
+                ${ev.imgs.map(item => `
+                  <div class="d-ev-img-wrap" data-zoom-img="${item.src}">
+                    <img src="${item.src}" alt="${item.alt || ev.title}" loading="lazy" />
+                    <span class="d-ev-zoom-tip">🔍 ${item.label || '放大'}</span>
+                  </div>
+                `).join("")}
+              </div>
+            ` : (ev.img ? `
               <div class="d-ev-img-wrap" data-zoom-img="${ev.img}">
                 <img src="${ev.img}" alt="${ev.title}" loading="lazy" />
                 <span class="d-ev-zoom-tip">🔍 点击放大</span>
               </div>
-            ` : ''}
+            ` : '')}
             <div>
               <div class="d-ev-kicker">${ev.kicker}</div>
               <div class="d-ev-title">${ev.title}</div>
