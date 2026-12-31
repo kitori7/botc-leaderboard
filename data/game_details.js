@@ -241,6 +241,27 @@ window.BOTC_DETAILS = {
           }
         ]
       }
+    },
+    "2026-12-30": {
+      "pregame": {
+        "title": "两场正式局之间",
+        "items": [
+          "23:27 小羽确认配置有误，重开不计战绩。刚拿到探魔师的羊皮发现，洗脑师恰好想让他证明自己是探魔师。"
+        ]
+      },
+      "summary": {
+        "title": "两局查验，两个时间差",
+        "cards": [
+          {
+            "title": "首局 · 人死了，印记还在",
+            "bodyHtml": "9 号因自身能力出局，没有别人通过提名拿走印记。第三晚验到他，仍然会报坏。"
+          },
+          {
+            "title": "次局 · 人还在，阵营变了",
+            "bodyHtml": "勇者在第二夜转邪。首夜的查验仍然可信，只能证明当时的阵营。"
+          }
+        ]
+      }
     }
   },
   "details": {
@@ -3328,6 +3349,351 @@ window.BOTC_DETAILS = {
         "who": "5号 西西（邪术师）",
         "reasonHtml": "开局公聊全程高喊「刀我！不刀我恶魔就死定了」把求死身份写满脑门，结果私聊全桌只向 <strong>4号 大恶魔勤涵</strong>一人坦白真实身份并一路绑死互保；第 4 天更是亲手提名推动处决好人女爵 6号小翅膀，决赛圈死保大狼 4号直至邪恶 1v7 翻盘，赛后自己也大方认领「我不该跟他绑一块的，太相信了，也算我有点保他了」！",
         "runnerHtml": "陪跑提名：<strong>1号 拌饭（幻）</strong>首夜收到 7号调香师发香却因没接过香不懂机制、第 2 天当场聊穿被处决（好在靠 1/7 打包拖走真调香师并随队三连胜）；场外喜剧彩蛋：<strong>2号 PP</strong>狂喊「天猫精灵」喜提猎魔仇杀、<strong>6号 小翅膀</strong>惨遭醉酒半真半假信息炸穿 CPU（全桌心疼免上榜）。"
+      }
+    },
+    "2026-12-30-G1": {
+      "sub": "22:08 – 23:17 ｜ 约 69 分钟 ｜ 9 人 · 5 镇民 / 2 外来者 / 1 爪牙 / 1 恶魔 ｜ 小羽执麦",
+      "truthHtml": "6 号 Mia 三晚都验到坏人。第一晚和第三晚的名单只重合一个人，9 号摆摆。他是带印记的好人，自己触发处决，印记没走。这个位置一换，4 号橙子的共情「1」就说不通了。7 号小翅膀提名橙子，好人获胜。",
+      "truthCls": "good",
+      "roster": [
+        {
+          "rowCls": "row-evil",
+          "seat": "1号",
+          "player": "小马哥",
+          "playerHtml": "小马哥",
+          "roleHtml": "精神病患者",
+          "notesHtml": "假扮巡察，说守了 2、7，却答不上要守的角色。干脆当众砍了 8 号，夜里被勇者带走。",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "row-good",
+          "seat": "2号",
+          "player": "拌饭",
+          "playerHtml": "拌饭",
+          "roleHtml": "郎中",
+          "notesHtml": "查 7 号得到「有刀」。倒牌后继续推理，带大家重看 9 号的印记，获赛后点名。",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-good",
+          "seat": "3号",
+          "player": "西西",
+          "playerHtml": "西西",
+          "roleHtml": "小精灵",
+          "notesHtml": "为了拿到郎中能力，开局就坚持自己是郎中。真郎中死后，查 8 号又听到「印记」。",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "4号",
+          "player": "橙子",
+          "playerHtml": "橙子",
+          "roleHtml": "牙噶巴卜",
+          "notesHtml": "假扮共情者，连续报 1。想用「我要是恶魔，为什么不刀人」自辩，最后反提 7 号。",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "row-good",
+          "seat": "5号",
+          "player": "羊皮",
+          "playerHtml": "羊皮",
+          "roleHtml": "舰队司令",
+          "notesHtml": "首夜拿到 1、3 对立。猜中 1 号有问题，却把印记按在 3 号身上。终局改口，催活人提 4。",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-good",
+          "seat": "6号",
+          "player": "Mia",
+          "playerHtml": "Mia",
+          "roleHtml": "探魔师",
+          "notesHtml": "三组查验依次为 259、125、789。坚持逐夜重报，让全桌看见第一组和第三组交在 9。",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-good",
+          "seat": "7号",
+          "player": "小翅膀",
+          "playerHtml": "小翅膀",
+          "roleHtml": "勇者",
+          "notesHtml": "没有冒险找恶魔，先砍明爪牙，阻止他白天再动刀。最后亲自提名 4 号。",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-outsider",
+          "seat": "8号",
+          "player": "冰子",
+          "playerHtml": "冰子",
+          "roleHtml": "摩尔豪斯",
+          "notesHtml": "白天被 1 号砍倒后仍在盘共情。指出如果认 6 坏，4 的说法也有问题，可场上只剩一狼。",
+          "tagHtml": "<span class=\"tag tag-outsider\">外来者</span>"
+        },
+        {
+          "rowCls": "row-outsider",
+          "seat": "9号",
+          "player": "摆摆",
+          "playerHtml": "摆摆",
+          "roleHtml": "畸形秀演员",
+          "notesHtml": "初始印记持有者。连续大喊自己是外来者，当场被处决，既没把印记传走，也没给恶魔留足时间。",
+          "tagHtml": "<span class=\"tag tag-outsider\">外来者</span>"
+        }
+      ],
+      "timeline": [
+        {
+          "kind": "night",
+          "stage": "第 1 夜<br>22:08",
+          "bullets": [
+            "印记落在 9 号。5 号羊皮知道 1、3 阵营不同，2 号拌饭查到 7 号有刀，6 号 Mia 验 2、5、9 有坏。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 1 天<br>22:14",
+          "bullets": [
+            "平安夜。3 号西西和 2 号抢郎中。4 号报共情 1，大家开始怀疑 3、5 之间藏狼。",
+            "5 提 3、9 提 1 各得 4 票。1 反提 5 拿下 7 票，8 提 4 没能翻票。羊皮先出局。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "night",
+          "stage": "第 2 夜<br>22:41",
+          "bullets": [
+            "真郎中 2 号死亡。Mia 验 1、2、5 有坏，这回命中的是货真价实的爪牙 1 号。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 2 天<br>22:45",
+          "bullets": [
+            "1 号说守过 2 和 7，却说不清 7 的角色。22:54 他直接亮精神病患者，砍倒 8 号冰子。",
+            "9 号摆摆被追问身份，连喊自己是外来者，22:58 触发处决。当天戛然而止，印记仍在 9 身上。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "night",
+          "stage": "第 3 夜<br>22:58",
+          "bullets": [
+            "小翅膀砍了 1 号。恶魔没来得及说出密语，夜里只死了爪牙。Mia 验 7、8、9 又有坏。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "finale",
+          "stage": "第 3 天<br>23:01",
+          "bullets": [
+            "场上剩 3、4、6、7。把印记放回 9，三组查验就都成立。再看 4 号，身边的 3 和 6 都是好人，哪来的 1？",
+            "23:15 小翅膀提 4，橙子反提 7 没能翻盘。23:17 小羽宣布好人胜。"
+          ],
+          "bodyHtml": ""
+        }
+      ],
+      "moments": [
+        "<strong>[23:17:48] 橙子 · 恶魔揭晓</strong> 「我操，我竟然真没有刀人。」",
+        "<strong>[23:20:06] 羊皮 · 首日出局</strong> 「我去，这把我是最最最最那个的，最辛苦的好人。」"
+      ],
+      "mvpAward": {
+        "label": "🏆 复盘 MVP",
+        "who": "2号 拌饭（郎中）",
+        "reasonHtml": "拌饭把焦点拉回印记。只需把印记从 3 移到 9，Mia 三晚的信息就全对，橙子也失去了最后的解释。",
+        "runnerHtml": "亮点 · 冰子拆共情，小翅膀夜砍爪牙、白天提恶魔。"
+      },
+      "worstAward": {
+        "label": "💀 搅屎棍 · 复盘评选",
+        "who": "4号 橙子（牙噶巴卜）",
+        "reasonHtml": "橙子一口咬定共情是 1，全桌陪着找印记。偏偏摆摆提前结束白天，自己连密语都没来得及说。",
+        "runnerHtml": "最有戏的一句自辩是「晚上为什么不刀人啊？」"
+      }
+    },
+    "2026-12-30-G2": {
+      "sub": "23:30 – 次日 00:57 ｜ 约 87 分钟 ｜ 9 人 · 5 镇民 / 2 外来者 / 1 爪牙 / 1 恶魔 ｜ 小羽执麦",
+      "truthHtml": "首夜拌饭验到 1 号 PP 是好人，当时完全正确。第二夜 PP 砍中 4 号羊皮，从勇者变成新恶魔。9 号四月连续洗脑，拖到决赛还替 PP 吸走了 3 票。好人找到了真爪牙，却放过了已经换过身份的 1 号。",
+      "truthCls": "evil",
+      "roster": [
+        {
+          "rowCls": "row-shift",
+          "seat": "1号",
+          "player": "PP",
+          "playerHtml": "PP",
+          "roleHtml": "勇者→牙噶巴卜",
+          "notesHtml": "以为 4 号是外来者，一刀接过恶魔身份。后来改称能回溯时间的祈愿妖精，始终没能演示。",
+          "tagHtml": "<span class=\"tag tag-shift\">善→邪</span>"
+        },
+        {
+          "rowCls": "row-good",
+          "seat": "2号",
+          "player": "拌饭",
+          "playerHtml": "拌饭",
+          "roleHtml": "探魔师",
+          "notesHtml": "首夜验 1、2、3 无坏，次夜验 2、4、7 有坏。倒牌后一直保 PP，忽略了第二夜的身份变化。",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-outsider",
+          "seat": "3号",
+          "player": "西西",
+          "playerHtml": "西西",
+          "roleHtml": "摩尔豪斯",
+          "notesHtml": "被洗成博学者，想从 8 号手上拿印记独赢。提名后得知印记不在那儿，终于报出真身份。",
+          "tagHtml": "<span class=\"tag tag-outsider\">外来者</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "4号",
+          "player": "羊皮",
+          "playerHtml": "羊皮",
+          "roleHtml": "刻耳柏洛斯",
+          "notesHtml": "原始恶魔，开局自称半兽人。原打算对队友四月动刀，被勇者抢先一步。倒牌后继续追问另一只狼在哪。",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        },
+        {
+          "rowCls": "row-outsider",
+          "seat": "5号",
+          "player": "Mia",
+          "playerHtml": "Mia",
+          "roleHtml": "畸形秀演员",
+          "notesHtml": "看到食人族要走，主动触发自己的处决，把 8 号救下来，给好人留下关键的「改变」。",
+          "tagHtml": "<span class=\"tag tag-outsider\">外来者</span>"
+        },
+        {
+          "rowCls": "row-good",
+          "seat": "6号",
+          "player": "小翅膀",
+          "playerHtml": "小翅膀",
+          "roleHtml": "巡察",
+          "notesHtml": "先选食人族和博学者，后来选食人族和共情者。最后被洗成地狱弃子，仍抓住 PP 不回溯的漏洞。",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-good",
+          "seat": "7号",
+          "player": "冰子",
+          "playerHtml": "冰子",
+          "roleHtml": "郎中",
+          "notesHtml": "持有印记，与 2 号互认。被洗成地狱弃子，刚说到首夜信息就露馅，出局后继续指认 1 号。",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-good",
+          "seat": "8号",
+          "player": "摆摆",
+          "playerHtml": "摆摆",
+          "roleHtml": "食人族",
+          "notesHtml": "被 Mia 换下处决台。继承郎中能力后查 1 得到「改变」，终局却把票投向假共情 9 号。",
+          "tagHtml": "<span class=\"tag tag-good\">善良</span>"
+        },
+        {
+          "rowCls": "row-evil",
+          "seat": "9号",
+          "player": "四月",
+          "playerHtml": "四月",
+          "roleHtml": "洗脑师",
+          "notesHtml": "假跳共情，连续洗西西，再转洗冰子和小翅膀。两个白天提前结束，最后自己吸票保下新恶魔。",
+          "tagHtml": "<span class=\"tag tag-evil\">邪恶</span>"
+        }
+      ],
+      "timeline": [
+        {
+          "kind": "night",
+          "stage": "第 1 夜<br>23:30",
+          "bullets": [
+            "原始双狼是 4 号羊皮和 9 号四月。印记在 7 号冰子身上。四月让 3 号西西冒充博学者，2 号验 1、2、3 无坏。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 1 天<br>23:33",
+          "bullets": [
+            "平安夜。西西抛出「场上有人中毒」「2、8 不共边」。拌饭保 1、3。8 号摆摆抢先提自己，没人被处决。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "night",
+          "stage": "第 2 夜<br>23:57",
+          "bullets": [
+            "1 号勇者选中 4 号恶魔。羊皮死亡，PP 转邪成为牙噶巴卜。2 号验 2、4、7 有坏，4 是原始恶魔，7 带印记。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 2 天<br>00:06",
+          "bullets": [
+            "3 提 8 得 5 票。2、7 先后自提，8 提 9，票数都没超过 8。西西想拿印记，结果 8 身上根本没有。",
+            "00:21 虽然先播报 8 被处决，5 号 Mia 随即主动触发畸形秀，改由自己出局，食人族留场。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "night",
+          "stage": "第 3 夜<br>00:22",
+          "bullets": [
+            "天亮播报 2、5 死亡。5 是上一轮替下 8 的处决，2 号探魔师也倒牌。西西仍被要求扮演博学者。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 3 天<br>00:25",
+          "bullets": [
+            "00:27 西西不演了，报出摩尔豪斯。洗脑生效，3 号被处决，白天只过了两分钟。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "night",
+          "stage": "第 4 夜<br>00:27",
+          "bullets": [
+            "PP 没来得及说密语，平安夜。四月改洗 7 号冰子，让他证明自己是地狱弃子。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "day",
+          "stage": "第 4 天<br>00:30",
+          "bullets": [
+            "6 号公开巡察思路。7 号一边问被处决后好人还能不能赢，一边拿首夜信息推理，暴露身份，又被洗脑师送走。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "night",
+          "stage": "第 5 夜<br>00:34",
+          "bullets": [
+            "又一个平安夜。8 号吃到郎中能力，查 1 得「改变」。6 号接棒扮演地狱弃子，难再公开解释守人逻辑。"
+          ],
+          "bodyHtml": ""
+        },
+        {
+          "kind": "finale",
+          "stage": "第 5 天<br>00:35",
+          "bullets": [
+            "还剩 1、6、8、9。PP 解释不出回溯，四月也解释不清共情从 1 到 0。好人找到了两个坏人，却只能先出一个。",
+            "00:54 摆摆提四月，5、7、8 共 3 票。9 反提 8，6 又追提 1，没能翻票。00:57 小羽宣布结束，邪恶获胜。"
+          ],
+          "bodyHtml": ""
+        }
+      ],
+      "moments": [
+        "<strong>[00:27:10] 西西 · 终于不演了</strong> 「我受不了了，我不想玩了。我来说吧，我来说我的真实身份是摩尔豪斯。」",
+        "<strong>[00:59:43] 四月 · 揭晓底牌</strong> 「我是西西的仇人，洗脑师。」"
+      ],
+      "mvpAward": {
+        "label": "🏆 说书人点名 MVP",
+        "who": "9号 四月（洗脑师）",
+        "reasonHtml": "四月先让假博学的信息满场跑，再让 3、7 连续出局，最后把小翅膀也洗到说不出守人思路。自己被投，恶魔反而安全。",
+        "runnerHtml": "亮点 · PP 接刀转邪，Mia 抢处决救下食人族。"
+      },
+      "worstAward": {
+        "label": "💀 搅屎棍 · 复盘评选",
+        "who": "2号 拌饭（探魔师）",
+        "reasonHtml": "拌饭的首夜查验完全正确，错在把这份担保用到了最后。PP 恰好是全场唯一一个后来换了阵营的人。",
+        "runnerHtml": "翻盘线索 · 把「改变」和「一直没回溯」放在一起，再问 PP 第二夜做了什么。"
       }
     }
   }
